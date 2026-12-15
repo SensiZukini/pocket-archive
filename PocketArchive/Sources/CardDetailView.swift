@@ -29,14 +29,16 @@ struct CardDetailContent: View {
     @Environment(\.modelContext) private var ctx
     @Environment(AppState.self) private var app
     @Query private var holdings: [Holding]
+    @Query private var notes: [CardNote]
     @Query(sort: \CardList.updatedAt, order: .reverse) private var lists: [CardList]
     @State private var state: Loadable<CardDetail> = .loading
     @State private var tab: DetailTab = .card
     @State private var graded = false
-    @State private var showMoreVariants = false
     @State private var zoom = false
-    @State private var addForm: VariantKind?
+    @State private var addForm: String?
     @State private var toast: String?
+    @State private var noteText = ""
+    @State private var noteLoaded = false
 
     private var myHoldings: [Holding] { holdings.filter { $0.cardKey == ref.key && !$0.disposed } }
 
@@ -44,12 +46,14 @@ struct CardDetailContent: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Button { zoom = true } label: {
-                    CardImage(base: ref.image, quality: .high)
+                    CardImage(ref: ref, quality: .high)
                         .frame(maxWidth: 360)
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("\(ref.name) card image. Double tap to zoom.")
+                Text(ImageResolver.provenance(key: ref.key, base: ref.image))
+                    .font(.system(size: 11)).foregroundStyle(Theme.secondary).frame(maxWidth: .infinity)
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(ref.name).font(.system(size: 28, weight: .heavy)).foregroundStyle(Theme.text)
@@ -75,11 +79,13 @@ struct CardDetailContent: View {
                     switch tab {
                     case .card:
                         ownershipSection(detail: d)
+                        familyLink(d)
                         CardFacts(detail: d, lang: ref.lang)
                     case .price:
-                        PricePanel(detail: d, lang: ref.lang)
+                        PricePanel(ref: ref, detail: d)
                     case .collection:
                         HoldingsPanel(ref: ref, detail: d, holdings: myHoldings)
+                        notesPanel
                     }
                 }
             }
@@ -89,15 +95,15 @@ struct CardDetailContent: View {
         .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
         .task { if case .loading = state { await load() } }
-        .fullScreenCover(isPresented: $zoom) { ZoomView(base: ref.image) }
-        .sheet(item: $addForm) { v in
-            HoldingForm(ref: ref, detail: stateDetail, variant: v, holding: nil)
+        .fullScreenCover(isPresented: $zoom) { ZoomView(ref: ref) }
+        .sheet(item: Binding(get: { addForm.map { IdentifiedString(value: $0) } }, set: { addForm = $0?.value })) { v in
+            HoldingForm(ref: ref, detail: stateDetail, variantKey: v.value, holding: nil)
         }
         .overlay(alignment: .bottom) {
             if let toast {
-                Text(toast).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.deep)
+                Text(toast).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.onAccent)
                     .padding(.horizontal, 16).padding(.vertical, 10)
-                    .background(Theme.green, in: Capsule())
+                    .background(Theme.accent, in: Capsule())
                     .padding(.bottom, 20)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
@@ -113,16 +119,36 @@ struct CardDetailContent: View {
         do {
             let d = try await CatalogAPI.shared.card(ref.lang, ref.cardId)
             state = .loaded(d)
-            // Refresh stored facts/prices for owned or listed cards.
-            if !myHoldings.isEmpty { _ = CollectionOps.snapshot(for: ref, detail: d, in: ctx); try? ctx.save() }
+            PriceRecorder.record(ref: ref, detail: d, in: ctx)
+            if !myHoldings.isEmpty {
+                _ = CollectionOps.snapshot(for: ref, detail: d, in: ctx)
+                migrateLegacy(d)
+                try? ctx.save()
+            }
         } catch {
             state = .failed(error.localizedDescription)
         }
     }
 
+    /// Moves legacy variant flags onto the one detailed variant they unambiguously mean.
+    /// Ambiguous lots stay as they are and appear under "Needs a variant".
+    private func migrateLegacy(_ d: CardDetail) {
+        let variants = d.cardVariants
+        let movable = myHoldings.filter { $0.needsVariantReview && VariantMigration.match(legacy: $0.variantRaw, in: variants) != nil }
+        guard !movable.isEmpty else { return }
+        Backup.safetyBackupOnce(ctx, reason: "variant-migration")
+        for h in movable {
+            if let v = VariantMigration.match(legacy: h.variantRaw, in: variants) {
+                h.variantRaw = v.key
+                h.updatedAt = Date()
+            }
+        }
+        CollectionOps.log("Updated variant details", ref: ref, in: ctx)
+    }
+
     private func flash(_ s: String) {
-        withAnimation { toast = s }
-        Task { try? await Task.sleep(nanoseconds: 1_600_000_000); withAnimation { toast = nil } }
+        withAnimation(Theme.anim()) { toast = s }
+        Task { try? await Task.sleep(nanoseconds: 1_600_000_000); withAnimation(Theme.anim()) { toast = nil } }
     }
 
     private var breadcrumb: some View {
@@ -157,9 +183,9 @@ struct CardDetailContent: View {
         } label: {
             Label("Add to List", systemImage: "plus.rectangle.on.rectangle")
                 .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(Theme.deep)
+                .foregroundStyle(Theme.onAccent)
                 .frame(maxWidth: .infinity, minHeight: 52)
-                .background(Theme.yellow, in: RoundedRectangle(cornerRadius: 14))
+                .background(Theme.accent, in: RoundedRectangle(cornerRadius: 14))
         }
     }
 
@@ -199,7 +225,7 @@ struct CardDetailContent: View {
 
     @ViewBuilder
     private func ownershipSection(detail d: CardDetail?) -> some View {
-        let kinds = d?.variantKinds ?? [.normal]
+        let variants = d?.cardVariants ?? []
         Segmented(items: [(false, "Raw"), (true, "Graded")], selection: $graded, compact: true)
         if graded {
             let slabs = myHoldings.filter { $0.graded }
@@ -208,94 +234,193 @@ struct CardDetailContent: View {
                     HStack {
                         VStack(alignment: .leading) {
                             Text("\(h.gradingCompany) \(h.grade)").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
-                            Text("\(h.variant.label)\(h.certNumber.isEmpty ? "" : " · cert \(h.certNumber) (not verified)")").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                            Text("\(h.variantLabel)\(h.certNumber.isEmpty ? "" : " · cert \(h.certNumber) (not verified)")").font(.system(size: 13)).foregroundStyle(Theme.secondary)
                         }
                         Spacer()
                         Text("×\(h.quantity)").font(.system(size: 16, weight: .bold)).monospacedDigit().foregroundStyle(Theme.green)
                     }
                     .padding(14).background(Theme.panel, in: RoundedRectangle(cornerRadius: 16))
                 }
-                Button { addForm = kinds.first ?? .normal } label: { Label("Add graded copy", systemImage: "plus") }
+                Button { addForm = variants.first?.key ?? VariantKind.normal.rawValue } label: { Label("Add graded copy", systemImage: "plus") }
                     .buttonStyle(SecondaryButtonStyle())
             }
+        } else if d == nil {
+            Text("Variant details load with the card. Your copies are listed under Collection.")
+                .font(.system(size: 13)).foregroundStyle(Theme.secondary)
         } else {
-            let primary = Array(kinds.prefix(1))
-            let more = Array(kinds.dropFirst())
-            ForEach(primary) { v in variantPanel(v, detail: d) }
-            if !more.isEmpty {
-                Button { withAnimation { showMoreVariants.toggle() } } label: {
-                    HStack {
-                        Text("Additional Variants (\(more.count))").font(.system(size: 14, weight: .semibold))
-                        Rectangle().fill(Theme.border).frame(height: 1)
-                        Image(systemName: showMoreVariants ? "chevron.up" : "chevron.down")
-                    }
-                    .foregroundStyle(Theme.secondary)
-                }
-                .buttonStyle(.plain)
-                if showMoreVariants {
-                    ForEach(more) { v in variantPanel(v, detail: d) }
-                }
-            }
-            if d?.variants == nil && d != nil {
-                Text("The catalog doesn't list variants for this card, so a single Normal entry is shown.")
+            VariantTable(ref: ref, variants: variants, holdings: myHoldings.filter { !$0.graded },
+                         onAdd: { v in
+                             CollectionOps.add(ref, detail: stateDetail, variantKey: v.key, condition: app.settings.quickCondition, in: ctx)
+                             flash("Added \(v.finishLabel) · \(app.settings.quickCondition.rawValue)")
+                         },
+                         onRemove: { v in
+                             let lots = myHoldings.filter { !$0.graded && $0.variantRaw == v.key }
+                             if lots.count == 1, let h = lots.first { CollectionOps.decrement(h, ref: ref, in: ctx) }
+                             else if lots.count > 1 { tab = .collection; flash("Choose which copy to remove") }
+                         },
+                         onDetails: { v in addForm = v.key },
+                         onAssign: { h, v in
+                             Backup.safetyBackupOnce(ctx, reason: "variant-assignment")
+                             h.variantRaw = v.key; h.updatedAt = Date()
+                             CollectionOps.log("Assigned variant", ref: ref, in: ctx)
+                             try? ctx.save()
+                         })
+            if !(d?.variants_detailed?.isEmpty ?? true) {
+                EmptyView()
+            } else if d?.variants == nil {
+                Text("The catalog doesn't list variants for this card, so a single Non-holo entry is shown.")
+                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+            } else {
+                Text("This card only has the catalog's basic variant flags (no edition or stamp detail).")
                     .font(.system(size: 12)).foregroundStyle(Theme.secondary)
             }
         }
-        if let updated = d?.pricing?.tcgplayer?.updated {
-            Text("Prices from TCGplayer via TCGdex · updated \(updated.prefix(10))")
-                .font(.system(size: 12)).foregroundStyle(Theme.secondary).frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private func familyLink(_ d: CardDetail) -> some View {
+        NavigationLink(value: Route.family(name: d.name, dexIds: d.dexId ?? [])) {
+            HStack(spacing: 12) {
+                Image(systemName: "square.stack.3d.down.right").font(.system(size: 18)).foregroundStyle(Theme.accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Card family & printings").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                    Text("Every \(d.name) printing in English and Japanese, with variants").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
+            }
+            .padding(14).background(Theme.panel, in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border))
+        }.buttonStyle(.plain)
+    }
+
+    private var notesPanel: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Private notes", systemImage: "lock.doc").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
+            TextField("Where you got it, trades, things to check…", text: $noteText, axis: .vertical)
+                .lineLimit(3...8)
+                .padding(12).background(Theme.deep, in: RoundedRectangle(cornerRadius: 12))
+                .foregroundStyle(Theme.text)
+            HStack {
+                Text("Only on your devices and your account.").font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                Spacer()
+                Button("Save note") { saveNote(); flash("Note saved") }.font(.system(size: 14, weight: .semibold))
+            }
+        }
+        .onAppear {
+            guard !noteLoaded else { return }
+            noteText = notes.first { $0.cardKey == ref.key }?.body ?? ""
+            noteLoaded = true
         }
     }
 
-    private func variantPanel(_ v: VariantKind, detail d: CardDetail?) -> some View {
-        let raw = myHoldings.filter { !$0.graded && $0.variant == v }
-        let qty = raw.reduce(0) { $0 + $1.quantity }
-        let price = d?.usdCents(for: v)
-        return HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(v.label).font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
-                Text(v.detail).font(.system(size: 13)).foregroundStyle(Theme.secondary)
-                Text(price.map { app.hideValues ? "••••" : Money.format(cents: $0, currency: "USD") } ?? "Price unavailable")
-                    .font(.system(size: 14, weight: .semibold)).monospacedDigit()
-                    .foregroundStyle(price == nil ? Theme.secondary : Theme.green)
+    private func saveNote() {
+        if let n = notes.first(where: { $0.cardKey == ref.key }) {
+            if noteText.isEmpty { ctx.delete(n) } else { n.body = noteText; n.updatedAt = Date() }
+        } else if !noteText.isEmpty {
+            let n = CardNote(cardKey: ref.key); n.body = noteText; ctx.insert(n)
+        }
+        try? ctx.save()
+    }
+}
+
+struct IdentifiedString: Identifiable { let value: String; var id: String { value } }
+
+/// Variant rows: Edition | Finish | Distribution | Owned | Price | Add.
+struct VariantTable: View {
+    let ref: CardRef
+    let variants: [CardVariant]
+    let holdings: [Holding]
+    let onAdd: (CardVariant) -> Void
+    let onRemove: (CardVariant) -> Void
+    let onDetails: (CardVariant) -> Void
+    let onAssign: (Holding, CardVariant) -> Void
+    @Environment(AppState.self) private var app
+
+    var body: some View {
+        let unassigned = holdings.filter { h in h.needsVariantReview && !variants.contains { $0.key == h.variantRaw } }
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Variants").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                Spacer()
+                Text("\(variants.count) listed").font(.system(size: 12)).foregroundStyle(Theme.secondary)
             }
-            Spacer(minLength: 8)
-            HStack(spacing: 8) {
-                Button {
-                    // Remove from the most recently added lot; with several distinct lots, ask.
-                    if raw.count == 1, let h = raw.first { CollectionOps.decrement(h, ref: ref, in: ctx) }
-                    else if raw.count > 1 { tab = .collection; flash("Choose which copy to remove") }
-                } label: {
-                    Image(systemName: "minus").font(.system(size: 18, weight: .bold))
-                        .frame(width: 44, height: 44)
-                        .background(Theme.selected, in: RoundedRectangle(cornerRadius: 12))
-                        .foregroundStyle(qty == 0 ? Theme.secondary : Theme.text)
+            ForEach(variants) { v in row(v) }
+            if variants.contains(where: { !$0.imageShowsFinish }) {
+                Label("Base-printing image; finish not shown", systemImage: "photo.badge.exclamationmark")
+                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+            }
+            if !unassigned.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("Needs a variant", systemImage: "questionmark.diamond").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.coral)
+                    Text("These copies were added before edition/finish details were available, and more than one variant fits. Pick the right one; nothing is guessed.")
+                        .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    ForEach(unassigned) { h in
+                        HStack {
+                            Text("\(h.quantity)× \(h.variantLabel) · \(h.condition.rawValue)").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text)
+                            Spacer()
+                            Menu("Assign") {
+                                ForEach(variants) { v in Button(v.summary) { onAssign(h, v) } }
+                            }.font(.system(size: 14, weight: .bold))
+                        }
+                    }
                 }
-                .disabled(qty == 0)
-                .accessibilityLabel("Remove one \(v.label)")
-                Text("\(qty)").font(.system(size: 18, weight: .bold)).monospacedDigit()
-                    .frame(minWidth: 40, minHeight: 44)
-                    .background(Theme.deep, in: RoundedRectangle(cornerRadius: 12))
-                    .foregroundStyle(Theme.text)
-                    .accessibilityLabel("\(qty) owned")
-                Button {
-                    CollectionOps.add(ref, detail: stateDetail, variant: v, condition: app.quickCondition, in: ctx)
-                    flash("Added \(v.label) · \(app.quickCondition.rawValue)")
-                } label: {
-                    Image(systemName: "plus").font(.system(size: 18, weight: .bold))
-                        .frame(width: 44, height: 44)
-                        .background(Theme.yellow, in: RoundedRectangle(cornerRadius: 12))
-                        .foregroundStyle(Theme.deep)
-                }
-                .accessibilityLabel("Add one \(v.label), condition \(app.quickCondition.rawValue)")
-                .contextMenu {
-                    Button("Add with details…") { addForm = v }
-                }
+                .padding(12).background(Theme.coral.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+            }
+            if let updated = variants.compactMap({ app.settings.currency == .usd ? $0.usdUpdated : $0.eurUpdated }).first {
+                Text("\(app.settings.currency == .usd ? "TCGplayer market" : "Cardmarket trend") via TCGdex · provider updated \(updated.prefix(10))")
+                    .font(.system(size: 11)).foregroundStyle(Theme.secondary)
             }
         }
-        .padding(14)
-        .background(Theme.panel, in: RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.border))
+    }
+
+    private func row(_ v: CardVariant) -> some View {
+        let qty = holdings.filter { $0.variantRaw == v.key }.reduce(0) { $0 + $1.quantity }
+        let cents = app.settings.currency == .usd ? v.usdCents : v.eurCents
+        let cur = app.settings.currency == .usd ? "USD" : "EUR"
+        return HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 6) {
+                    tag(v.editionLabel, strong: v.isFirstEdition)
+                    tag(v.finishLabel, strong: v.finish != "normal")
+                }
+                Text(v.distributionLabel).font(.system(size: 12)).foregroundStyle(Theme.secondary).lineLimit(2)
+                Text(cents.map { app.settings.hideValues ? "••••" : Money.format(cents: $0, currency: cur) } ?? "No price")
+                    .font(.system(size: 14, weight: .semibold)).monospacedDigit()
+                    .foregroundStyle(cents == nil ? Theme.secondary : Theme.green)
+                if v.sharedCardmarket && app.settings.currency == .eur {
+                    Text("Cardmarket prices this together with another variant").font(.system(size: 10)).foregroundStyle(Theme.secondary)
+                }
+            }
+            Spacer(minLength: 4)
+            Button { onRemove(v) } label: {
+                Image(systemName: "minus").font(.system(size: 16, weight: .bold)).frame(width: 40, height: 40)
+                    .background(Theme.selected, in: RoundedRectangle(cornerRadius: 11))
+                    .foregroundStyle(qty == 0 ? Theme.secondary : Theme.text)
+            }
+            .disabled(qty == 0)
+            .accessibilityLabel("Remove one \(v.summary)")
+            Text("\(qty)").font(.system(size: 17, weight: .bold)).monospacedDigit()
+                .frame(minWidth: 34, minHeight: 40).background(Theme.deep, in: RoundedRectangle(cornerRadius: 11))
+                .foregroundStyle(Theme.text).accessibilityLabel("\(qty) owned")
+            Button { onAdd(v) } label: {
+                Image(systemName: "plus").font(.system(size: 16, weight: .bold)).frame(width: 40, height: 40)
+                    .background(Theme.accent, in: RoundedRectangle(cornerRadius: 11)).foregroundStyle(Theme.onAccent)
+            }
+            .accessibilityLabel("Add one \(v.summary), condition \(app.settings.quickCondition.rawValue)")
+            .contextMenu { Button("Add with details…") { onDetails(v) } }
+        }
+        .padding(12)
+        .background(Theme.panel, in: RoundedRectangle(cornerRadius: 16))
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(qty > 0 ? Theme.green.opacity(0.6) : Theme.border))
+        .accessibilityElement(children: .contain)
+    }
+
+    private func tag(_ s: String, strong: Bool) -> some View {
+        Text(s).font(.system(size: 12, weight: .bold)).lineLimit(1)
+            .padding(.horizontal, 8).padding(.vertical, 3)
+            .foregroundStyle(strong ? Theme.onAccent : Theme.text)
+            .background(strong ? Theme.accent : Theme.selected, in: Capsule())
     }
 }
 
@@ -422,49 +547,66 @@ struct EnergyDot: View {
 // MARK: - Prices
 
 struct PricePanel: View {
+    let ref: CardRef
     let detail: CardDetail
-    let lang: CardLang
     @Environment(AppState.self) private var app
+    @State private var selected: String = ""
 
     var body: some View {
+        let variants = detail.cardVariants
         VStack(alignment: .leading, spacing: 12) {
             Text("Market prices").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
-            if lang == .ja {
-                Text("Price sources below track the English market. TCGdex doesn't provide Japanese-market prices, so no price is shown rather than borrowing an English quote. Use the Japan shopping block or Yahoo sold search for realized prices.")
+            if ref.lang == .ja {
+                Text("TCGdex prices track the international market (TCGplayer, Cardmarket). Japanese-market prices aren't available from a permitted source, so none are shown rather than borrowing an English quote. Use the Japan shopping links for current listings.")
                     .font(.system(size: 13)).foregroundStyle(Theme.secondary)
             }
             Panel {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("TCGplayer (USD, market price)").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
-                    ForEach(detail.variantKinds) { v in
-                        row(v.label, detail.usdCents(for: v).map { Money.format(cents: $0, currency: "USD") })
+                    HStack {
+                        Text("Variant").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.secondary)
+                        Spacer()
+                        Text("TCGplayer").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.secondary).frame(width: 80, alignment: .trailing)
+                        Text("Cardmarket").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.secondary).frame(width: 86, alignment: .trailing)
                     }
-                    if let u = detail.pricing?.tcgplayer?.updated { Text("Updated \(u.prefix(16).replacingOccurrences(of: "T", with: " "))").font(.system(size: 12)).foregroundStyle(Theme.secondary) }
-                    else { Text("No TCGplayer data for this card.").font(.system(size: 12)).foregroundStyle(Theme.secondary) }
+                    ForEach(variants) { v in
+                        HStack {
+                            Text(v.summary).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(2)
+                            Spacer()
+                            value(v.usdCents, "USD").frame(width: 80, alignment: .trailing)
+                            value(v.eurCents, "EUR").frame(width: 86, alignment: .trailing)
+                        }
+                    }
+                    if let u = variants.compactMap(\.usdUpdated).first {
+                        Text("TCGplayer market price, provider updated \(u.prefix(16).replacingOccurrences(of: "T", with: " "))").font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                    }
+                    if let u = variants.compactMap(\.eurUpdated).first {
+                        Text("Cardmarket trend, provider updated \(u.prefix(16).replacingOccurrences(of: "T", with: " "))").font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                    }
+                    if variants.allSatisfy({ $0.usdCents == nil && $0.eurCents == nil }) {
+                        Text("No provider has a price for this card.").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    }
                 }
             }
-            Panel {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Cardmarket (EUR, trend)").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
-                    row("Non-holo", detail.eurCents(for: .normal).map { Money.format(cents: $0, currency: "EUR") })
-                    row("Holo / reverse", detail.eurCents(for: .holo).map { Money.format(cents: $0, currency: "EUR") })
-                    if let u = detail.pricing?.cardmarket?.updated { Text("Updated \(u.prefix(16).replacingOccurrences(of: "T", with: " "))").font(.system(size: 12)).foregroundStyle(Theme.secondary) }
-                    else { Text("No Cardmarket data for this card.").font(.system(size: 12)).foregroundStyle(Theme.secondary) }
+            if !variants.isEmpty {
+                Text("Price history").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
+                if variants.count > 1 {
+                    Picker("Variant", selection: $selected) {
+                        ForEach(variants) { Text($0.summary).tag($0.key) }
+                    }
+                    .pickerStyle(.menu).tint(Theme.accent)
                 }
+                PriceHistoryView(cardKey: ref.key, variantKey: selected.isEmpty ? variants[0].key : selected)
             }
-            Text("Market prices are for ungraded near-mint copies. Other conditions and graded copies are not priced here.")
+            Text("These are provider aggregate quotes for ungraded near-mint copies, not individual sales. Other conditions and graded copies are not priced here.")
                 .font(.system(size: 12)).foregroundStyle(Theme.secondary)
         }
+        .onAppear { if selected.isEmpty { selected = variants.first?.key ?? "" } }
     }
 
-    private func row(_ label: String, _ value: String?) -> some View {
-        HStack {
-            Text(label).foregroundStyle(Theme.secondary)
-            Spacer()
-            Text(value.map { app.hideValues ? "••••" : $0 } ?? "Unavailable").monospacedDigit()
-                .foregroundStyle(value == nil ? Theme.secondary : Theme.green)
-        }
-        .font(.system(size: 15, weight: .semibold))
+    private func value(_ cents: Int?, _ cur: String) -> some View {
+        Text(cents.map { app.settings.hideValues ? "••••" : Money.format(cents: $0, currency: cur) } ?? "—")
+            .font(.system(size: 14, weight: .semibold)).monospacedDigit()
+            .foregroundStyle(cents == nil ? Theme.secondary : Theme.green)
     }
 }
 
@@ -487,10 +629,11 @@ struct HoldingsPanel: View {
             ForEach(holdings) { h in
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("\(h.quantity)× \(h.variant.label) · \(h.graded ? "\(h.gradingCompany) \(h.grade)" : h.condition.rawValue)")
+                        Text("\(h.quantity)× \(h.variantLabel) · \(h.graded ? "\(h.gradingCompany) \(h.grade)" : h.condition.rawValue)")
                             .font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
                         if let c = h.purchaseCents { Text("Paid \(Money.format(cents: c, currency: h.purchaseCurrency)) each").font(.system(size: 13)).foregroundStyle(Theme.secondary) }
                         if !h.location.isEmpty { Text("Location: \(h.location)").font(.system(size: 13)).foregroundStyle(Theme.secondary) }
+                        if h.upgradeWanted { Label("Upgrade wanted\(h.upgradeTarget.isEmpty ? "" : ": \(h.upgradeTarget)")", systemImage: "arrow.up.circle").font(.system(size: 13)).foregroundStyle(Theme.accent) }
                         if !h.notes.isEmpty { Text(h.notes).font(.system(size: 13)).foregroundStyle(Theme.secondary) }
                     }
                     Spacer()
@@ -505,15 +648,15 @@ struct HoldingsPanel: View {
             Button { adding = true } label: { Label("Add a copy with details", systemImage: "plus") }
                 .buttonStyle(SecondaryButtonStyle())
         }
-        .sheet(item: $editing) { h in HoldingForm(ref: ref, detail: detail, variant: h.variant, holding: h) }
-        .sheet(isPresented: $adding) { HoldingForm(ref: ref, detail: detail, variant: detail?.variantKinds.first ?? .normal, holding: nil) }
+        .sheet(item: $editing) { h in HoldingForm(ref: ref, detail: detail, variantKey: h.variantRaw, holding: h) }
+        .sheet(isPresented: $adding) { HoldingForm(ref: ref, detail: detail, variantKey: detail?.cardVariants.first?.key ?? VariantKind.normal.rawValue, holding: nil) }
     }
 }
 
 struct HoldingForm: View {
     let ref: CardRef
     let detail: CardDetail?
-    @State var variant: VariantKind
+    @State var variantKey: String
     let holding: Holding?
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
@@ -530,14 +673,22 @@ struct HoldingForm: View {
     @State private var location = ""
     @State private var notes = ""
     @State private var seller = ""
+    @State private var upgradeWanted = false
+    @State private var upgradeTarget = ""
+
+    private var variantOptions: [(String, String)] {
+        var opts = (detail?.cardVariants ?? []).map { ($0.key, $0.summary) }
+        if !opts.contains(where: { $0.0 == variantKey }) { opts.insert((variantKey, VariantLabel.describe(variantKey)), at: 0) }
+        return opts
+    }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section("Card") {
                     Text("\(ref.name) · \(ref.lang.label) · \(ref.setName ?? ref.setId) \(ref.localId)")
-                    Picker("Variant", selection: $variant) {
-                        ForEach(detail?.variantKinds ?? VariantKind.allCases) { Text($0.label).tag($0) }
+                    Picker("Variant", selection: $variantKey) {
+                        ForEach(variantOptions, id: \.0) { Text($0.1).tag($0.0) }
                     }
                     Stepper("Quantity: \(quantity)", value: $quantity, in: 1...999)
                 }
@@ -555,6 +706,8 @@ struct HoldingForm: View {
                             ForEach(Condition.allCases) { Text($0.rawValue).tag($0) }
                         }
                     }
+                    Toggle("Want to upgrade this copy", isOn: $upgradeWanted)
+                    if upgradeWanted { TextField("Target (e.g. NM, PSA 9)", text: $upgradeTarget) }
                 }
                 Section("Acquisition (optional)") {
                     HStack {
@@ -581,6 +734,7 @@ struct HoldingForm: View {
                             dismiss()
                         }
                         Button("Delete this lot", role: .destructive) {
+                            SyncTombstones.record(holding: holding.uid)
                             ctx.delete(holding)
                             CollectionOps.log("Deleted lot", ref: ref, in: ctx)
                             try? ctx.save()
@@ -622,40 +776,47 @@ struct HoldingForm: View {
         location = h.location
         notes = h.notes
         seller = h.seller
+        upgradeWanted = h.upgradeWanted
+        upgradeTarget = h.upgradeTarget
+    }
+
+    private func apply(_ h: Holding) {
+        h.variantRaw = variantKey
+        h.quantity = quantity
+        h.conditionRaw = condition.rawValue
+        h.graded = graded
+        h.gradingCompany = graded ? company : ""
+        h.grade = graded ? grade : ""
+        h.certNumber = graded ? cert : ""
+        h.purchaseCents = cents
+        h.purchaseCurrency = currency
+        h.acquiredAt = hasDate ? acquired : nil
+        h.location = location
+        h.notes = notes
+        h.seller = seller
+        h.upgradeWanted = upgradeWanted
+        h.upgradeTarget = upgradeWanted ? upgradeTarget : ""
+        h.updatedAt = Date()
     }
 
     private func save() {
         if let h = holding {
-            h.variantRaw = variant.rawValue
-            h.quantity = quantity
-            h.conditionRaw = condition.rawValue
-            h.graded = graded
-            h.gradingCompany = graded ? company : ""
-            h.grade = graded ? grade : ""
-            h.certNumber = graded ? cert : ""
-            h.purchaseCents = cents
-            h.purchaseCurrency = currency
-            h.acquiredAt = hasDate ? acquired : nil
-            h.location = location
-            h.notes = notes
-            h.seller = seller
-            h.updatedAt = Date()
+            apply(h)
             CollectionOps.log("Edited copy", ref: ref, in: ctx)
-            try? ctx.save()
         } else {
-            let h = CollectionOps.add(ref, detail: detail, variant: variant, condition: condition, quantity: quantity,
-                                      graded: graded, company: company, grade: grade, purchaseCents: cents, currency: currency,
-                                      acquired: hasDate ? acquired : nil, location: location, notes: notes, in: ctx)
-            h.certNumber = graded ? cert : ""
-            h.seller = seller
-            try? ctx.save()
+            _ = CollectionOps.snapshot(for: ref, detail: detail, in: ctx)
+            let h = Holding(cardKey: ref.key, variantKey: variantKey, quantity: quantity, condition: condition)
+            apply(h)
+            ctx.insert(h)
+            CollectionOps.log(graded ? "Added graded \(company) \(grade)" : "Added \(VariantLabel.describe(variantKey))", ref: ref, in: ctx)
         }
+        try? ctx.save()
         dismiss()
     }
 }
 
 struct ZoomView: View {
-    let base: String?
+    let ref: CardRef
     @Environment(\.dismiss) private var dismiss
     @State private var scale: CGFloat = 1
     @State private var last: CGFloat = 1
@@ -665,7 +826,7 @@ struct ZoomView: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             Color.black.ignoresSafeArea()
-            CardImage(base: base, quality: .high)
+            CardImage(ref: ref, quality: .high)
                 .scaleEffect(scale)
                 .offset(offset)
                 .gesture(MagnificationGesture()
@@ -674,7 +835,7 @@ struct ZoomView: View {
                 .simultaneousGesture(DragGesture()
                     .onChanged { offset = CGSize(width: lastOffset.width + $0.translation.width, height: lastOffset.height + $0.translation.height) }
                     .onEnded { _ in lastOffset = offset })
-                .onTapGesture(count: 2) { withAnimation { scale = 1; last = 1; offset = .zero; lastOffset = .zero } }
+                .onTapGesture(count: 2) { withAnimation(Theme.anim()) { scale = 1; last = 1; offset = .zero; lastOffset = .zero } }
                 .padding()
             Button { dismiss() } label: {
                 Image(systemName: "xmark").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)

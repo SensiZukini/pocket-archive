@@ -81,7 +81,7 @@ struct JapanShoppingBlock: View {
         }
         .padding(14)
         .background(Theme.panel, in: RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.yellow.opacity(0.35)))
+        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.accent.opacity(0.35)))
     }
 
     private func marketButton(_ m: Market) -> some View {

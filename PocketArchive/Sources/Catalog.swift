@@ -178,6 +178,8 @@ struct CardDetail: Codable, Hashable, Identifiable {
     var updated: String?
     var thirdParty: ThirdParty?
     var pricing: Pricing?
+    /// Per-variant records (edition, finish, stamps, pricing). Snake case matches the API.
+    var variants_detailed: [VariantDetailed]?
 }
 
 /// Decodes either a JSON string or number into a string (attack damage is either "30+" or 30).
@@ -405,6 +407,11 @@ actor CatalogAPI {
     func cards(_ lang: CardLang, illustrator: String) async throws -> [CardBrief] {
         let q = illustrator.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed.subtracting(CharacterSet(charactersIn: "&=+:"))) ?? illustrator
         return try await get("/\(lang.rawValue)/cards?illustrator=eq:\(q)")
+    }
+
+    /// Illustrator names as the catalog lists them (unnormalized; see ArtistDirectory).
+    func illustrators(_ lang: CardLang) async throws -> [String] {
+        try await get("/\(lang.rawValue)/illustrators")
     }
 
     func clearCache() {

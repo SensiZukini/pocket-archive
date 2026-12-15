@@ -23,7 +23,6 @@ struct PokedexView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                TitlePill(title: "Pokédex", systemImage: "circle.circle")
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text("\(caughtCount)").font(.system(size: 30, weight: .heavy)).monospacedDigit().foregroundStyle(Theme.text)
                     Text("/ \(total) Caught").font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.secondary)
@@ -66,13 +65,13 @@ struct PokedexView: View {
             .padding(16)
         }
         .screenBackground()
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle("Pokédex")
+        .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showGens) {
             GenerationSheet(selection: $gen, generations: db.generations)
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
         }
-        .appDestinations()
     }
 }
 
@@ -210,7 +209,7 @@ struct SpeciesDetailView: View {
                         stat("Your value", app.hideValues ? "••••" : (ownedValue.priced == 0 ? "Unavailable" : Money.format(cents: ownedValue.cents, currency: "USD")))
                         stat("Priced", "\(ownedValue.priced) of \(ownedValue.total) owned")
                     }
-                    ProgressLine(value: scoped.isEmpty ? 0 : Double(have) / Double(scoped.count), gradient: [Theme.green, Theme.yellow])
+                    ProgressLine(value: scoped.isEmpty ? 0 : Double(have) / Double(scoped.count), gradient: [Theme.green, Theme.accent])
                     ScopePicker()
                     HStack(spacing: 10) {
                         Button { createMasterSet(s) } label: { Label("Master Set list", systemImage: "list.star") }
@@ -280,7 +279,7 @@ struct SpeciesDetailView: View {
         for lang in CardLang.allCases {
             do {
                 let briefs = try await CatalogAPI.shared.cards(lang, dexId: dexId)
-                out += briefs.map { CardRef(lang: lang, brief: $0) }
+                out += briefs.map { CardRef(lang: lang, brief: $0) }.physicalOnly()
             } catch {
                 errs.append("\(lang.label) cards: \(error.localizedDescription)")
             }
@@ -339,7 +338,7 @@ struct IllustratorView: View {
             guard cards.isEmpty else { return }
             var out: [CardRef] = []
             for lang in CardLang.allCases {
-                do { out += try await CatalogAPI.shared.cards(lang, illustrator: name).map { CardRef(lang: lang, brief: $0) } }
+                do { out += try await CatalogAPI.shared.cards(lang, illustrator: name).map { CardRef(lang: lang, brief: $0) }.physicalOnly() }
                 catch { errors.append("\(lang.label): \(error.localizedDescription)") }
             }
             cards = out

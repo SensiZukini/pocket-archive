@@ -37,10 +37,10 @@ final class ScreenshotTour: XCTestCase {
     }
 
     func testTour() {
-        shot("01-home", wait: 3)
+        shot("01-explore", wait: 3)
         if tapContaining("English Pokémon TCG") {
             shot("02-series", wait: 5)
-            if tapContaining("Base, English") || tapContaining("Base") {
+            if tapContaining("Base") {
                 shot("03-sets", wait: 5)
                 if tapContaining("Base Set") {
                     shot("04-set-grid", wait: 7)
@@ -49,21 +49,34 @@ final class ScreenshotTour: XCTestCase {
                 }
             }
         }
-        _ = tapFirst(["Pokédex", "tab-explore"])
-        shot("06-pokedex", wait: 4)
-        _ = tapFirst(["Lists", "tab-lists"])
-        shot("07-lists")
-        _ = tapFirst(["Search", "tab-scan"])
-        shot("08-search")
-        _ = tapFirst(["Profile", "tab-profile"])
-        shot("09-profile")
-        _ = tapFirst(["Artists", "tab-artists"])
-        shot("10-artists", wait: 5)
+        _ = tapFirst(["tab-collection"])
+        shot("06-collection")
+        _ = tapFirst(["tab-scan"])
+        shot("07-scan")
+        _ = tapFirst(["tab-artists"])
+        shot("08-artists", wait: 6)
+        _ = tapFirst(["tab-lists"])
+        shot("09-lists")
+        _ = tapFirst(["tab-profile"])
+        shot("10-profile")
+        if tapContaining("Settings") { shot("11-settings", wait: 2) }
+    }
+
+    func testExtras() {
+        _ = tapFirst(["tab-explore"])
+        if tapContaining("Finish guide") { shot("12-finish-guide", wait: 2); app.navigationBars.buttons.firstMatch.tap() }
+        if tapContaining("Printing explorer") {
+            let field = app.textFields.firstMatch
+            if field.waitForExistence(timeout: 5) { field.tap(); field.typeText("Absol") }
+            shot("13-printing-explorer", wait: 2)
+            if tapContaining("Absol ·") { shot("14-family", wait: 8) }
+        }
     }
 
     func testCardDetail() {
         // Open a well-known card through search: Absol from Japanese and English catalogs.
-        _ = tapFirst(["Search", "tab-explore"])
+        _ = tapFirst(["tab-explore"])
+        _ = tapFirst(["explore-search"])
         let field = app.textFields.firstMatch
         if field.waitForExistence(timeout: 6) {
             field.tap()

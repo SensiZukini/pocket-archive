@@ -28,6 +28,11 @@ final class Holding {
     var disposed: Bool = false
     var createdAt: Date = Date()
     var updatedAt: Date = Date()
+    /// Wants a better copy (Upgrade Tracking).
+    var upgradeWanted: Bool = false
+    var upgradeTarget: String = ""
+    /// Scan session that created this lot (for receipts and undo).
+    var scanSessionId: UUID? = nil
 
     init(cardKey: String, variant: VariantKind, quantity: Int = 1, condition: Condition = .nm) {
         self.uid = UUID()
@@ -37,7 +42,18 @@ final class Holding {
         self.conditionRaw = condition.rawValue
     }
 
+    init(cardKey: String, variantKey: String, quantity: Int = 1, condition: Condition = .nm) {
+        self.uid = UUID()
+        self.cardKey = cardKey
+        self.variantRaw = variantKey
+        self.quantity = quantity
+        self.conditionRaw = condition.rawValue
+    }
+
+    /// Legacy flag view (only meaningful for legacy keys).
     var variant: VariantKind { VariantKind(rawValue: variantRaw) ?? .normal }
+    var variantLabel: String { VariantLabel.describe(variantRaw) }
+    var needsVariantReview: Bool { VariantMigration.isLegacy(variantRaw) }
     var condition: Condition { Condition(rawValue: conditionRaw) ?? .unknown }
 }
 
@@ -58,8 +74,11 @@ final class CardSnapshot {
     var illustrator: String = ""
     /// Variant raw value -> USD cents (TCGplayer market). Missing key = price unavailable.
     var usdPricesJSON: String = "{}"
+    var eurPricesJSON: String = "{}"
     var priceUpdated: String = ""
     var savedAt: Date = Date()
+    var hp: Int = 0
+    var setOfficial: Int = 0
 
     init(ref: CardRef) {
         cardKey = ref.key
@@ -79,6 +98,12 @@ final class CardSnapshot {
     var usdPrices: [String: Int] {
         (try? JSONDecoder().decode([String: Int].self, from: Data(usdPricesJSON.utf8))) ?? [:]
     }
+    var eurPrices: [String: Int] {
+        (try? JSONDecoder().decode([String: Int].self, from: Data(eurPricesJSON.utf8))) ?? [:]
+    }
+    func price(_ variantKey: String, currency: PriceCurrencyPref) -> Int? {
+        currency == .usd ? usdPrices[variantKey] : eurPrices[variantKey]
+    }
 
     func apply(detail d: CardDetail) {
         name = d.name
@@ -90,9 +115,20 @@ final class CardSnapshot {
         rarity = d.rarity ?? ""
         illustrator = d.illustrator ?? ""
         var prices: [String: Int] = [:]
-        for v in VariantKind.allCases { if let c = d.usdCents(for: v) { prices[v.rawValue] = c } }
+        var eur: [String: Int] = [:]
+        // Legacy keys are only priced when the card has no detailed variants (unambiguous).
+        if d.variants_detailed?.isEmpty ?? true {
+            for v in VariantKind.allCases { if let c = d.usdCents(for: v) { prices[v.rawValue] = c } }
+        }
+        for v in d.cardVariants {
+            if let c = v.usdCents { prices[v.key] = c }
+            if let c = v.eurCents { eur[v.key] = c }
+        }
         usdPricesJSON = (try? String(data: JSONEncoder().encode(prices), encoding: .utf8)) ?? "{}"
+        eurPricesJSON = (try? String(data: JSONEncoder().encode(eur), encoding: .utf8)) ?? "{}"
         priceUpdated = d.pricing?.tcgplayer?.updated ?? ""
+        hp = d.hp ?? 0
+        setOfficial = d.set?.cardCount?.official ?? 0
         savedAt = Date()
     }
 }
@@ -215,7 +251,8 @@ final class ActivityEvent {
 
 enum Schema1 {
     static var models: [any PersistentModel.Type] {
-        [Holding.self, CardSnapshot.self, CardList.self, ListEntry.self, Binder.self, ActivityEvent.self]
+        [Holding.self, CardSnapshot.self, CardList.self, ListEntry.self, Binder.self, ActivityEvent.self,
+         CardNote.self, PriceObservation.self, PortfolioSnapshot.self, ProfileRecord.self, ScanSessionRecord.self, ScanItemRecord.self]
     }
 }
 
@@ -274,6 +311,33 @@ enum CollectionOps {
         return h
     }
 
+    /// Adds by exact variant key (detailed or legacy). Same merge rules as `add`.
+    @discardableResult
+    static func add(_ ref: CardRef, detail: CardDetail?, variantKey: String, condition: Condition,
+                    quantity: Int = 1, scanSession: UUID? = nil, in ctx: ModelContext) -> Holding {
+        _ = snapshot(for: ref, detail: detail, in: ctx)
+        let key = ref.key
+        let cr = condition.rawValue
+        let vk = variantKey
+        let fd = FetchDescriptor<Holding>(predicate: #Predicate {
+            $0.cardKey == key && $0.variantRaw == vk && $0.conditionRaw == cr && $0.graded == false && $0.disposed == false
+        })
+        if scanSession == nil,
+           let lot = (try? ctx.fetch(fd))?.first(where: { $0.purchaseCents == nil && $0.location.isEmpty && $0.notes.isEmpty }) {
+            lot.quantity += quantity
+            lot.updatedAt = Date()
+            log("Added \(VariantLabel.describe(vk))", ref: ref, in: ctx)
+            try? ctx.save()
+            return lot
+        }
+        let h = Holding(cardKey: key, variantKey: vk, quantity: quantity, condition: condition)
+        h.scanSessionId = scanSession
+        ctx.insert(h)
+        log(scanSession == nil ? "Added \(VariantLabel.describe(vk))" : "Added from scan", ref: ref, in: ctx)
+        try? ctx.save()
+        return h
+    }
+
     static func decrement(_ h: Holding, ref: CardRef?, in ctx: ModelContext) {
         if h.quantity > 1 {
             h.quantity -= 1
@@ -281,7 +345,7 @@ enum CollectionOps {
         } else {
             ctx.delete(h)
         }
-        log("Removed \(h.variant.label)", ref: ref, in: ctx)
+        log("Removed \(h.variantLabel)", ref: ref, in: ctx)
         try? ctx.save()
     }
 
@@ -339,6 +403,7 @@ struct Ownership {
 
     func qty(_ key: String) -> Int { qtyByKey[key] ?? 0 }
     func qty(_ key: String, _ v: VariantKind) -> Int { qtyByKeyVariant[key + "#" + v.rawValue] ?? 0 }
+    func qty(_ key: String, variantKey: String) -> Int { qtyByKeyVariant[key + "#" + variantKey] ?? 0 }
     func owns(_ key: String) -> Bool { qty(key) > 0 }
     var totalCards: Int { qtyByKey.values.reduce(0, +) }
     var uniqueCards: Int { qtyByKey.count }
@@ -352,5 +417,132 @@ struct Ownership {
         let l = Double(level - 1)
         let lo = l * l, hi = (l + 1) * (l + 1)
         return (Double(uniqueVariants) - lo) / max(1, hi - lo)
+    }
+}
+
+// MARK: - Variant labels
+
+enum VariantLabel {
+    /// Human label for a stored variant key (legacy flag or canonical detailed key).
+    static func describe(_ key: String) -> String {
+        if let k = VariantKind(rawValue: key) { return k.label }
+        let p = key.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+        guard p.count == 5 else { return key }
+        let v = CardVariant(key: key, finish: p[0], subtype: p[1] == "-" ? nil : p[1],
+                            stamps: p[2] == "-" ? [] : p[2].split(separator: ",").map(String.init),
+                            foil: p[3] == "-" ? nil : p[3], size: p[4], fromDetailed: true)
+        return v.summary
+    }
+}
+
+// MARK: - Newer models (added in schema v2; all fields have defaults for lightweight migration)
+
+/// Private note on a card (never shared).
+@Model
+final class CardNote {
+    var uid: UUID = UUID()
+    var cardKey: String = ""
+    var body: String = ""
+    var updatedAt: Date = Date()
+    init(cardKey: String) { self.uid = UUID(); self.cardKey = cardKey }
+}
+
+/// A price quote seen by this device (provider aggregate, not a sale). Unique per
+/// card+variant+provider+source update time, so re-opening a card never duplicates history.
+@Model
+final class PriceObservation {
+    var cardKey: String = ""
+    var variantKey: String = ""
+    var provider: String = ""
+    var currency: String = "USD"
+    var amountCents: Int = 0
+    var sourceUpdated: Date = Date()
+    var retrievedAt: Date = Date()
+    init(cardKey: String, variantKey: String, provider: String, currency: String, amountCents: Int, sourceUpdated: Date) {
+        self.cardKey = cardKey; self.variantKey = variantKey; self.provider = provider
+        self.currency = currency; self.amountCents = amountCents; self.sourceUpdated = sourceUpdated
+    }
+}
+
+/// Daily collection value computed on device from stored prices.
+@Model
+final class PortfolioSnapshot {
+    var day: String = ""
+    var currency: String = "USD"
+    var pricedCents: Int = 0
+    var pricedLots: Int = 0
+    var totalLots: Int = 0
+    var takenAt: Date = Date()
+    init(day: String, currency: String) { self.day = day; self.currency = currency }
+}
+
+/// Profile for this account's store.
+@Model
+final class ProfileRecord {
+    var displayName: String = "Collector"
+    var handle: String = ""
+    var bio: String = ""
+    var language: String = "both"
+    var avatarFile: String = ""
+    var bannerFile: String = ""
+    var bannerPaletteRaw: String = ""
+    var joined: Date = Date()
+    var updatedAt: Date = Date()
+    init() {}
+}
+
+enum ScanItemState: String, Codable {
+    case pending, matched, needsReview, failed, committed, discarded
+    var label: String {
+        switch self {
+        case .pending: return "Pending"; case .matched: return "Matched"; case .needsReview: return "Needs review"
+        case .failed: return "Failed"; case .committed: return "Added"; case .discarded: return "Removed"
+        }
+    }
+}
+
+@Model
+final class ScanSessionRecord {
+    var uid: UUID = UUID()
+    var startedAt: Date = Date()
+    var committedAt: Date? = nil
+    var statusRaw: String = "open"
+    var receiptJSON: String = ""
+    init() { self.uid = UUID() }
+}
+
+/// One captured card in a scan session. The photo thumbnail stays on this device.
+@Model
+final class ScanItemRecord {
+    var uid: UUID = UUID()
+    var sessionId: UUID = UUID()
+    var capturedAt: Date = Date()
+    var stateRaw: String = ScanItemState.pending.rawValue
+    @Attribute(.externalStorage) var thumbnail: Data? = nil
+    var ocrText: String = ""
+    /// Chosen draft match.
+    var refJSON: String = ""
+    var variantKey: String = ""
+    var finishStatus: String = ""
+    var conditionRaw: String = Condition.nm.rawValue
+    var quantity: Int = 1
+    /// Up to two alternatives (JSON [CardRef]) plus evidence lines.
+    var alternativesJSON: String = "[]"
+    var evidence: String = ""
+    var failure: String = ""
+    var committedHoldingId: UUID? = nil
+    init(sessionId: UUID) { self.uid = UUID(); self.sessionId = sessionId }
+
+    var state: ScanItemState {
+        get { ScanItemState(rawValue: stateRaw) ?? .pending }
+        set { stateRaw = newValue.rawValue }
+    }
+    var ref: CardRef? {
+        get { try? JSONDecoder().decode(CardRef.self, from: Data(refJSON.utf8)) }
+        set { refJSON = newValue.flatMap { try? String(data: JSONEncoder().encode($0), encoding: .utf8) } ?? "" }
+    }
+    var alternatives: [CardRef] {
+        get { (try? JSONDecoder().decode([CardRef].self, from: Data(alternativesJSON.utf8))) ?? [] }
+        set { alternativesJSON = (try? String(data: JSONEncoder().encode(Array(newValue.prefix(2))), encoding: .utf8)) ?? "[]" }
     }
 }

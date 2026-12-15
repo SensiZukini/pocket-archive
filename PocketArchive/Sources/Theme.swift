@@ -1,17 +1,54 @@
 import SwiftUI
+import UIKit
 
+/// Design tokens. See DESIGN.md (source of truth). Neutrals adapt to light/dark through dynamic
+/// UIColors; the accent pair comes from the user's palette in Settings → Appearance.
 enum Theme {
-    static let bg = Color(hex: 0x20242E)
-    static let panel = Color(hex: 0x272D38)
-    static let deep = Color(hex: 0x15191F)
-    static let border = Color(hex: 0x343B48)
-    static let selected = Color(hex: 0x495264)
-    static let text = Color(hex: 0xF8F9FC)
-    static let secondary = Color(hex: 0x9BA3B7)
-    static let yellow = Color(hex: 0xFFDC48)
-    static let green = Color(hex: 0x2DE39D)
-    static let blue = Color(hex: 0x2EB6F6)
-    static let coral = Color(hex: 0xFF6B6B)
+    /// Reading `style` inside a view body registers an Observation dependency, so palette and
+    /// density changes re-render exactly the views that use them.
+    static var style: ThemeStyle {
+        get { ThemeStore.shared.style }
+        set { ThemeStore.shared.style = newValue }
+    }
+
+    static let bg = dyn(light: 0xF4F5FB, dark: 0x12132B)
+    static let panel = dyn(light: 0xFFFFFF, dark: 0x1C1E3D)
+    static let deep = dyn(light: 0xE8EAF6, dark: 0x0B0C1F)
+    static let border = dyn(light: 0xD8DBEE, dark: 0x2D3058)
+    static let selected = dyn(light: 0xDCE1FF, dark: 0x363A7C)
+    static let text = dyn(light: 0x15173A, dark: 0xF4F5FF)
+    static let secondary = dyn(light: 0x575C88, dark: 0xA4A9D3)
+    /// Positive / owned.
+    static let green = dyn(light: 0x0E9F74, dark: 0x34D8A6)
+    /// Informational.
+    static let blue = dyn(light: 0x2F5BEA, dark: 0x6E92FF)
+    /// Warnings and destructive emphasis.
+    static let coral = dyn(light: 0xD9473A, dark: 0xFF7A6B)
+
+    static var accent: Color { style.palette.accent }
+    static var accent2: Color { style.palette.accent2 }
+    /// Text/icons placed on top of `accent`.
+    static var onAccent: Color { style.palette.onAccent }
+    /// Legacy name kept so older call sites read naturally; it is the accent.
+    static var yellow: Color { accent }
+
+    static var colorful: Bool { style.colorful }
+    static var compact: Bool { style.compact }
+    static var reduceMotion: Bool { style.reduceMotion }
+    static var gridMin: CGFloat { style.compact ? 118 : 150 }
+
+    /// Hero wash used at the top of primary screens (flat in Subtle mode).
+    static var hero: LinearGradient {
+        style.colorful
+        ? LinearGradient(colors: [accent.opacity(0.55), accent2.opacity(0.28), bg], startPoint: .topLeading, endPoint: .bottom)
+        : LinearGradient(colors: [panel, bg], startPoint: .top, endPoint: .bottom)
+    }
+
+    static func anim(_ a: Animation = .easeOut(duration: 0.18)) -> Animation? { style.reduceMotion ? nil : a }
+
+    static func dyn(light: UInt32, dark: UInt32) -> Color {
+        Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
+    }
 
     static func typeColor(_ type: String) -> Color {
         switch type.lowercased() {
@@ -35,6 +72,56 @@ enum Theme {
         case "colorless", "normal": return Color(hex: 0xA0A29F)
         default: return Color(hex: 0x7A8499)
         }
+    }
+}
+
+enum AccentPalette: String, CaseIterable, Identifiable, Codable {
+    case cobalt, coral, mint, sunflower, violet
+    var id: String { rawValue }
+    var label: String { rawValue.capitalized }
+    var accent: Color {
+        switch self {
+        case .cobalt: return Theme.dyn(light: 0x3159F0, dark: 0x5B82FF)
+        case .coral: return Theme.dyn(light: 0xE5533F, dark: 0xFF7A63)
+        case .mint: return Theme.dyn(light: 0x0E9F74, dark: 0x3EE0AE)
+        case .sunflower: return Theme.dyn(light: 0xD99A00, dark: 0xFFCB3D)
+        case .violet: return Theme.dyn(light: 0x7447E8, dark: 0xA483FF)
+        }
+    }
+    var accent2: Color {
+        switch self {
+        case .cobalt: return Theme.dyn(light: 0xE5533F, dark: 0xFF7A63)
+        case .coral: return Theme.dyn(light: 0x0E9F74, dark: 0x3EE0AE)
+        case .mint: return Theme.dyn(light: 0x3159F0, dark: 0x5B82FF)
+        case .sunflower: return Theme.dyn(light: 0x7447E8, dark: 0xA483FF)
+        case .violet: return Theme.dyn(light: 0xD99A00, dark: 0xFFCB3D)
+        }
+    }
+    var onAccent: Color {
+        switch self {
+        case .sunflower, .mint: return Color(hex: 0x14163A)
+        default: return .white
+        }
+    }
+}
+
+@Observable
+final class ThemeStore {
+    static let shared = ThemeStore()
+    var style = ThemeStyle()
+}
+
+struct ThemeStyle: Equatable {
+    var palette: AccentPalette = .cobalt
+    var colorful = true
+    var compact = false
+    var reduceMotion = false
+}
+
+extension UIColor {
+    convenience init(hex: UInt32) {
+        self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+                  blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
     }
 }
 
@@ -80,9 +167,9 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 17, weight: .bold))
-            .foregroundStyle(Theme.deep)
+            .foregroundStyle(Theme.onAccent)
             .frame(maxWidth: .infinity, minHeight: 50)
-            .background(Theme.yellow.opacity(configuration.isPressed ? 0.8 : 1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(Theme.accent.opacity(configuration.isPressed ? 0.8 : 1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }
 
@@ -106,7 +193,7 @@ struct Segmented<T: Hashable>: View {
         HStack(spacing: 4) {
             ForEach(items, id: \.0) { item in
                 Button {
-                    withAnimation(.easeOut(duration: 0.15)) { selection = item.0 }
+                    withAnimation(Theme.anim()) { selection = item.0 }
                 } label: {
                     Text(item.1)
                         .font(.system(size: compact ? 13 : 14, weight: .semibold))
@@ -149,7 +236,7 @@ struct SearchField: View {
 
 struct ProgressLine: View {
     let value: Double
-    var gradient: [Color] = [Theme.coral, Theme.yellow]
+    var gradient: [Color] = [Theme.accent2, Theme.accent]
     var height: CGFloat = 6
     var body: some View {
         GeometryReader { geo in

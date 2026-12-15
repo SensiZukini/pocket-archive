@@ -20,8 +20,17 @@ targets:
     sources:
       - path: PocketArchive/Sources
       - path: PocketArchive/Resources
+    info:
+      path: PocketArchive/Info.plist
+      properties:
+        PASupabaseURL: $(PA_SUPABASE_URL)
+        PASupabaseAnonKey: $(PA_SUPABASE_ANON_KEY)
     settings:
       base:
+        # Public project URL and anon key only (safe for clients; data is protected by RLS).
+        # Leave empty to build a device-only app. Never put a service-role key here.
+        PA_SUPABASE_URL: ""
+        PA_SUPABASE_ANON_KEY: ""
         PRODUCT_BUNDLE_IDENTIFIER: app.pocketarchive.ios
         PRODUCT_NAME: Pocket Archive
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -31,12 +40,23 @@ targets:
         INFOPLIST_KEY_NSCameraUsageDescription: Pocket Archive uses the camera to read the name and number printed on a card so it can suggest matching catalog cards. Photos are processed on this device.
         INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Choose a photo of a card to identify it. Photos are processed on this device.
         INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
-        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleLightContent
-        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: "YES"
         INFOPLIST_KEY_UIFileSharingEnabled: "YES"
+  PocketArchiveTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: PocketArchiveTests
+    dependencies:
+      - target: PocketArchive
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        PRODUCT_BUNDLE_IDENTIFIER: app.pocketarchive.ios.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Pocket Archive.app/Pocket Archive"
+        BUNDLE_LOADER: "$(TEST_HOST)"
   PocketArchiveUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -54,7 +74,9 @@ schemes:
     build:
       targets:
         PocketArchive: all
+        PocketArchiveTests: [test]
         PocketArchiveUITests: [test]
     test:
       targets:
+        - PocketArchiveTests
         - PocketArchiveUITests

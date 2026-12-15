@@ -18,7 +18,7 @@ struct BindersView: View {
                     NavigationLink(value: Route.binder(b.uid)) {
                         let slots = b.slots
                         HStack(spacing: 12) {
-                            Image(systemName: "book.closed.fill").font(.system(size: 26)).foregroundStyle(Theme.yellow)
+                            Image(systemName: "book.closed.fill").font(.system(size: 26)).foregroundStyle(Theme.accent)
                                 .frame(width: 50, height: 50).background(Theme.deep, in: RoundedRectangle(cornerRadius: 12))
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(b.name).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
@@ -53,6 +53,7 @@ struct BinderDetailView: View {
     @State private var showPDF = false
     @State private var undoStack: [String] = []
     @State private var overview = false
+    @State private var pending: BinderChange?
 
     var body: some View {
         if let b = binders.first(where: { $0.uid == binderId }) {
@@ -89,13 +90,13 @@ struct BinderDetailView: View {
                             Text("12-pocket (4×3)").tag("4x3")
                         }
                         Button("Insert blank page here") { mutate(b) { s in s.insert(contentsOf: (0..<per).map { _ in BinderSlot(ref: nil) }, at: min(s.count, page * per)) } }
-                        Button("Remove blank pockets (compact)") { mutate(b) { s in s.removeAll { $0.ref == nil } } }
-                        Button("Sort by set & number") { mutate(b) { s in s.sort { a, c in
+                        Button("Remove blank pockets (compact)") { propose(b, "Remove blank pockets") { s in s.removeAll { $0.ref == nil } } }
+                        Button("Sort by set & number") { propose(b, "Sort by set & number") { s in s.sort { a, c in
                             guard let x = a.ref, let y = c.ref else { return a.ref != nil }
                             if x.lang != y.lang { return x.lang == .en }
                             return x.setId == y.setId ? naturalLess(x.localId, y.localId) : naturalLess(x.setId, y.setId)
                         } } }
-                        Button("Pair English/Japanese by number") { mutate(b) { s in s.sort { a, c in
+                        Button("Pair English/Japanese by number") { propose(b, "Pair English/Japanese by number") { s in s.sort { a, c in
                             guard let x = a.ref, let y = c.ref else { return a.ref != nil }
                             return x.localId == y.localId ? x.lang == .en : naturalLess(x.localId, y.localId)
                         } } }
@@ -161,6 +162,13 @@ struct BinderDetailView: View {
         .navigationTitle("Binder")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showPDF) { BinderPrintSheet(binder: b, own: own) }
+        .sheet(item: $pending) { change in
+            BinderChangePreview(change: change, per: b.pocketsPerPage) {
+                mutate(b) { s in s = change.after }
+                pending = nil
+            } cancel: { pending = nil }
+            .presentationDetents([.medium, .large])
+        }
     }
 
     private func pageGrid(_ b: Binder, slots: [BinderSlot], page p: Int, own: Ownership, mini: Bool) -> some View {
@@ -191,7 +199,7 @@ struct BinderDetailView: View {
             RoundedRectangle(cornerRadius: mini ? 2 : 6).fill(Theme.panel)
                 .aspectRatio(63.0 / 88.0, contentMode: .fit)
             if let r = slot?.ref {
-                CardImage(base: r.image, dimmed: !isOwned)
+                CardImage(ref: r, dimmed: !isOwned)
                 if !mini && !isOwned {
                     VStack { Spacer(); Text("Missing").font(.system(size: 9, weight: .bold)).padding(.horizontal, 4).background(Theme.deep.opacity(0.8), in: Capsule()) }
                         .foregroundStyle(Theme.text).padding(3)
@@ -204,6 +212,13 @@ struct BinderDetailView: View {
         .accessibilityElement()
         .accessibilityLabel(slot?.ref.map { "\($0.name) \($0.localId), \(isOwned ? "owned" : "missing")" } ?? "Empty pocket")
         .accessibilityHint("Pocket \(index + 1). Select, then select another pocket to swap.")
+    }
+
+    /// Bulk rearrangements are previewed before they are applied (Binder Change Preview).
+    private func propose(_ b: Binder, _ title: String, _ change: (inout [BinderSlot]) -> Void) {
+        var s = b.slots
+        change(&s)
+        pending = BinderChange(title: title, before: b.slots, after: s)
     }
 
     private func mutate(_ b: Binder, _ change: (inout [BinderSlot]) -> Void) {
@@ -219,6 +234,65 @@ struct BinderDetailView: View {
             let need = max(i, j) + 1
             while s.count < need { s.append(BinderSlot(ref: nil)) }
             s.swapAt(i, j)
+        }
+    }
+}
+
+struct BinderChange: Identifiable {
+    let id = UUID()
+    let title: String
+    let before: [BinderSlot]
+    let after: [BinderSlot]
+}
+
+struct BinderChangePreview: View {
+    let change: BinderChange
+    let per: Int
+    let apply: () -> Void
+    let cancel: () -> Void
+
+    var body: some View {
+        let n = max(change.before.count, change.after.count)
+        let moved = (0..<n).filter { i in
+            let a = i < change.before.count ? change.before[i].ref?.key : nil
+            let c = i < change.after.count ? change.after[i].ref?.key : nil
+            return a != c
+        }
+        let pagesBefore = max(1, Int(ceil(Double(change.before.count) / Double(per))))
+        let pagesAfter = max(1, Int(ceil(Double(change.after.count) / Double(per))))
+        let touchedPages = Set(moved.map { $0 / per + 1 }).sorted()
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(change.title).font(.system(size: 22, weight: .heavy)).foregroundStyle(Theme.text)
+                    Panel {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("\(moved.count) pockets change").font(.system(size: 16, weight: .bold)).foregroundStyle(moved.isEmpty ? Theme.green : Theme.accent)
+                            Text("Pages: \(pagesBefore) → \(pagesAfter)").font(.system(size: 14)).foregroundStyle(Theme.text)
+                            if !touchedPages.isEmpty {
+                                Text("Pages to re-sleeve: \(touchedPages.prefix(30).map(String.init).joined(separator: ", "))\(touchedPages.count > 30 ? "…" : "")")
+                                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                            }
+                            Text("You can undo this from Arrange afterwards.").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                        }
+                    }
+                    ForEach(moved.prefix(40), id: \.self) { i in
+                        HStack {
+                            Text("Pocket \(i + 1) (p.\(i / per + 1))").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.secondary).frame(width: 110, alignment: .leading)
+                            Text(i < change.before.count ? (change.before[i].ref?.name ?? "empty") : "—").font(.system(size: 13)).foregroundStyle(Theme.secondary).lineLimit(1)
+                            Image(systemName: "arrow.right").font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                            Text(i < change.after.count ? (change.after[i].ref?.name ?? "empty") : "removed").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
+                        }
+                    }
+                    if moved.count > 40 { Text("and \(moved.count - 40) more").font(.system(size: 12)).foregroundStyle(Theme.secondary) }
+                }
+                .padding(16)
+            }
+            .screenBackground()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel", action: cancel) }
+                ToolbarItem(placement: .confirmationAction) { Button("Apply", action: apply).disabled(moved.isEmpty) }
+            }
         }
     }
 }

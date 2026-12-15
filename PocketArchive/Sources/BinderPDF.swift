@@ -343,7 +343,9 @@ struct BinderPrintSheet: View {
     let binder: Binder
     let own: Ownership
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppState.self) private var app
     @State private var s = PrintSettings()
+    @State private var appliedDefaults = false
     @State private var preview: UIImage?
     @State private var progress: Double?
     @State private var output: URL?
@@ -420,7 +422,13 @@ struct BinderPrintSheet: View {
             .navigationTitle("Print binder")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
-            .task { await makePreview() }
+            .task {
+                if !appliedDefaults {
+                    appliedDefaults = true
+                    s.paper = app.settings.paper == .letter ? .letter : .a4
+                }
+                await makePreview()
+            }
         }
     }
 

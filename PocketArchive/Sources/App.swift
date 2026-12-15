@@ -3,82 +3,95 @@ import SwiftData
 
 @main
 struct PocketArchiveApp: App {
-    @State private var app = AppState()
-    let container: ModelContainer
-
-    init() {
-        let schema = Schema(Schema1.models)
-        let config = ModelConfiguration("PocketArchive", schema: schema)
-        do {
-            container = try ModelContainer(for: schema, configurations: [config])
-        } catch {
-            // Never silently wipe a collection. Fall back to an in-memory store and tell the user.
-            container = try! ModelContainer(for: schema, configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
-            storeOpenError = error.localizedDescription
-        }
-    }
+    @State private var accounts = AccountManager.shared
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(app)
-                .preferredColorScheme(.dark)
-                .tint(Theme.yellow)
+            AccountRoot()
+                .environment(accounts)
         }
-        .modelContainer(container)
+    }
+}
+
+/// Rebuilds the whole UI (state, queries, caches) whenever the account changes, so nothing
+/// from a previous account can stay on screen after sign-out or a switch.
+struct AccountRoot: View {
+    @Environment(AccountManager.self) private var accounts
+
+    var body: some View {
+        AccountScoped(accountID: accounts.accountID)
+            .modelContainer(accounts.container)
+            .id(accounts.accountID)
+    }
+}
+
+private struct AccountScoped: View {
+    let accountID: String
+    @State private var app: AppState
+
+    init(accountID: String) {
+        self.accountID = accountID
+        _app = State(initialValue: AppState(account: accountID))
+    }
+
+    var body: some View {
+        RootView()
+            .environment(app)
+            .preferredColorScheme(app.settings.appearance.scheme)
+            .tint(Theme.accent)
+            .task { await PhysicalPolicy.refresh() }
     }
 }
 
 enum AppTab: String, CaseIterable, Identifiable {
-    case sets, pokedex, profile, lists, search
+    case explore, collection, scan, artists, lists, profile
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .sets: return "Sets"; case .pokedex: return "Pokédex"; case .profile: return "Profile"
-        case .lists: return "Lists"; case .search: return "Search"
+        case .explore: return "Explore"; case .collection: return "Collection"; case .scan: return "Scan"
+        case .artists: return "Artists"; case .lists: return "Lists"; case .profile: return "Profile"
         }
     }
     var icon: String {
         switch self {
-        case .sets: return "rectangle.stack.fill"; case .pokedex: return "circle.circle"
-        case .profile: return "person.fill"; case .lists: return "list.bullet.rectangle.portrait.fill"
-        case .search: return "magnifyingglass"
+        case .explore: return "safari.fill"; case .collection: return "square.stack.3d.up.fill"
+        case .scan: return "camera.viewfinder"; case .artists: return "paintpalette.fill"
+        case .lists: return "list.bullet.rectangle.portrait.fill"; case .profile: return "person.crop.circle.fill"
         }
     }
 }
 
-var storeOpenError: String?
-
+/// Per-account UI state. Settings are stored per account.
 @Observable
 final class AppState {
-    var tab: AppTab = .sets
+    let account: String
+    var tab: AppTab = .explore
     var presentedCard: CardRef?
-    var scope: LangScope {
-        didSet { UserDefaults.standard.set(scope.rawValue, forKey: "langScope") }
+    var settings: SettingsData {
+        didSet {
+            SettingsStore.save(settings, account: account)
+            if settings.themeStyle != Theme.style { Theme.style = settings.themeStyle }
+        }
     }
-    var displayName: String {
-        didSet { UserDefaults.standard.set(displayName, forKey: "displayName") }
+
+    init(account: String) {
+        self.account = account
+        let s = SettingsStore.load(account: account)
+        settings = s
+        Theme.style = s.themeStyle
+    }
+
+    var scope: LangScope {
+        get { settings.scope }
+        set { settings.scope = newValue }
     }
     var hideValues: Bool {
-        didSet { UserDefaults.standard.set(hideValues, forKey: "hideValues") }
+        get { settings.hideValues }
+        set { settings.hideValues = newValue }
     }
     var quickCondition: Condition {
-        didSet { UserDefaults.standard.set(quickCondition.rawValue, forKey: "quickCondition") }
-    }
-    let joined: Date
-
-    init() {
-        let d = UserDefaults.standard
-        scope = LangScope(rawValue: d.string(forKey: "langScope") ?? "") ?? .both
-        displayName = d.string(forKey: "displayName") ?? "Collector"
-        hideValues = d.bool(forKey: "hideValues")
-        quickCondition = Condition(rawValue: d.string(forKey: "quickCondition") ?? "") ?? .nm
-        if let j = d.object(forKey: "joined") as? Date {
-            joined = j
-        } else {
-            joined = Date()
-            d.set(joined, forKey: "joined")
-        }
+        get { settings.quickCondition }
+        set { settings.quickCondition = newValue }
     }
 
     func open(_ ref: CardRef) { presentedCard = ref }
@@ -86,7 +99,11 @@ final class AppState {
 
 struct RootView: View {
     @Environment(AppState.self) private var app
+    @Environment(AccountManager.self) private var accounts
+    @Environment(\.modelContext) private var ctx
     @Query private var holdings: [Holding]
+    @Query private var profiles: [ProfileRecord]
+    @State private var importMessage: String?
 
     var body: some View {
         @Bindable var app = app
@@ -101,7 +118,7 @@ struct RootView: View {
             }
             .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 62) }
 
-            BottomBar(selection: $app.tab, ownership: Ownership(holdings))
+            BottomBar(selection: $app.tab, ownership: Ownership(holdings), avatar: profiles.first.flatMap { ProfileImages.avatar($0, account: app.account) })
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .sheet(item: $app.presentedCard) { ref in
@@ -111,10 +128,38 @@ struct RootView: View {
                 .presentationCornerRadius(24)
         }
         .overlay(alignment: .top) {
-            if let err = storeOpenError {
+            if let err = accounts.storeError {
                 Text("Storage couldn't open (\(err)). Changes this session won't be saved. Export a backup from Settings once fixed.")
-                    .font(.footnote).padding(10).background(Theme.coral, in: RoundedRectangle(cornerRadius: 10)).padding()
+                    .font(.footnote).foregroundStyle(.white).padding(10).background(Theme.coral, in: RoundedRectangle(cornerRadius: 10)).padding()
             }
+        }
+        .alert("Bring your guest collection?", isPresented: Binding(get: { accounts.pendingGuestImport }, set: { accounts.pendingGuestImport = $0 })) {
+            Button("Import") {
+                GuestImport.markOffered(account: app.account)
+                do { importMessage = try GuestImport.run(into: ctx); Task { await accounts.sync() } }
+                catch { importMessage = "Import failed, nothing changed: \(error.localizedDescription)" }
+            }
+            Button("Not now", role: .cancel) { GuestImport.markOffered(account: app.account) }
+        } message: {
+            Text("This device has cards, lists or binders saved without an account. Copy them into \(accounts.email)? A backup is made first and the guest copy stays on this device. You can also do this later from Settings → Account.")
+        }
+        .alert("Import", isPresented: Binding(get: { importMessage != nil }, set: { if !$0 { importMessage = nil } })) {
+            Button("OK") { importMessage = nil }
+        } message: { Text(importMessage ?? "") }
+        .task {
+            ensureProfile()
+            PortfolioRecorder.recordToday(in: ctx, currency: app.settings.currency)
+            if accounts.isSignedIn { await accounts.sync() }
+        }
+    }
+
+    private func ensureProfile() {
+        if profiles.isEmpty {
+            let p = ProfileRecord()
+            p.displayName = app.settings.displayName
+            if app.account == AccountID.guest, let j = UserDefaults.standard.object(forKey: "joined") as? Date { p.joined = j }
+            ctx.insert(p)
+            try? ctx.save()
         }
     }
 }
@@ -122,11 +167,12 @@ struct RootView: View {
 extension RootView {
     @ViewBuilder func rootView(for tab: AppTab) -> some View {
         switch tab {
-        case .sets: CategoryLandingView()
-        case .pokedex: PokedexView()
-        case .profile: ProfileView()
+        case .explore: ExploreView()
+        case .collection: CollectionView()
+        case .scan: ScanHomeView()
+        case .artists: ArtistsView()
         case .lists: ListsHomeView()
-        case .search: SearchView()
+        case .profile: ProfileView()
         }
     }
 }
@@ -134,6 +180,7 @@ extension RootView {
 struct BottomBar: View {
     @Binding var selection: AppTab
     let ownership: Ownership
+    let avatar: UIImage?
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 0) {
@@ -141,13 +188,15 @@ struct BottomBar: View {
                 Button {
                     selection = tab
                 } label: {
-                    if tab == .profile {
-                        avatar
+                    if tab == .scan {
+                        scanButton
+                    } else if tab == .profile {
+                        avatarView
                     } else {
                         VStack(spacing: 4) {
-                            Capsule().fill(selection == tab ? Theme.yellow : .clear).frame(width: 18, height: 3)
-                            Image(systemName: tab.icon).font(.system(size: 20, weight: .semibold))
-                            Text(tab.label).font(.system(size: 10, weight: .semibold)).lineLimit(1)
+                            Capsule().fill(selection == tab ? Theme.accent : .clear).frame(width: 18, height: 3)
+                            Image(systemName: tab.icon).font(.system(size: 19, weight: .semibold))
+                            Text(tab.label).font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
                         }
                         .foregroundStyle(selection == tab ? Theme.text : Theme.secondary)
                         .frame(maxWidth: .infinity, minHeight: 54)
@@ -156,38 +205,55 @@ struct BottomBar: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(tab.label)
+                .accessibilityIdentifier("tab-\(tab.rawValue)")
                 .accessibilityAddTraits(selection == tab ? .isSelected : [])
             }
         }
-        .padding(.horizontal, 6)
+        .padding(.horizontal, 4)
         .padding(.bottom, 2)
         .background(
-            Theme.deep
+            Theme.panel
                 .overlay(Rectangle().fill(Theme.border).frame(height: 1), alignment: .top)
                 .ignoresSafeArea(edges: .bottom)
         )
     }
 
-    private var avatar: some View {
-        ZStack {
-            Circle().fill(Theme.panel).frame(width: 62, height: 62)
-            Circle()
-                .trim(from: 0, to: max(0.02, ownership.levelProgress))
-                .stroke(Theme.yellow, style: StrokeStyle(lineWidth: 4, lineCap: .round, dash: [6, 3]))
-                .rotationEffect(.degrees(-90))
-                .frame(width: 56, height: 56)
-            Circle().fill(Theme.selected).frame(width: 46, height: 46)
-                .overlay(Image(systemName: "moon.stars.fill").font(.system(size: 20)).foregroundStyle(Theme.text))
-            Text("\(ownership.level)")
-                .font(.system(size: 11, weight: .heavy)).monospacedDigit()
-                .foregroundStyle(Theme.deep)
-                .padding(.horizontal, 7).padding(.vertical, 2)
-                .background(Theme.yellow, in: Capsule())
-                .offset(y: 29)
+    private var scanButton: some View {
+        VStack(spacing: 3) {
+            ZStack {
+                Circle().fill(LinearGradient(colors: [Theme.accent, Theme.accent2], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .frame(width: 50, height: 50)
+                    .shadow(color: Theme.accent.opacity(0.35), radius: 8, y: 3)
+                Image(systemName: "camera.viewfinder").font(.system(size: 21, weight: .bold)).foregroundStyle(Theme.onAccent)
+            }
+            Text("Scan").font(.system(size: 10, weight: .semibold)).foregroundStyle(selection == .scan ? Theme.text : Theme.secondary)
         }
-        .overlay(Circle().stroke(selection == .profile ? Theme.yellow : Theme.border, lineWidth: 1.5).frame(width: 62, height: 62))
-        .offset(y: -14)
+        .offset(y: -8)
         .frame(maxWidth: .infinity)
+    }
+
+    private var avatarView: some View {
+        VStack(spacing: 3) {
+            ZStack {
+                Circle()
+                    .trim(from: 0, to: max(0.02, ownership.levelProgress))
+                    .stroke(Theme.accent, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .frame(width: 34, height: 34)
+                Group {
+                    if let avatar {
+                        Image(uiImage: avatar).resizable().scaledToFill()
+                    } else {
+                        Image(systemName: "person.fill").font(.system(size: 14)).foregroundStyle(Theme.text)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity).background(Theme.selected)
+                    }
+                }
+                .frame(width: 27, height: 27).clipShape(Circle())
+            }
+            Text("Lv \(ownership.level)").font(.system(size: 10, weight: .semibold)).monospacedDigit()
+                .foregroundStyle(selection == .profile ? Theme.text : Theme.secondary)
+        }
+        .frame(maxWidth: .infinity, minHeight: 54)
         .accessibilityValue("Level \(ownership.level)")
     }
 }

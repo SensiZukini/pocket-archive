@@ -16,19 +16,24 @@ struct ListsHomeView: View {
         let shown = lists.filter { (query.isEmpty || normalize($0.name).contains(normalize(query))) && (!favoritesOnly || $0.favorite) }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                TitlePill(title: "My Lists", systemImage: "list.bullet.rectangle.portrait")
+                Text("Lists").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.text)
                 HStack(spacing: 10) {
                     SearchField(placeholder: "Search lists", text: $query)
                     Button { showNew = true } label: {
                         Label("New List", systemImage: "plus").font(.system(size: 15, weight: .bold))
-                            .foregroundStyle(Theme.deep).padding(.horizontal, 14).frame(minHeight: 50)
-                            .background(Theme.yellow, in: RoundedRectangle(cornerRadius: 14))
+                            .foregroundStyle(Theme.onAccent).padding(.horizontal, 14).frame(minHeight: 50)
+                            .background(Theme.accent, in: RoundedRectangle(cornerRadius: 14))
                     }
                 }
                 Toggle("Favorites only", isOn: $favoritesOnly).tint(Theme.blue).foregroundStyle(Theme.text)
 
                 if lists.isEmpty {
-                    EmptyState(icon: "list.star", title: "No lists yet", message: "Start with a template below, or make your own list or wishlist.")
+                    VStack(spacing: 14) {
+                        EmptyState(icon: "list.star", title: "No lists yet", message: "Lists are yours alone: a wishlist, a trade pile, or a master set that fills itself from a Pokémon or artist.")
+                        Button { showNew = true } label: { Label("Create List", systemImage: "plus") }
+                            .buttonStyle(PrimaryButtonStyle())
+                            .accessibilityIdentifier("create-list")
+                    }
                 }
                 ForEach(shown) { list in
                     NavigationLink(value: Route.list(list.uid)) {
@@ -42,12 +47,6 @@ struct ListsHomeView: View {
                     }
                 }
 
-                Text("Templates").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text).padding(.top, 8)
-                template("Absol Master Set · EN + JP", "Every English and Japanese Absol printing", dex: 359, langs: "en,ja")
-                template("Japanese Absol", "Japanese Absol printings only", dex: 359, langs: "ja")
-                Button { showNew = true } label: {
-                    templateLabel("Species, illustrator or custom list", "Pick any Pokémon from the Pokédex and tap Master Set list, or create a manual list")
-                }.buttonStyle(.plain)
             }
             .padding(16)
         }
@@ -55,32 +54,6 @@ struct ListsHomeView: View {
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showNew) { NewListSheet() }
         .appDestinations()
-    }
-
-    private func template(_ title: String, _ sub: String, dex: Int, langs: String) -> some View {
-        Button {
-            let l = CardList(name: title, kind: .dynamic)
-            l.ruleDexId = dex
-            l.ruleLangsCSV = langs
-            ctx.insert(l)
-            try? ctx.save()
-        } label: { templateLabel(title, sub) }
-        .buttonStyle(.plain)
-    }
-
-    private func templateLabel(_ title: String, _ sub: String) -> some View {
-        HStack {
-            Image(systemName: "wand.and.stars").foregroundStyle(Theme.yellow).frame(width: 36)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
-                Text(sub).font(.system(size: 12)).foregroundStyle(Theme.secondary)
-            }
-            Spacer()
-            Image(systemName: "plus.circle").foregroundStyle(Theme.secondary)
-        }
-        .padding(12)
-        .background(Theme.panel, in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border, style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
     }
 
     private func duplicate(_ list: CardList) {
@@ -301,7 +274,7 @@ struct ListDetailView: View {
         var out: [CardRef] = []
         var errs: [String] = []
         for lang in list.ruleLangs {
-            do { out += try await CatalogAPI.shared.cards(lang, dexId: dex).map { CardRef(lang: lang, brief: $0) } }
+            do { out += try await CatalogAPI.shared.cards(lang, dexId: dex).map { CardRef(lang: lang, brief: $0) }.physicalOnly() }
             catch { errs.append("\(lang.label): \(error.localizedDescription)") }
         }
         dynamicCards = out.sorted { a, b in a.lang != b.lang ? a.lang == .en : (a.setId == b.setId ? naturalLess(a.localId, b.localId) : naturalLess(a.setId, b.setId)) }

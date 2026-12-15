@@ -1,30 +1,43 @@
 import SwiftUI
 import SwiftData
 
-/// Card front, never cropped (aspect fit inside a 63:88 frame).
+/// Card front, never cropped (aspect fit inside a 63:88 frame). Resolves the image through
+/// ImageResolver so every picture has provenance and missing images say why.
 struct CardImage: View {
+    let key: String?
     let base: String?
     var quality: ImageQuality = .low
     var dimmed = false
+
+    init(base: String?, quality: ImageQuality = .low, dimmed: Bool = false) {
+        self.key = nil; self.base = base; self.quality = quality; self.dimmed = dimmed
+    }
+    init(ref: CardRef, quality: ImageQuality = .low, dimmed: Bool = false) {
+        self.key = ref.key; self.base = ref.image; self.quality = quality; self.dimmed = dimmed
+    }
+    init(key: String, base: String?, quality: ImageQuality = .low, dimmed: Bool = false) {
+        self.key = key; self.base = base; self.quality = quality; self.dimmed = dimmed
+    }
 
     var body: some View {
         Color.clear
             .aspectRatio(63.0 / 88.0, contentMode: .fit)
             .overlay {
-                if let url = cardImageURL(base, quality) {
-                    AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.2))) { phase in
+                if let url = ImageResolver.url(key: key, base: base, quality: quality) {
+                    AsyncImage(url: url, transaction: Transaction(animation: Theme.anim(.easeOut(duration: 0.2)))) { phase in
                         switch phase {
                         case .success(let img):
                             img.resizable().aspectRatio(contentMode: .fit)
                         case .failure:
-                            placeholder(icon: "exclamationmark.triangle", text: "Image failed")
+                            placeholder(icon: "exclamationmark.triangle", text: "Image didn't load")
+                                .onAppear { ImageFailureLog.shared.record(url) }
                         default:
                             RoundedRectangle(cornerRadius: 8).fill(Theme.panel)
                                 .overlay(ProgressView().tint(Theme.secondary))
                         }
                     }
                 } else {
-                    placeholder(icon: "photo", text: "No catalog image")
+                    placeholder(icon: "photo", text: key?.hasPrefix("ja/") == true ? "No image source yet" : "No image for this printing")
                 }
             }
             .saturation(dimmed ? 0 : 1)
@@ -37,9 +50,15 @@ struct CardImage: View {
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.border, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
             .overlay(VStack(spacing: 6) {
                 Image(systemName: icon).font(.title3)
-                Text(text).font(.system(size: 11, weight: .medium))
+                Text(text).font(.system(size: 11, weight: .medium)).multilineTextAlignment(.center).padding(.horizontal, 6)
             }.foregroundStyle(Theme.secondary))
+            .accessibilityLabel(text)
     }
+}
+
+extension Array where Element == CardRef {
+    /// Removes digital-only (TCG Pocket) printings by catalog set id.
+    func physicalOnly() -> [CardRef] { filter(PhysicalPolicy.isPhysical) }
 }
 
 enum OwnershipFilter: String, CaseIterable, Identifiable {
@@ -67,7 +86,7 @@ struct CardTile: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            CardImage(base: ref.image)
+            CardImage(ref: ref)
                 .overlay(alignment: .topTrailing) {
                     if let onWish {
                         Button(action: onWish) {
@@ -191,7 +210,7 @@ struct CardGridSection: View {
                     }
                 }
             } else {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 220), spacing: 12)], spacing: 16) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: Theme.gridMin, maximum: 220), spacing: 12)], spacing: 16) {
                     ForEach(shown) { r in
                         CardTile(ref: r, qty: own.qty(r.key), wished: wished.contains(r.key)) {
                             CollectionOps.toggleWishlist(r, in: ctx)
@@ -219,7 +238,7 @@ struct CardRow: View {
     let qty: Int
     var body: some View {
         HStack(spacing: 12) {
-            CardImage(base: ref.image).frame(width: 52)
+            CardImage(ref: ref).frame(width: 52)
             VStack(alignment: .leading, spacing: 4) {
                 Text(ref.name).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text).lineLimit(1)
                 Text("\(ref.lang.short) · \(ref.setName ?? ref.setId) · \(ref.localId)")
