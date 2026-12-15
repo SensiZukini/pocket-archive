@@ -1,0 +1,765 @@
+card_key,set_id,set_name,local_id,name,state,issue,category,detail
+en/2014xy-1,2014xy,McDonald's Collection 2014,1,Weedle,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-10,2014xy,McDonald's Collection 2014,10,Bunnelby,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-11,2014xy,McDonald's Collection 2014,11,Fletchling,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-12,2014xy,McDonald's Collection 2014,12,Furfrou,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-2,2014xy,McDonald's Collection 2014,2,Chespin,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-3,2014xy,McDonald's Collection 2014,3,Fennekin,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-4,2014xy,McDonald's Collection 2014,4,Froakie,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-5,2014xy,McDonald's Collection 2014,5,Pikachu,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-6,2014xy,McDonald's Collection 2014,6,Inkay,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-7,2014xy,McDonald's Collection 2014,7,Honedge,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-8,2014xy,McDonald's Collection 2014,8,Snubbull,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2014xy-9,2014xy,McDonald's Collection 2014,9,Swirlix,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-1,2015xy,McDonald's Collection 2015,1,Treecko,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-10,2015xy,McDonald's Collection 2015,10,Marill,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-11,2015xy,McDonald's Collection 2015,11,Zigzagoon,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-12,2015xy,McDonald's Collection 2015,12,Skitty,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-2,2015xy,McDonald's Collection 2015,2,Lotad,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-3,2015xy,McDonald's Collection 2015,3,Torchic,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-4,2015xy,McDonald's Collection 2015,4,Staryu,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-5,2015xy,McDonald's Collection 2015,5,Mudkip,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-6,2015xy,McDonald's Collection 2015,6,Pikachu,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-7,2015xy,McDonald's Collection 2015,7,Electrike,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-8,2015xy,McDonald's Collection 2015,8,Rhyhorn,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2015xy-9,2015xy,McDonald's Collection 2015,9,Meditite,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-1,2017sm,McDonald's Collection 2017,1,Rowlet,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-10,2017sm,McDonald's Collection 2017,10,Cutiefly,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-11,2017sm,McDonald's Collection 2017,11,Pikipek,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-12,2017sm,McDonald's Collection 2017,12,Yungoos,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-2,2017sm,McDonald's Collection 2017,2,Grubbin,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-3,2017sm,McDonald's Collection 2017,3,Litten,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-4,2017sm,McDonald's Collection 2017,4,Popplio,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-5,2017sm,McDonald's Collection 2017,5,Pikachu,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-6,2017sm,McDonald's Collection 2017,6,Cosmog,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-7,2017sm,McDonald's Collection 2017,7,Crabrawler,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-8,2017sm,McDonald's Collection 2017,8,Alolan Meowth,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2017sm-9,2017sm,McDonald's Collection 2017,9,Alolan Diglett,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-1,2018sm,McDonald's Collection 2018,1,Growlithe,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-10,2018sm,McDonald's Collection 2018,10,Chansey,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-11,2018sm,McDonald's Collection 2018,11,Eevee,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-12,2018sm,McDonald's Collection 2018,12,Porygon,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-2,2018sm,McDonald's Collection 2018,2,Psyduck,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-3,2018sm,McDonald's Collection 2018,3,Horsea,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-4,2018sm,McDonald's Collection 2018,4,Pikachu,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-5,2018sm,McDonald's Collection 2018,5,Slowpoke,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-6,2018sm,McDonald's Collection 2018,6,Machop,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-7,2018sm,McDonald's Collection 2018,7,Cubone,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-8,2018sm,McDonald's Collection 2018,8,Magnemite,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2018sm-9,2018sm,McDonald's Collection 2018,9,Dratini,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/2023sv-1,2023sv,McDonald's Collection 2023,1,Sprigatito,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-10,2023sv,McDonald's Collection 2023,10,Sandaconda,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-11,2023sv,McDonald's Collection 2023,11,Klawf,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-12,2023sv,McDonald's Collection 2023,12,Blissey,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-13,2023sv,McDonald's Collection 2023,13,Tandemaus,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-14,2023sv,McDonald's Collection 2023,14,Cyclizar,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-15,2023sv,McDonald's Collection 2023,15,Kirlia,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-2,2023sv,McDonald's Collection 2023,2,Fuecoco,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-3,2023sv,McDonald's Collection 2023,3,Quaxly,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-4,2023sv,McDonald's Collection 2023,4,Cetoddle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-5,2023sv,McDonald's Collection 2023,5,Cetitan,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-6,2023sv,McDonald's Collection 2023,6,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-7,2023sv,McDonald's Collection 2023,7,Pawmi,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-8,2023sv,McDonald's Collection 2023,8,Kilowattrel,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2023sv-9,2023sv,McDonald's Collection 2023,9,Flittle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-1,2024sv,McDonald's Collection 2024,1,Charizard,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-10,2024sv,McDonald's Collection 2024,10,Hydreigon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-11,2024sv,McDonald's Collection 2024,11,Roaring Moon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-12,2024sv,McDonald's Collection 2024,12,Dragonite,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-13,2024sv,McDonald's Collection 2024,13,Eevee,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-14,2024sv,McDonald's Collection 2024,14,Rayquaza,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-15,2024sv,McDonald's Collection 2024,15,Drampa,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-2,2024sv,McDonald's Collection 2024,2,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-3,2024sv,McDonald's Collection 2024,3,Miraidon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-4,2024sv,McDonald's Collection 2024,4,Jigglypuff,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-5,2024sv,McDonald's Collection 2024,5,Hatenna,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-6,2024sv,McDonald's Collection 2024,6,Dragapult,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-7,2024sv,McDonald's Collection 2024,7,Quagsire,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-8,2024sv,McDonald's Collection 2024,8,Koraidon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/2024sv-9,2024sv,McDonald's Collection 2024,9,Umbreon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-B,30th,30th Celebration,B,Mew,unresolved,listed_missing,C,HTTP 404
+en/30th-G,30th,30th Celebration,G,Mew,unresolved,listed_missing,C,HTTP 404
+en/30th-R,30th,30th Celebration,R,Mew,unresolved,listed_missing,C,HTTP 404
+en/30th-c-001,30th-c,30th Classic Collection,001,Charizard,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-002,30th-c,30th Classic Collection,002,Delcatty,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-003,30th-c,30th Classic Collection,003,Metagross,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-004,30th-c,30th Classic Collection,004,Genesect EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-005,30th-c,30th Classic Collection,005,Misty,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-006,30th-c,30th Classic Collection,006,Dark Tyranitar,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-007,30th-c,30th Classic Collection,007,Sneasel,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-008,30th-c,30th Classic Collection,008,Pikachu & Zekrom GX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-009,30th-c,30th Classic Collection,009,Greninja BREAK,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-010,30th-c,30th Classic Collection,010,Uxie,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-011,30th-c,30th Classic Collection,011,Crobat G,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-012,30th-c,30th Classic Collection,012,Raikou,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-013,30th-c,30th Classic Collection,013,Buzzwole GX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-014,30th-c,30th Classic Collection,014,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-015,30th-c,30th Classic Collection,015,Erika's Jigglypuff,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-016,30th-c,30th Classic Collection,016,Rayquaza EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-017,30th-c,30th Classic Collection,017,Solgaleo GX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-018,30th-c,30th Classic Collection,018,Gengar,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-019,30th-c,30th Classic Collection,019,Darkrai & Cresselia LEGEND,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-020,30th-c,30th Classic Collection,020,Darkrai & Cresselia LEGEND,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-021,30th-c,30th Classic Collection,021,N,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-022,30th-c,30th Classic Collection,022,Palkia,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-023,30th-c,30th Classic Collection,023,M Gardevoir EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-024,30th-c,30th Classic Collection,024,Shining Celebi,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-025,30th-c,30th Classic Collection,025,Scizor ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-026,30th-c,30th Classic Collection,026,Mew VMAX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-027,30th-c,30th Classic Collection,027,Arceus VSTAR,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-028,30th-c,30th Classic Collection,028,Zacian V,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-029,30th-c,30th Classic Collection,029,Lugia,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-030,30th-c,30th Classic Collection,030,Magikarp,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ecard2-103a,ecard2,Aquapolis,103a,Porygon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ecard2-103b,ecard2,Aquapolis,103b,Porygon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ecard2-50a,ecard2,Aquapolis,50a,Golduck,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ecard2-50b,ecard2,Aquapolis,50b,Golduck,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ecard2-74a,ecard2,Aquapolis,74a,Drowzee,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ecard2-74b,ecard2,Aquapolis,74b,Drowzee,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ecard2-95a,ecard2,Aquapolis,95a,Mr. Mime,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ecard2-95b,ecard2,Aquapolis,95b,Mr. Mime,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ex5.5-1,ex5.5,Poké Card Creator Pack,1,Treecko,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ex5.5-2,ex5.5,Poké Card Creator Pack,2,Wurmple,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ex5.5-3,ex5.5,Poké Card Creator Pack,3,Torchic,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ex5.5-4,ex5.5,Poké Card Creator Pack,4,Mudkip,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/ex5.5-5,ex5.5,Poké Card Creator Pack,5,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-!,exu,Unseen Forces Unown Collection,!,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-%3F,exu,Unseen Forces Unown Collection,%3F,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-A,exu,Unseen Forces Unown Collection,A,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-B,exu,Unseen Forces Unown Collection,B,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-C,exu,Unseen Forces Unown Collection,C,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-D,exu,Unseen Forces Unown Collection,D,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-E,exu,Unseen Forces Unown Collection,E,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-F,exu,Unseen Forces Unown Collection,F,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-G,exu,Unseen Forces Unown Collection,G,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-H,exu,Unseen Forces Unown Collection,H,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-I,exu,Unseen Forces Unown Collection,I,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-J,exu,Unseen Forces Unown Collection,J,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-K,exu,Unseen Forces Unown Collection,K,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-L,exu,Unseen Forces Unown Collection,L,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-M,exu,Unseen Forces Unown Collection,M,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-N,exu,Unseen Forces Unown Collection,N,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-O,exu,Unseen Forces Unown Collection,O,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-P,exu,Unseen Forces Unown Collection,P,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-Q,exu,Unseen Forces Unown Collection,Q,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-R,exu,Unseen Forces Unown Collection,R,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-S,exu,Unseen Forces Unown Collection,S,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-T,exu,Unseen Forces Unown Collection,T,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-U,exu,Unseen Forces Unown Collection,U,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-V,exu,Unseen Forces Unown Collection,V,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-W,exu,Unseen Forces Unown Collection,W,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-X,exu,Unseen Forces Unown Collection,X,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-Y,exu,Unseen Forces Unown Collection,Y,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/exu-Z,exu,Unseen Forces Unown Collection,Z,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/hgssp-HGSS18,hgssp,HGSS Black Star Promos,HGSS18,Tropical Tidal Wave,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/mee-001,mee,Mega Evolution Energy,001,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-002,mee,Mega Evolution Energy,002,Fire Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-003,mee,Mega Evolution Energy,003,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-004,mee,Mega Evolution Energy,004,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-005,mee,Mega Evolution Energy,005,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-006,mee,Mega Evolution Energy,006,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-007,mee,Mega Evolution Energy,007,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-008,mee,Mega Evolution Energy,008,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-009,mee,Mega Evolution Energy,009,Basic Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-010,mee,Mega Evolution Energy,010,Basic Fire Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-011,mee,Mega Evolution Energy,011,Basic Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-012,mee,Mega Evolution Energy,012,Basic Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-013,mee,Mega Evolution Energy,013,Basic Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-014,mee,Mega Evolution Energy,014,Basic Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-015,mee,Mega Evolution Energy,015,Basic Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mee-016,mee,Mega Evolution Energy,016,Basic Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-032,mep,MEP Black Star Promos,032,Mega Gardevoir ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-033,mep,MEP Black Star Promos,033,Mega Lucario ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-034,mep,MEP Black Star Promos,034,Mega Meganium ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-035,mep,MEP Black Star Promos,035,Mega Emboar ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-036,mep,MEP Black Star Promos,036,Mega Feraligatr ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-046,mep,MEP Black Star Promos,046,Chikorita,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-047,mep,MEP Black Star Promos,047,Cyndaquil,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-048,mep,MEP Black Star Promos,048,Totodile,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-049,mep,MEP Black Star Promos,049,Snivy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-050,mep,MEP Black Star Promos,050,Tepig,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-051,mep,MEP Black Star Promos,051,Oshawott,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-052,mep,MEP Black Star Promos,052,Grookey,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-053,mep,MEP Black Star Promos,053,Scorbunny,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-054,mep,MEP Black Star Promos,054,Sobble,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-055,mep,MEP Black Star Promos,055,Treecko,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-056,mep,MEP Black Star Promos,056,Torchic,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-057,mep,MEP Black Star Promos,057,Mudkip,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-058,mep,MEP Black Star Promos,058,Chespin,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-059,mep,MEP Black Star Promos,059,Fennekin,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-060,mep,MEP Black Star Promos,060,Froakie,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-061,mep,MEP Black Star Promos,061,Sprigatito,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-062,mep,MEP Black Star Promos,062,Fuecoco,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-063,mep,MEP Black Star Promos,063,Quaxly,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-064,mep,MEP Black Star Promos,064,Serperior,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-065,mep,MEP Black Star Promos,065,Barbaracle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-066,mep,MEP Black Star Promos,066,Tyrantrum,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-067,mep,MEP Black Star Promos,067,Doublade,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-068,mep,MEP Black Star Promos,068,Makuhita,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-069,mep,MEP Black Star Promos,069,Chikorita,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-070,mep,MEP Black Star Promos,070,Tyrunt,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-071,mep,MEP Black Star Promos,071,Mega Zygarde ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-072,mep,MEP Black Star Promos,072,Mega Clefable ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-073,mep,MEP Black Star Promos,073,Mega Gengar ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-074,mep,MEP Black Star Promos,074,Delphox,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-075,mep,MEP Black Star Promos,075,Ampharos,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-076,mep,MEP Black Star Promos,076,Crobat,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-077,mep,MEP Black Star Promos,077,Goodra,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-078,mep,MEP Black Star Promos,078,Toxel,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-079,mep,MEP Black Star Promos,079,Charmeleon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-080,mep,MEP Black Star Promos,080,Fennekin,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-081,mep,MEP Black Star Promos,081,Mega Greninja ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-082,mep,MEP Black Star Promos,082,Miraidon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-083,mep,MEP Black Star Promos,083,Slowbro,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-084,mep,MEP Black Star Promos,084,Dhelmise,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-085,mep,MEP Black Star Promos,085,Bastiodon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-086,mep,MEP Black Star Promos,086,Slowpoke,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-087,mep,MEP Black Star Promos,087,Binacle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-088,mep,MEP Black Star Promos,088,Zarude,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-089,mep,MEP Black Star Promos,089,Mega Zeraora ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-090,mep,MEP Black Star Promos,090,Mega Darkrai ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-091,mep,MEP Black Star Promos,091,Mega Dragonite ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-092,mep,MEP Black Star Promos,092,Paradise Resort,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-093,mep,MEP Black Star Promos,093,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-094,mep,MEP Black Star Promos,094,Alolan Exeggutor,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-095,mep,MEP Black Star Promos,095,Lucario,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-096,mep,MEP Black Star Promos,096,Moltres,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-097,mep,MEP Black Star Promos,097,Articuno,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-098,mep,MEP Black Star Promos,098,Zapdos,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-099,mep,MEP Black Star Promos,099,Greninja ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-100,mep,MEP Black Star Promos,100,Sylveon ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-101,mep,MEP Black Star Promos,101,Nidorina,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-102,mep,MEP Black Star Promos,102,Victini,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-103,mep,MEP Black Star Promos,103,Zeraora,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-104,mep,MEP Black Star Promos,104,Mewtwo,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-105,mep,MEP Black Star Promos,105,Mew,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-106,mep,MEP Black Star Promos,106,Ditto,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-107,mep,MEP Black Star Promos,107,Pikachu ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-108,mep,MEP Black Star Promos,108,Espeon ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-109,mep,MEP Black Star Promos,109,Pikachu ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-110,mep,MEP Black Star Promos,110,Umbreon ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-111,mep,MEP Black Star Promos,111,Masquerain,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-112,mep,MEP Black Star Promos,112,Magmortar,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-113,mep,MEP Black Star Promos,113,Enamorus,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-114,mep,MEP Black Star Promos,114,Kommo-o,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-115,mep,MEP Black Star Promos,115,Spritzee,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-116,mep,MEP Black Star Promos,116,Seel,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-117,mep,MEP Black Star Promos,117,Kyogre,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-120,mep,MEP Black Star Promos,120,Celebratory Fanfare,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mep-Museum,mep,MEP Black Star Promos,Museum,Pikachu at the Museum,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-1,mfb,My First Battle,1,Bulbasaur,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-10,mfb,My First Battle,10,Charmeleon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-11,mfb,My First Battle,11,Vulpix,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-12,mfb,My First Battle,12,Ninetales,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-13,mfb,My First Battle,13,Growlithe,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-14,mfb,My First Battle,14,Arcanine,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-15,mfb,My First Battle,15,Magmar,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-16,mfb,My First Battle,16,Fire Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-17,mfb,My First Battle,17,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-18,mfb,My First Battle,18,Raichu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-19,mfb,My First Battle,19,Magnemite,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-2,mfb,My First Battle,2,Ivysaur,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-20,mfb,My First Battle,20,Magneton,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-21,mfb,My First Battle,21,Voltorb,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-22,mfb,My First Battle,22,Electrode,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-23,mfb,My First Battle,23,Electabuzz,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-24,mfb,My First Battle,24,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-25,mfb,My First Battle,25,Squirtle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-26,mfb,My First Battle,26,Wartortle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-27,mfb,My First Battle,27,Poliwag,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-28,mfb,My First Battle,28,Poliwhirl,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-29,mfb,My First Battle,29,Magikarp,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-3,mfb,My First Battle,3,Oddish,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-30,mfb,My First Battle,30,Gyarados,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-31,mfb,My First Battle,31,Lapras,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-32,mfb,My First Battle,32,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-33,mfb,My First Battle,33,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-34,mfb,My First Battle,34,Switch,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-4,mfb,My First Battle,4,Gloom,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-5,mfb,My First Battle,5,Exeggcute,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-6,mfb,My First Battle,6,Exeggutor,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-7,mfb,My First Battle,7,Scyther,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-8,mfb,My First Battle,8,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/mfb-9,mfb,My First Battle,9,Charmander,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/miscp-001,miscp,Miscellaneous Promos,001,Ancient Mew,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-001,sve,Scarlet & Violet Energy,001,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-002,sve,Scarlet & Violet Energy,002,Fire Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-003,sve,Scarlet & Violet Energy,003,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-004,sve,Scarlet & Violet Energy,004,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-005,sve,Scarlet & Violet Energy,005,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-006,sve,Scarlet & Violet Energy,006,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-007,sve,Scarlet & Violet Energy,007,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-008,sve,Scarlet & Violet Energy,008,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-009,sve,Scarlet & Violet Energy,009,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-010,sve,Scarlet & Violet Energy,010,Fire Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-011,sve,Scarlet & Violet Energy,011,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-012,sve,Scarlet & Violet Energy,012,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-013,sve,Scarlet & Violet Energy,013,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-014,sve,Scarlet & Violet Energy,014,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-015,sve,Scarlet & Violet Energy,015,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-016,sve,Scarlet & Violet Energy,016,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-017,sve,Scarlet & Violet Energy,017,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-018,sve,Scarlet & Violet Energy,018,Fire Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-019,sve,Scarlet & Violet Energy,019,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-020,sve,Scarlet & Violet Energy,020,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-021,sve,Scarlet & Violet Energy,021,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-022,sve,Scarlet & Violet Energy,022,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-023,sve,Scarlet & Violet Energy,023,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/sve-024,sve,Scarlet & Violet Energy,024,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-102,svp,SVP Black Star Promos,102,Oddish,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/svp-175,svp,SVP Black Star Promos,175,Espeon ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-176,svp,SVP Black Star Promos,176,Umbreon ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-190,svp,SVP Black Star Promos,190,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-208,svp,SVP Black Star Promos,208,Victini,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-209,svp,SVP Black Star Promos,209,Thundurus,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-210,svp,SVP Black Star Promos,210,Tornadus,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-211,svp,SVP Black Star Promos,211,Gothitelle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-212,svp,SVP Black Star Promos,212,Reuniclus,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-219,svp,SVP Black Star Promos,219,Black Belt's Training,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-220,svp,SVP Black Star Promos,220,Black Belt's Training,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-221,svp,SVP Black Star Promos,221,Professor's Research,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-222,svp,SVP Black Star Promos,222,Professor's Research,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/svp-223,svp,SVP Black Star Promos,223,Professor's Research,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/swshp-SWSH299,swshp,SWSH Black Star Promos,SWSH299,Jirachi V,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/swshp-SWSH300,swshp,SWSH Black Star Promos,SWSH300,Unown V,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/swshp-SWSH301,swshp,SWSH Black Star Promos,SWSH301,Lugia V,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-1,tk-bw-e,BW trainer Kit (Excadrill),1,Lillipup,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-10,tk-bw-e,BW trainer Kit (Excadrill),10,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-11,tk-bw-e,BW trainer Kit (Excadrill),11,Timburr,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-12,tk-bw-e,BW trainer Kit (Excadrill),12,Audino,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-13,tk-bw-e,BW trainer Kit (Excadrill),13,Drilbur,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-14,tk-bw-e,BW trainer Kit (Excadrill),14,Gurdurr,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-15,tk-bw-e,BW trainer Kit (Excadrill),15,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-16,tk-bw-e,BW trainer Kit (Excadrill),16,PlusPower,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-17,tk-bw-e,BW trainer Kit (Excadrill),17,Excadrill,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-18,tk-bw-e,BW trainer Kit (Excadrill),18,Audino,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-19,tk-bw-e,BW trainer Kit (Excadrill),19,Herdier,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-2,tk-bw-e,BW trainer Kit (Excadrill),2,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-20,tk-bw-e,BW trainer Kit (Excadrill),20,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-21,tk-bw-e,BW trainer Kit (Excadrill),21,Energy Search,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-22,tk-bw-e,BW trainer Kit (Excadrill),22,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-23,tk-bw-e,BW trainer Kit (Excadrill),23,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-24,tk-bw-e,BW trainer Kit (Excadrill),24,Pokémon Communication,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-25,tk-bw-e,BW trainer Kit (Excadrill),25,Drilbur,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-26,tk-bw-e,BW trainer Kit (Excadrill),26,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-27,tk-bw-e,BW trainer Kit (Excadrill),27,Lillipup,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-28,tk-bw-e,BW trainer Kit (Excadrill),28,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-29,tk-bw-e,BW trainer Kit (Excadrill),29,Timburr,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-3,tk-bw-e,BW trainer Kit (Excadrill),3,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-30,tk-bw-e,BW trainer Kit (Excadrill),30,Excadrill,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-4,tk-bw-e,BW trainer Kit (Excadrill),4,Energy Switch,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-5,tk-bw-e,BW trainer Kit (Excadrill),5,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-6,tk-bw-e,BW trainer Kit (Excadrill),6,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-7,tk-bw-e,BW trainer Kit (Excadrill),7,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-8,tk-bw-e,BW trainer Kit (Excadrill),8,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-e-9,tk-bw-e,BW trainer Kit (Excadrill),9,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-1,tk-bw-z,BW trainer Kit (Zoroark),1,Purrloin,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-10,tk-bw-z,BW trainer Kit (Zoroark),10,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-11,tk-bw-z,BW trainer Kit (Zoroark),11,PlusPower,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-12,tk-bw-z,BW trainer Kit (Zoroark),12,Patrat,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-13,tk-bw-z,BW trainer Kit (Zoroark),13,Zorua,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-14,tk-bw-z,BW trainer Kit (Zoroark),14,Pidove,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-15,tk-bw-z,BW trainer Kit (Zoroark),15,Tranquill,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-16,tk-bw-z,BW trainer Kit (Zoroark),16,Energy Retrieval,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-17,tk-bw-z,BW trainer Kit (Zoroark),17,Zoroark,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-18,tk-bw-z,BW trainer Kit (Zoroark),18,Pokémon Communication,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-19,tk-bw-z,BW trainer Kit (Zoroark),19,Minccino,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-2,tk-bw-z,BW trainer Kit (Zoroark),2,Watchog,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-20,tk-bw-z,BW trainer Kit (Zoroark),20,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-21,tk-bw-z,BW trainer Kit (Zoroark),21,Pidove,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-22,tk-bw-z,BW trainer Kit (Zoroark),22,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-23,tk-bw-z,BW trainer Kit (Zoroark),23,Zorua,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-24,tk-bw-z,BW trainer Kit (Zoroark),24,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-25,tk-bw-z,BW trainer Kit (Zoroark),25,Purrloin,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-26,tk-bw-z,BW trainer Kit (Zoroark),26,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-27,tk-bw-z,BW trainer Kit (Zoroark),27,Energy Search,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-28,tk-bw-z,BW trainer Kit (Zoroark),28,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-29,tk-bw-z,BW trainer Kit (Zoroark),29,Patrat,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-3,tk-bw-z,BW trainer Kit (Zoroark),3,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-30,tk-bw-z,BW trainer Kit (Zoroark),30,Zoroark,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-4,tk-bw-z,BW trainer Kit (Zoroark),4,Minccino,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-5,tk-bw-z,BW trainer Kit (Zoroark),5,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-6,tk-bw-z,BW trainer Kit (Zoroark),6,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-7,tk-bw-z,BW trainer Kit (Zoroark),7,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-8,tk-bw-z,BW trainer Kit (Zoroark),8,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-bw-z-9,tk-bw-z,BW trainer Kit (Zoroark),9,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-1,tk-dp-l,DP trainer Kit (Lucario),1,Geodude,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-10,tk-dp-l,DP trainer Kit (Lucario),10,Quick Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-11,tk-dp-l,DP trainer Kit (Lucario),11,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-2,tk-dp-l,DP trainer Kit (Lucario),2,Graveler,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-3,tk-dp-l,DP trainer Kit (Lucario),3,Lucario,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-4,tk-dp-l,DP trainer Kit (Lucario),4,Machoke,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-5,tk-dp-l,DP trainer Kit (Lucario),5,Machop,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-6,tk-dp-l,DP trainer Kit (Lucario),6,Riolu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-7,tk-dp-l,DP trainer Kit (Lucario),7,Starly,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-8,tk-dp-l,DP trainer Kit (Lucario),8,Energy Search,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-l-9,tk-dp-l,DP trainer Kit (Lucario),9,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-1,tk-dp-m,DP trainer Kit (Manaphy),1,Buizel,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-10,tk-dp-m,DP trainer Kit (Manaphy),10,Energy Search,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-11,tk-dp-m,DP trainer Kit (Manaphy),11,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-12,tk-dp-m,DP trainer Kit (Manaphy),12,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-2,tk-dp-m,DP trainer Kit (Manaphy),2,Floatzel,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-3,tk-dp-m,DP trainer Kit (Manaphy),3,Goldeen,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-4,tk-dp-m,DP trainer Kit (Manaphy),4,Manaphy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-5,tk-dp-m,DP trainer Kit (Manaphy),5,Piplup,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-6,tk-dp-m,DP trainer Kit (Manaphy),6,Prinplup,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-7,tk-dp-m,DP trainer Kit (Manaphy),7,Seaking,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-8,tk-dp-m,DP trainer Kit (Manaphy),8,Totodile,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-dp-m-9,tk-dp-m,DP trainer Kit (Manaphy),9,Dusk Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-1,tk-hs-g,HS trainer Kit (Gyarados),1,Totodile,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-10,tk-hs-g,HS trainer Kit (Gyarados),10,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-11,tk-hs-g,HS trainer Kit (Gyarados),11,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-12,tk-hs-g,HS trainer Kit (Gyarados),12,Magikarp,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-13,tk-hs-g,HS trainer Kit (Gyarados),13,Croconaw,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-14,tk-hs-g,HS trainer Kit (Gyarados),14,Totodile,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-15,tk-hs-g,HS trainer Kit (Gyarados),15,Marill,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-16,tk-hs-g,HS trainer Kit (Gyarados),16,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-17,tk-hs-g,HS trainer Kit (Gyarados),17,Croconaw,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-18,tk-hs-g,HS trainer Kit (Gyarados),18,Bill,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-19,tk-hs-g,HS trainer Kit (Gyarados),19,Magikarp,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-2,tk-hs-g,HS trainer Kit (Gyarados),2,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-20,tk-hs-g,HS trainer Kit (Gyarados),20,Gyarados,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-21,tk-hs-g,HS trainer Kit (Gyarados),21,Energy Switch,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-22,tk-hs-g,HS trainer Kit (Gyarados),22,Pokémon Communication,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-23,tk-hs-g,HS trainer Kit (Gyarados),23,Poké Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-24,tk-hs-g,HS trainer Kit (Gyarados),24,Marill,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-25,tk-hs-g,HS trainer Kit (Gyarados),25,Professor Elm's Training Method,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-26,tk-hs-g,HS trainer Kit (Gyarados),26,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-27,tk-hs-g,HS trainer Kit (Gyarados),27,Pokémon Communication,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-28,tk-hs-g,HS trainer Kit (Gyarados),28,Switch,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-29,tk-hs-g,HS trainer Kit (Gyarados),29,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-3,tk-hs-g,HS trainer Kit (Gyarados),3,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-30,tk-hs-g,HS trainer Kit (Gyarados),30,Gyarados,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-4,tk-hs-g,HS trainer Kit (Gyarados),4,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-5,tk-hs-g,HS trainer Kit (Gyarados),5,Bill,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-6,tk-hs-g,HS trainer Kit (Gyarados),6,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-7,tk-hs-g,HS trainer Kit (Gyarados),7,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-8,tk-hs-g,HS trainer Kit (Gyarados),8,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-g-9,tk-hs-g,HS trainer Kit (Gyarados),9,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-1,tk-hs-r,HS trainer Kit (Raichu),1,Moomoo Milk,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-10,tk-hs-r,HS trainer Kit (Raichu),10,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-11,tk-hs-r,HS trainer Kit (Raichu),11,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-12,tk-hs-r,HS trainer Kit (Raichu),12,Meowth,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-13,tk-hs-r,HS trainer Kit (Raichu),13,Mareep,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-14,tk-hs-r,HS trainer Kit (Raichu),14,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-15,tk-hs-r,HS trainer Kit (Raichu),15,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-16,tk-hs-r,HS trainer Kit (Raichu),16,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-17,tk-hs-r,HS trainer Kit (Raichu),17,Flaaffy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-18,tk-hs-r,HS trainer Kit (Raichu),18,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-19,tk-hs-r,HS trainer Kit (Raichu),19,Raichu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-2,tk-hs-r,HS trainer Kit (Raichu),2,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-20,tk-hs-r,HS trainer Kit (Raichu),20,Mareep,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-21,tk-hs-r,HS trainer Kit (Raichu),21,Copycat,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-22,tk-hs-r,HS trainer Kit (Raichu),22,Pokémon Collector,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-23,tk-hs-r,HS trainer Kit (Raichu),23,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-24,tk-hs-r,HS trainer Kit (Raichu),24,Switch,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-25,tk-hs-r,HS trainer Kit (Raichu),25,Poké Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-26,tk-hs-r,HS trainer Kit (Raichu),26,Moomoo Milk,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-27,tk-hs-r,HS trainer Kit (Raichu),27,Pokémon Collector,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-28,tk-hs-r,HS trainer Kit (Raichu),28,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-29,tk-hs-r,HS trainer Kit (Raichu),29,Energy Switch,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-3,tk-hs-r,HS trainer Kit (Raichu),3,Flaaffy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-30,tk-hs-r,HS trainer Kit (Raichu),30,Raichu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-4,tk-hs-r,HS trainer Kit (Raichu),4,Meowth,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-5,tk-hs-r,HS trainer Kit (Raichu),5,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-6,tk-hs-r,HS trainer Kit (Raichu),6,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-7,tk-hs-r,HS trainer Kit (Raichu),7,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-8,tk-hs-r,HS trainer Kit (Raichu),8,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-hs-r-9,tk-hs-r,HS trainer Kit (Raichu),9,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-1,tk-sm-l,SM trainer Kit (Lycanroc),1,Caterpie,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-11,tk-sm-l,SM trainer Kit (Lycanroc),11,Fletchling,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-12,tk-sm-l,SM trainer Kit (Lycanroc),12,Yungoos,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-13,tk-sm-l,SM trainer Kit (Lycanroc),13,Fletchinder,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-14,tk-sm-l,SM trainer Kit (Lycanroc),14,Rockruff,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-15,tk-sm-l,SM trainer Kit (Lycanroc),15,Pikipek,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-16,tk-sm-l,SM trainer Kit (Lycanroc),16,Lycanroc,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-18,tk-sm-l,SM trainer Kit (Lycanroc),18,Makuhita,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-19,tk-sm-l,SM trainer Kit (Lycanroc),19,Hau,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-21,tk-sm-l,SM trainer Kit (Lycanroc),21,Great Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-22,tk-sm-l,SM trainer Kit (Lycanroc),22,Toucannon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-23,tk-sm-l,SM trainer Kit (Lycanroc),23,Hau,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-25,tk-sm-l,SM trainer Kit (Lycanroc),25,Great Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-27,tk-sm-l,SM trainer Kit (Lycanroc),27,Big Malasada,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-29,tk-sm-l,SM trainer Kit (Lycanroc),29,Rockruff,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-30,tk-sm-l,SM trainer Kit (Lycanroc),30,Lycanroc,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-4,tk-sm-l,SM trainer Kit (Lycanroc),4,Trumbeak,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-l-5,tk-sm-l,SM trainer Kit (Lycanroc),5,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-1,tk-sm-r,SM trainer Kit (Alolan Raichu),1,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-10,tk-sm-r,SM trainer Kit (Alolan Raichu),10,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-11,tk-sm-r,SM trainer Kit (Alolan Raichu),11,Zubat,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-12,tk-sm-r,SM trainer Kit (Alolan Raichu),12,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-13,tk-sm-r,SM trainer Kit (Alolan Raichu),13,Spearow,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-14,tk-sm-r,SM trainer Kit (Alolan Raichu),14,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-15,tk-sm-r,SM trainer Kit (Alolan Raichu),15,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-16,tk-sm-r,SM trainer Kit (Alolan Raichu),16,Grubbin,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-17,tk-sm-r,SM trainer Kit (Alolan Raichu),17,Alolan Raichu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-18,tk-sm-r,SM trainer Kit (Alolan Raichu),18,Bewear,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-19,tk-sm-r,SM trainer Kit (Alolan Raichu),19,Hau,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-2,tk-sm-r,SM trainer Kit (Alolan Raichu),2,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-20,tk-sm-r,SM trainer Kit (Alolan Raichu),20,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-21,tk-sm-r,SM trainer Kit (Alolan Raichu),21,Great Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-22,tk-sm-r,SM trainer Kit (Alolan Raichu),22,Drowzee,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-23,tk-sm-r,SM trainer Kit (Alolan Raichu),23,Hau,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-24,tk-sm-r,SM trainer Kit (Alolan Raichu),24,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-25,tk-sm-r,SM trainer Kit (Alolan Raichu),25,Great Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-26,tk-sm-r,SM trainer Kit (Alolan Raichu),26,Togedemaru,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-27,tk-sm-r,SM trainer Kit (Alolan Raichu),27,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-28,tk-sm-r,SM trainer Kit (Alolan Raichu),28,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-29,tk-sm-r,SM trainer Kit (Alolan Raichu),29,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-3,tk-sm-r,SM trainer Kit (Alolan Raichu),3,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-30,tk-sm-r,SM trainer Kit (Alolan Raichu),30,Alolan Raichu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-4,tk-sm-r,SM trainer Kit (Alolan Raichu),4,Stufful,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-5,tk-sm-r,SM trainer Kit (Alolan Raichu),5,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-6,tk-sm-r,SM trainer Kit (Alolan Raichu),6,Golbat,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-7,tk-sm-r,SM trainer Kit (Alolan Raichu),7,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-8,tk-sm-r,SM trainer Kit (Alolan Raichu),8,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-sm-r-9,tk-sm-r,SM trainer Kit (Alolan Raichu),9,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-1,tk-xy-b,XY trainer Kit (Bisharp),1,Fletchling,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-10,tk-xy-b,XY trainer Kit (Bisharp),10,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-11,tk-xy-b,XY trainer Kit (Bisharp),11,Honedge,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-12,tk-xy-b,XY trainer Kit (Bisharp),12,Bidoof,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-13,tk-xy-b,XY trainer Kit (Bisharp),13,Pawniard,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-14,tk-xy-b,XY trainer Kit (Bisharp),14,Doublade,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-15,tk-xy-b,XY trainer Kit (Bisharp),15,Slakoth,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-16,tk-xy-b,XY trainer Kit (Bisharp),16,Bisharp,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-17,tk-xy-b,XY trainer Kit (Bisharp),17,Patrat,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-18,tk-xy-b,XY trainer Kit (Bisharp),18,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-19,tk-xy-b,XY trainer Kit (Bisharp),19,Tierno,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-2,tk-xy-b,XY trainer Kit (Bisharp),2,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-20,tk-xy-b,XY trainer Kit (Bisharp),20,Trevor,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-21,tk-xy-b,XY trainer Kit (Bisharp),21,Pawniard,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-22,tk-xy-b,XY trainer Kit (Bisharp),22,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-23,tk-xy-b,XY trainer Kit (Bisharp),23,Doublade,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-24,tk-xy-b,XY trainer Kit (Bisharp),24,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-25,tk-xy-b,XY trainer Kit (Bisharp),25,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-26,tk-xy-b,XY trainer Kit (Bisharp),26,Slakoth,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-27,tk-xy-b,XY trainer Kit (Bisharp),27,Honedge,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-28,tk-xy-b,XY trainer Kit (Bisharp),28,Vigoroth,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-29,tk-xy-b,XY trainer Kit (Bisharp),29,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-3,tk-xy-b,XY trainer Kit (Bisharp),3,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-30,tk-xy-b,XY trainer Kit (Bisharp),30,Bisharp,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-4,tk-xy-b,XY trainer Kit (Bisharp),4,Vigoroth,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-5,tk-xy-b,XY trainer Kit (Bisharp),5,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-6,tk-xy-b,XY trainer Kit (Bisharp),6,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-7,tk-xy-b,XY trainer Kit (Bisharp),7,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-8,tk-xy-b,XY trainer Kit (Bisharp),8,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-b-9,tk-xy-b,XY trainer Kit (Bisharp),9,Metal Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-1,tk-xy-latia,XY trainer Kit (Latias),1,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-10,tk-xy-latia,XY trainer Kit (Latias),10,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-11,tk-xy-latia,XY trainer Kit (Latias),11,Lotad,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-12,tk-xy-latia,XY trainer Kit (Latias),12,Tangrowth,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-13,tk-xy-latia,XY trainer Kit (Latias),13,Tangela,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-14,tk-xy-latia,XY trainer Kit (Latias),14,Latias,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-15,tk-xy-latia,XY trainer Kit (Latias),15,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-16,tk-xy-latia,XY trainer Kit (Latias),16,Surskit,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-17,tk-xy-latia,XY trainer Kit (Latias),17,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-18,tk-xy-latia,XY trainer Kit (Latias),18,Grovyle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-19,tk-xy-latia,XY trainer Kit (Latias),19,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-2,tk-xy-latia,XY trainer Kit (Latias),2,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-20,tk-xy-latia,XY trainer Kit (Latias),20,Acro Bike,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-21,tk-xy-latia,XY trainer Kit (Latias),21,Lombre,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-22,tk-xy-latia,XY trainer Kit (Latias),22,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-23,tk-xy-latia,XY trainer Kit (Latias),23,Lotad,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-24,tk-xy-latia,XY trainer Kit (Latias),24,Treecko,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-25,tk-xy-latia,XY trainer Kit (Latias),25,Tangrowth,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-26,tk-xy-latia,XY trainer Kit (Latias),26,Tangela,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-27,tk-xy-latia,XY trainer Kit (Latias),27,Grovyle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-28,tk-xy-latia,XY trainer Kit (Latias),28,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-29,tk-xy-latia,XY trainer Kit (Latias),29,Acro Bike,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-3,tk-xy-latia,XY trainer Kit (Latias),3,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-30,tk-xy-latia,XY trainer Kit (Latias),30,Latias,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-4,tk-xy-latia,XY trainer Kit (Latias),4,Fletchling,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-5,tk-xy-latia,XY trainer Kit (Latias),5,Grass Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-6,tk-xy-latia,XY trainer Kit (Latias),6,Lombre,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-7,tk-xy-latia,XY trainer Kit (Latias),7,Treecko,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-8,tk-xy-latia,XY trainer Kit (Latias),8,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latia-9,tk-xy-latia,XY trainer Kit (Latias),9,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-1,tk-xy-latio,XY trainer Kit (Latios),1,Skitty,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-10,tk-xy-latio,XY trainer Kit (Latios),10,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-11,tk-xy-latio,XY trainer Kit (Latios),11,Machop,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-12,tk-xy-latio,XY trainer Kit (Latios),12,Solrock,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-13,tk-xy-latio,XY trainer Kit (Latios),13,Latios,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-14,tk-xy-latio,XY trainer Kit (Latios),14,Machoke,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-15,tk-xy-latio,XY trainer Kit (Latios),15,Rhyhorn,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-16,tk-xy-latio,XY trainer Kit (Latios),16,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-17,tk-xy-latio,XY trainer Kit (Latios),17,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-18,tk-xy-latio,XY trainer Kit (Latios),18,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-19,tk-xy-latio,XY trainer Kit (Latios),19,Delcatty,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-2,tk-xy-latio,XY trainer Kit (Latios),2,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-20,tk-xy-latio,XY trainer Kit (Latios),20,Acro Bike,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-21,tk-xy-latio,XY trainer Kit (Latios),21,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-22,tk-xy-latio,XY trainer Kit (Latios),22,Machoke,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-23,tk-xy-latio,XY trainer Kit (Latios),23,Rhyhorn,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-24,tk-xy-latio,XY trainer Kit (Latios),24,Delcatty,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-25,tk-xy-latio,XY trainer Kit (Latios),25,Rhydon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-26,tk-xy-latio,XY trainer Kit (Latios),26,Solrock,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-27,tk-xy-latio,XY trainer Kit (Latios),27,Skitty,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-28,tk-xy-latio,XY trainer Kit (Latios),28,Machop,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-29,tk-xy-latio,XY trainer Kit (Latios),29,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-3,tk-xy-latio,XY trainer Kit (Latios),3,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-30,tk-xy-latio,XY trainer Kit (Latios),30,Latios,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-4,tk-xy-latio,XY trainer Kit (Latios),4,Rhydon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-5,tk-xy-latio,XY trainer Kit (Latios),5,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-6,tk-xy-latio,XY trainer Kit (Latios),6,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-7,tk-xy-latio,XY trainer Kit (Latios),7,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-8,tk-xy-latio,XY trainer Kit (Latios),8,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-latio-9,tk-xy-latio,XY trainer Kit (Latios),9,Fighting Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-1,tk-xy-n,XY trainer Kit (Noivern),1,Spoink,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-10,tk-xy-n,XY trainer Kit (Noivern),10,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-11,tk-xy-n,XY trainer Kit (Noivern),11,Pumpkaboo,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-12,tk-xy-n,XY trainer Kit (Noivern),12,Noibat,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-13,tk-xy-n,XY trainer Kit (Noivern),13,Noivern,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-14,tk-xy-n,XY trainer Kit (Noivern),14,Pokémon Catcher,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-15,tk-xy-n,XY trainer Kit (Noivern),15,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-16,tk-xy-n,XY trainer Kit (Noivern),16,Ekans,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-17,tk-xy-n,XY trainer Kit (Noivern),17,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-18,tk-xy-n,XY trainer Kit (Noivern),18,Pumpkaboo,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-19,tk-xy-n,XY trainer Kit (Noivern),19,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-2,tk-xy-n,XY trainer Kit (Noivern),2,Gourgeist,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-20,tk-xy-n,XY trainer Kit (Noivern),20,Furfrou,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-21,tk-xy-n,XY trainer Kit (Noivern),21,Poké Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-22,tk-xy-n,XY trainer Kit (Noivern),22,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-23,tk-xy-n,XY trainer Kit (Noivern),23,Noibat,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-24,tk-xy-n,XY trainer Kit (Noivern),24,Professor’s Letter,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-25,tk-xy-n,XY trainer Kit (Noivern),25,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-26,tk-xy-n,XY trainer Kit (Noivern),26,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-27,tk-xy-n,XY trainer Kit (Noivern),27,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-28,tk-xy-n,XY trainer Kit (Noivern),28,Darkness Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-29,tk-xy-n,XY trainer Kit (Noivern),29,Switch,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-3,tk-xy-n,XY trainer Kit (Noivern),3,Arbok,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-30,tk-xy-n,XY trainer Kit (Noivern),30,Noivern,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-4,tk-xy-n,XY trainer Kit (Noivern),4,Bunnelby,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-5,tk-xy-n,XY trainer Kit (Noivern),5,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-6,tk-xy-n,XY trainer Kit (Noivern),6,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-7,tk-xy-n,XY trainer Kit (Noivern),7,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-8,tk-xy-n,XY trainer Kit (Noivern),8,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-n-9,tk-xy-n,XY trainer Kit (Noivern),9,Psychic Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-1,tk-xy-p,XY trainer Kit (Pikachu Libre),1,Glameow,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-10,tk-xy-p,XY trainer Kit (Pikachu Libre),10,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-11,tk-xy-p,XY trainer Kit (Pikachu Libre),11,Electrike,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-12,tk-xy-p,XY trainer Kit (Pikachu Libre),12,Blitzle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-13,tk-xy-p,XY trainer Kit (Pikachu Libre),13,Manectric,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-14,tk-xy-p,XY trainer Kit (Pikachu Libre),14,Pikachu Libre,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-15,tk-xy-p,XY trainer Kit (Pikachu Libre),15,Electabuzz,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-16,tk-xy-p,XY trainer Kit (Pikachu Libre),16,Fletchling,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-17,tk-xy-p,XY trainer Kit (Pikachu Libre),17,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-18,tk-xy-p,XY trainer Kit (Pikachu Libre),18,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-19,tk-xy-p,XY trainer Kit (Pikachu Libre),19,Purugly,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-2,tk-xy-p,XY trainer Kit (Pikachu Libre),2,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-20,tk-xy-p,XY trainer Kit (Pikachu Libre),20,Tierno,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-21,tk-xy-p,XY trainer Kit (Pikachu Libre),21,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-22,tk-xy-p,XY trainer Kit (Pikachu Libre),22,Manectric,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-23,tk-xy-p,XY trainer Kit (Pikachu Libre),23,Electabuzz,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-24,tk-xy-p,XY trainer Kit (Pikachu Libre),24,Purugly,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-25,tk-xy-p,XY trainer Kit (Pikachu Libre),25,Electivire,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-26,tk-xy-p,XY trainer Kit (Pikachu Libre),26,Blitzle,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-27,tk-xy-p,XY trainer Kit (Pikachu Libre),27,Glameow,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-28,tk-xy-p,XY trainer Kit (Pikachu Libre),28,Electrike,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-29,tk-xy-p,XY trainer Kit (Pikachu Libre),29,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-3,tk-xy-p,XY trainer Kit (Pikachu Libre),3,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-30,tk-xy-p,XY trainer Kit (Pikachu Libre),30,Pikachu Libre,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-4,tk-xy-p,XY trainer Kit (Pikachu Libre),4,Electivire,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-5,tk-xy-p,XY trainer Kit (Pikachu Libre),5,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-6,tk-xy-p,XY trainer Kit (Pikachu Libre),6,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-7,tk-xy-p,XY trainer Kit (Pikachu Libre),7,Taillow,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-8,tk-xy-p,XY trainer Kit (Pikachu Libre),8,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-p-9,tk-xy-p,XY trainer Kit (Pikachu Libre),9,Lightning Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-1,tk-xy-su,XY trainer Kit (Suicune),1,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-10,tk-xy-su,XY trainer Kit (Suicune),10,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-11,tk-xy-su,XY trainer Kit (Suicune),11,Froakie,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-12,tk-xy-su,XY trainer Kit (Suicune),12,Seaking,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-13,tk-xy-su,XY trainer Kit (Suicune),13,Goldeen,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-14,tk-xy-su,XY trainer Kit (Suicune),14,Suicune,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-15,tk-xy-su,XY trainer Kit (Suicune),15,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-16,tk-xy-su,XY trainer Kit (Suicune),16,Piplup,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-17,tk-xy-su,XY trainer Kit (Suicune),17,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-18,tk-xy-su,XY trainer Kit (Suicune),18,Swanna,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-19,tk-xy-su,XY trainer Kit (Suicune),19,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-2,tk-xy-su,XY trainer Kit (Suicune),2,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-20,tk-xy-su,XY trainer Kit (Suicune),20,Tierno,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-21,tk-xy-su,XY trainer Kit (Suicune),21,Frogadier,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-22,tk-xy-su,XY trainer Kit (Suicune),22,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-23,tk-xy-su,XY trainer Kit (Suicune),23,Froakie,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-24,tk-xy-su,XY trainer Kit (Suicune),24,Ducklett,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-25,tk-xy-su,XY trainer Kit (Suicune),25,Seaking,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-26,tk-xy-su,XY trainer Kit (Suicune),26,Goldeen,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-27,tk-xy-su,XY trainer Kit (Suicune),27,Swanna,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-28,tk-xy-su,XY trainer Kit (Suicune),28,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-29,tk-xy-su,XY trainer Kit (Suicune),29,Tierno,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-3,tk-xy-su,XY trainer Kit (Suicune),3,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-30,tk-xy-su,XY trainer Kit (Suicune),30,Suicune,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-4,tk-xy-su,XY trainer Kit (Suicune),4,Eevee,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-5,tk-xy-su,XY trainer Kit (Suicune),5,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-6,tk-xy-su,XY trainer Kit (Suicune),6,Frogadier,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-7,tk-xy-su,XY trainer Kit (Suicune),7,Ducklett,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-8,tk-xy-su,XY trainer Kit (Suicune),8,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-su-9,tk-xy-su,XY trainer Kit (Suicune),9,Water Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-1,tk-xy-sy,XY trainer Kit (Sylveon),1,Fletchling,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-10,tk-xy-sy,XY trainer Kit (Sylveon),10,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-11,tk-xy-sy,XY trainer Kit (Sylveon),11,Snubbull,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-12,tk-xy-sy,XY trainer Kit (Sylveon),12,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-13,tk-xy-sy,XY trainer Kit (Sylveon),13,Eevee,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-14,tk-xy-sy,XY trainer Kit (Sylveon),14,Granbull,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-15,tk-xy-sy,XY trainer Kit (Sylveon),15,Sylveon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-16,tk-xy-sy,XY trainer Kit (Sylveon),16,Furfrou,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-17,tk-xy-sy,XY trainer Kit (Sylveon),17,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-18,tk-xy-sy,XY trainer Kit (Sylveon),18,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-19,tk-xy-sy,XY trainer Kit (Sylveon),19,Fletchling,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-2,tk-xy-sy,XY trainer Kit (Sylveon),2,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-20,tk-xy-sy,XY trainer Kit (Sylveon),20,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-21,tk-xy-sy,XY trainer Kit (Sylveon),21,Eevee,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-22,tk-xy-sy,XY trainer Kit (Sylveon),22,Furfrou,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-23,tk-xy-sy,XY trainer Kit (Sylveon),23,Pokémon Catcher,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-24,tk-xy-sy,XY trainer Kit (Sylveon),24,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-25,tk-xy-sy,XY trainer Kit (Sylveon),25,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-26,tk-xy-sy,XY trainer Kit (Sylveon),26,Poké Ball,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-27,tk-xy-sy,XY trainer Kit (Sylveon),27,Snubbull,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-28,tk-xy-sy,XY trainer Kit (Sylveon),28,Professor’s Letter,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-29,tk-xy-sy,XY trainer Kit (Sylveon),29,Granbull,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-3,tk-xy-sy,XY trainer Kit (Sylveon),3,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-30,tk-xy-sy,XY trainer Kit (Sylveon),30,Sylveon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-4,tk-xy-sy,XY trainer Kit (Sylveon),4,Switch,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-5,tk-xy-sy,XY trainer Kit (Sylveon),5,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-6,tk-xy-sy,XY trainer Kit (Sylveon),6,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-7,tk-xy-sy,XY trainer Kit (Sylveon),7,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-8,tk-xy-sy,XY trainer Kit (Sylveon),8,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-sy-9,tk-xy-sy,XY trainer Kit (Sylveon),9,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-1,tk-xy-w,XY trainer Kit (Wigglytuff),1,Swirlix,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-10,tk-xy-w,XY trainer Kit (Wigglytuff),10,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-11,tk-xy-w,XY trainer Kit (Wigglytuff),11,Pidgey,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-12,tk-xy-w,XY trainer Kit (Wigglytuff),12,Jigglypuff,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-13,tk-xy-w,XY trainer Kit (Wigglytuff),13,Clefairy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-14,tk-xy-w,XY trainer Kit (Wigglytuff),14,Wigglytuff,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-15,tk-xy-w,XY trainer Kit (Wigglytuff),15,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-16,tk-xy-w,XY trainer Kit (Wigglytuff),16,Clefable,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-17,tk-xy-w,XY trainer Kit (Wigglytuff),17,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-18,tk-xy-w,XY trainer Kit (Wigglytuff),18,Swirlix,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-19,tk-xy-w,XY trainer Kit (Wigglytuff),19,Clefairy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-2,tk-xy-w,XY trainer Kit (Wigglytuff),2,Pidgeotto,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-20,tk-xy-w,XY trainer Kit (Wigglytuff),20,Potion,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-21,tk-xy-w,XY trainer Kit (Wigglytuff),21,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-22,tk-xy-w,XY trainer Kit (Wigglytuff),22,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-23,tk-xy-w,XY trainer Kit (Wigglytuff),23,Pidgeotto,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-24,tk-xy-w,XY trainer Kit (Wigglytuff),24,Trevor,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-25,tk-xy-w,XY trainer Kit (Wigglytuff),25,Jigglypuff,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-26,tk-xy-w,XY trainer Kit (Wigglytuff),26,Tierno,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-27,tk-xy-w,XY trainer Kit (Wigglytuff),27,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-28,tk-xy-w,XY trainer Kit (Wigglytuff),28,Clefable,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-29,tk-xy-w,XY trainer Kit (Wigglytuff),29,Pidgey,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-3,tk-xy-w,XY trainer Kit (Wigglytuff),3,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-30,tk-xy-w,XY trainer Kit (Wigglytuff),30,Wigglytuff,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-4,tk-xy-w,XY trainer Kit (Wigglytuff),4,Sentret,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-5,tk-xy-w,XY trainer Kit (Wigglytuff),5,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-6,tk-xy-w,XY trainer Kit (Wigglytuff),6,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-7,tk-xy-w,XY trainer Kit (Wigglytuff),7,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-8,tk-xy-w,XY trainer Kit (Wigglytuff),8,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/tk-xy-w-9,tk-xy-w,XY trainer Kit (Wigglytuff),9,Fairy Energy,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/xya-107a,xya,Yellow A Alternate,107a,Professor Sycamore,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/xya-24a,xya,Yellow A Alternate,24a,M Manectric-EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/xya-28a,xya,Yellow A Alternate,28a,Jolteon-EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/xya-54a,xya,Yellow A Alternate,54a,Zygarde-EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/xya-55a,xya,Yellow A Alternate,55a,M Lucario-EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/xya-92a,xya,Yellow A Alternate,92a,Trainers’ Mail,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/xyp-XY39,xyp,XY Black Star Promos,XY39,Kingdra,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/xyp-XY46,xyp,XY Black Star Promos,XY46,Altaria,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"
+en/xyp-XY68,xyp,XY Black Star Promos,XY68,Chesnaught,unresolved,no_source,C,"no image at TCGdex; pokemon-tcg-data matches by set, number and name but its image failed (http_error 404 HTTP 404)"

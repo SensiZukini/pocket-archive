@@ -4,9 +4,9 @@ import SwiftData
 // MARK: - Image health (asset QA)
 
 struct ImageHealthReport: Decodable {
-    struct SetGap: Decodable, Identifiable { let id: String; let name: String?; let cards: Int; let tcgdex: Int; let fallback: Int; let unresolved: Int }
+    struct SetGap: Decodable, Identifiable { let id: String; let name: String?; let cards: Int; let tcgdex: Int; let fallback: Int; let unresolved: Int; let repaired: Int? }
     struct Lang: Decodable, Identifiable {
-        let lang: String; let physical: Int; let tcgdex: Int; let fallback: Int; let unresolved: Int
+        let lang: String; let physical: Int; let tcgdex: Int; let fallback: Int; let unresolved: Int; let repaired: Int?
         let digitalExcluded: Int; let note: String; let sets: [SetGap]
         var id: String { lang }
     }
@@ -39,12 +39,13 @@ struct ImageHealthView: View {
                             VStack(alignment: .leading, spacing: 10) {
                                 row("Physical cards", l.physical, Theme.text)
                                 row("TCGdex image", l.tcgdex, Theme.green)
+                                row("Repaired TCGdex file (API omitted it)", l.repaired ?? 0, Theme.green)
                                 row("Verified fallback (same set, number, name)", l.fallback, Theme.blue)
                                 row("Unresolved", l.unresolved, Theme.coral)
                                 if l.digitalExcluded > 0 { row("Digital (TCG Pocket) cards excluded", l.digitalExcluded, Theme.secondary) }
-                                ProgressLine(value: l.physical == 0 ? 0 : Double(l.tcgdex + l.fallback) / Double(l.physical), gradient: [Theme.green, Theme.blue])
+                                ProgressLine(value: l.physical == 0 ? 0 : Double(l.tcgdex + l.fallback + (l.repaired ?? 0)) / Double(l.physical), gradient: [Theme.green, Theme.blue])
                                 Text(l.note).font(.pa(12)).foregroundStyle(Theme.secondary)
-                                Text("Audit of \(report.generated). The nightly asset-audit job re-validates image bytes once the backend is set up.")
+                                Text("Full-catalog audit of \(report.generated): every image URL the app loads was fetched and its bytes validated. The image-repair job rechecks on a rolling schedule.")
                                     .font(.pa(11)).foregroundStyle(Theme.secondary)
                             }
                         }
@@ -123,7 +124,7 @@ struct DataStatusView: View {
                         kv("Newest price point", observations.first.map { $0.retrievedAt.formatted(date: .abbreviated, time: .shortened) } ?? "None yet")
                         kv("Japanese prices", "Not available from the catalog source; use the marketplace links on each card")
                         kv("Sold-listing prices", "No licensed feed configured")
-                        kv("Verified image fallbacks", "\(ImageResolver.overrides.count)")
+                        kv("Image manifest", "\(ImageResolver.manifest.repair.count + ImageResolver.manifest.full.count) repaired, \(ImageResolver.manifest.unresolved.count) unresolved")
                     }
                 }
                 Text("Backend").font(.pa(17, .bold)).foregroundStyle(Theme.text)

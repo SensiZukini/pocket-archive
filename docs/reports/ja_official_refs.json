@@ -1,0 +1,439 @@
+{
+ "cards": 13361,
+ "no_official_record": 2805,
+ "linked": 9745,
+ "ambiguous": 811,
+ "per_set": {
+  "ADV1": {
+   "no_official_record": 55
+  },
+  "BW8a": {
+   "no_official_record": 58
+  },
+  "CP1": {
+   "linked": 34
+  },
+  "CP2": {
+   "linked": 27
+  },
+  "E1": {
+   "no_official_record": 128
+  },
+  "E2": {
+   "no_official_record": 92
+  },
+  "E3": {
+   "no_official_record": 90
+  },
+  "E4": {
+   "no_official_record": 91
+  },
+  "E5": {
+   "no_official_record": 91
+  },
+  "M-P": {
+   "linked": 105,
+   "no_official_record": 27
+  },
+  "M1L": {
+   "linked": 92
+  },
+  "M1S": {
+   "linked": 92
+  },
+  "M2": {
+   "linked": 116
+  },
+  "M2a": {
+   "linked": 250
+  },
+  "M3": {
+   "linked": 117
+  },
+  "M4": {
+   "linked": 120
+  },
+  "M5": {
+   "linked": 118
+  },
+  "M6": {
+   "linked": 110,
+   "no_official_record": 3
+  },
+  "M6a": {
+   "linked": 131,
+   "no_official_record": 45
+  },
+  "MBG": {
+   "linked": 22
+  },
+  "MC": {
+   "linked": 766,
+   "no_official_record": 8
+  },
+  "MF": {
+   "linked": 44,
+   "no_official_record": 5
+  },
+  "PCG1": {
+   "no_official_record": 82
+  },
+  "PCG2": {
+   "no_official_record": 82
+  },
+  "PCG3": {
+   "no_official_record": 85
+  },
+  "PCG4": {
+   "no_official_record": 106
+  },
+  "PCG5": {
+   "no_official_record": 86
+  },
+  "PCG6": {
+   "no_official_record": 86
+  },
+  "PCG7": {
+   "no_official_record": 52
+  },
+  "PCG8": {
+   "no_official_record": 75
+  },
+  "PCG9": {
+   "no_official_record": 68
+  },
+  "PMCG1": {
+   "no_official_record": 102
+  },
+  "PMCG2": {
+   "no_official_record": 48
+  },
+  "PMCG3": {
+   "no_official_record": 48
+  },
+  "PMCG4": {
+   "no_official_record": 65
+  },
+  "PMCG5": {
+   "no_official_record": 96
+  },
+  "PMCG6": {
+   "no_official_record": 98
+  },
+  "S10D": {
+   "linked": 88
+  },
+  "S10P": {
+   "linked": 88
+  },
+  "S10a": {
+   "ambiguous": 49,
+   "linked": 50
+  },
+  "S11": {
+   "linked": 127
+  },
+  "S11a": {
+   "ambiguous": 46,
+   "linked": 48
+  },
+  "S12": {
+   "linked": 125
+  },
+  "S12a": {
+   "ambiguous": 89,
+   "linked": 161,
+   "no_official_record": 8
+  },
+  "S5I": {
+   "linked": 81,
+   "no_official_record": 10
+  },
+  "S5R": {
+   "linked": 81,
+   "no_official_record": 10
+  },
+  "S6H": {
+   "linked": 83,
+   "no_official_record": 12
+  },
+  "S6K": {
+   "linked": 83,
+   "no_official_record": 12
+  },
+  "S7D": {
+   "linked": 79,
+   "no_official_record": 11
+  },
+  "S8": {
+   "linked": 115,
+   "no_official_record": 14
+  },
+  "S8b": {
+   "linked": 268,
+   "no_official_record": 17
+  },
+  "S9": {
+   "linked": 127
+  },
+  "S9a": {
+   "ambiguous": 45,
+   "linked": 48
+  },
+  "SM10": {
+   "linked": 107,
+   "no_official_record": 9
+  },
+  "SM10a": {
+   "linked": 62,
+   "no_official_record": 7
+  },
+  "SM10b": {
+   "linked": 62,
+   "no_official_record": 7
+  },
+  "SM11": {
+   "linked": 106,
+   "no_official_record": 9
+  },
+  "SM11a": {
+   "linked": 73,
+   "no_official_record": 7
+  },
+  "SM11b": {
+   "linked": 68,
+   "no_official_record": 7
+  },
+  "SM12": {
+   "linked": 108,
+   "no_official_record": 9
+  },
+  "SM12a": {
+   "linked": 191,
+   "no_official_record": 35
+  },
+  "SM1M": {
+   "linked": 66,
+   "no_official_record": 7
+  },
+  "SM1S": {
+   "linked": 66,
+   "no_official_record": 7
+  },
+  "SM1p": {
+   "linked": 58,
+   "no_official_record": 10
+  },
+  "SM2K": {
+   "linked": 55,
+   "no_official_record": 6
+  },
+  "SM2L": {
+   "linked": 55,
+   "no_official_record": 7
+  },
+  "SM2p": {
+   "linked": 57,
+   "no_official_record": 8
+  },
+  "SM3H": {
+   "linked": 57,
+   "no_official_record": 7
+  },
+  "SM3N": {
+   "linked": 57,
+   "no_official_record": 7
+  },
+  "SM3p": {
+   "linked": 77,
+   "no_official_record": 5
+  },
+  "SM4A": {
+   "linked": 55,
+   "no_official_record": 6
+  },
+  "SM4S": {
+   "linked": 55,
+   "no_official_record": 7
+  },
+  "SM4p": {
+   "linked": 120,
+   "no_official_record": 5
+  },
+  "SM5M": {
+   "linked": 69,
+   "no_official_record": 9
+  },
+  "SM5S": {
+   "linked": 69,
+   "no_official_record": 9
+  },
+  "SM5p": {
+   "linked": 54,
+   "no_official_record": 9
+  },
+  "SM6": {
+   "linked": 98,
+   "no_official_record": 12
+  },
+  "SM6a": {
+   "linked": 57,
+   "no_official_record": 9
+  },
+  "SM6b": {
+   "linked": 77,
+   "no_official_record": 9
+  },
+  "SM7": {
+   "linked": 101,
+   "no_official_record": 11
+  },
+  "SM7a": {
+   "linked": 64,
+   "no_official_record": 9
+  },
+  "SM7b": {
+   "linked": 54,
+   "no_official_record": 9
+  },
+  "SM8": {
+   "linked": 100,
+   "no_official_record": 11
+  },
+  "SM8a": {
+   "linked": 56,
+   "no_official_record": 9
+  },
+  "SM8b": {
+   "linked": 236,
+   "no_official_record": 14
+  },
+  "SM9": {
+   "linked": 109,
+   "no_official_record": 9
+  },
+  "SM9a": {
+   "linked": 63,
+   "no_official_record": 7
+  },
+  "SM9b": {
+   "linked": 62,
+   "no_official_record": 7
+  },
+  "SV-P": {
+   "linked": 276,
+   "no_official_record": 11,
+   "ambiguous": 1
+  },
+  "SV10": {
+   "linked": 132
+  },
+  "SV11B": {
+   "ambiguous": 80,
+   "linked": 94
+  },
+  "SV11W": {
+   "ambiguous": 80,
+   "linked": 94
+  },
+  "SV1S": {
+   "linked": 108
+  },
+  "SV1V": {
+   "linked": 108
+  },
+  "SV1a": {
+   "linked": 103
+  },
+  "SV2D": {
+   "linked": 99
+  },
+  "SV2P": {
+   "linked": 99
+  },
+  "SV2a": {
+   "ambiguous": 153,
+   "linked": 57
+  },
+  "SV3": {
+   "linked": 141
+  },
+  "SV3a": {
+   "linked": 92
+  },
+  "SV4K": {
+   "linked": 95
+  },
+  "SV4M": {
+   "linked": 95
+  },
+  "SV4a": {
+   "ambiguous": 124,
+   "linked": 236
+  },
+  "SV5K": {
+   "linked": 100
+  },
+  "SV5M": {
+   "linked": 100
+  },
+  "SV5a": {
+   "linked": 96
+  },
+  "SV6": {
+   "linked": 133
+  },
+  "SV6a": {
+   "linked": 94
+  },
+  "SV7": {
+   "linked": 135
+  },
+  "SV7a": {
+   "linked": 94
+  },
+  "SV8": {
+   "linked": 138
+  },
+  "SV8a": {
+   "ambiguous": 144,
+   "linked": 93
+  },
+  "SV9": {
+   "linked": 132
+  },
+  "SV9a": {
+   "linked": 92
+  },
+  "SVK": {
+   "linked": 44
+  },
+  "SVLN": {
+   "linked": 22
+  },
+  "SVLS": {
+   "linked": 22
+  },
+  "VS1": {
+   "no_official_record": 143
+  },
+  "WCS23": {
+   "linked": 1
+  },
+  "neo1": {
+   "no_official_record": 96
+  },
+  "neo2": {
+   "no_official_record": 57
+  },
+  "neo3": {
+   "no_official_record": 57
+  },
+  "neo4": {
+   "no_official_record": 113
+  },
+  "web1": {
+   "no_official_record": 47
+  }
+ }
+}

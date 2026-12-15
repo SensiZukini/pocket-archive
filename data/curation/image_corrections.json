@@ -1,0 +1,3 @@
+{
+  "_doc": "Manual image corrections, keyed by card key (e.g. en/base1-4). They win over every automatic source and are never overwritten. {\"url\": \"<TCGdex base or full URL>\", \"note\": \"why\", \"match\": \"exact_printing\"} uses that image (it is still validated). {\"unresolved\": \"why\"} holds back a wrong image. Only add a URL from a source whose terms permit it (docs/IMAGES.md)."
+}

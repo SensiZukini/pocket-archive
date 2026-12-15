@@ -17,3 +17,5 @@ Unofficial fan project. Pokémon and card images are © their respective owners.
 Every push to `main` runs `.github/workflows/build-ipa.yml` on a macOS runner (XcodeGen + Xcode 16) and publishes an **unsigned** IPA as a GitHub release. Sign it with your own tool before installing.
 
 Requires iOS 17+. Accounts and shared price history need a free Supabase project (optional; see docs/SETUP.md). Without one, the app runs in guest mode on the device.
+
+Card images: see `docs/IMAGES.md` and the measured coverage in `docs/reports/image_coverage.md` (English 96.4%, Japanese 56.8% of physical cards have a validated image of the exact printing; every gap is listed with its cause).

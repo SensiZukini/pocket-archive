@@ -285,15 +285,28 @@ extension CardBrief {
 
 enum ImageQuality: String { case low, high }
 
-func cardImageURL(_ base: String?, _ q: ImageQuality = .low) -> URL? {
-    guard let base, !base.isEmpty else { return nil }
-    return URL(string: "\(base)/\(q.rawValue).png")
+/// Central image-URL rules (mirrors sync/pa_sync/image_urls.py).
+/// TCGdex card images: `{base}/{quality}.{ext}`; logos and symbols: `{base}.png`.
+/// A URL that already names a file is returned unchanged, so nothing is ever double-suffixed.
+enum CardImageURL {
+    static func isComplete(_ s: String) -> Bool {
+        let path = s.split(separator: "?", maxSplits: 1).first.map(String.init)?.lowercased() ?? ""
+        return [".png", ".webp", ".jpg", ".jpeg", ".gif"].contains { path.hasSuffix($0) }
+    }
+    static func card(_ base: String?, _ q: ImageQuality, ext: String = "png") -> URL? {
+        guard let raw = base?.trimmingCharacters(in: .whitespaces), !raw.isEmpty else { return nil }
+        if isComplete(raw) { return URL(string: raw) }
+        let b = raw.hasSuffix("/") ? String(raw.dropLast()) : raw
+        return URL(string: "\(b)/\(q.rawValue).\(ext)")
+    }
+    static func asset(_ base: String?) -> URL? {
+        guard let raw = base?.trimmingCharacters(in: .whitespaces), !raw.isEmpty else { return nil }
+        return URL(string: isComplete(raw) ? raw : "\(raw).png")
+    }
 }
 
-func logoURL(_ base: String?) -> URL? {
-    guard let base, !base.isEmpty else { return nil }
-    return URL(string: "\(base).png")
-}
+func cardImageURL(_ base: String?, _ q: ImageQuality = .low) -> URL? { CardImageURL.card(base, q) }
+func logoURL(_ base: String?) -> URL? { CardImageURL.asset(base) }
 
 enum Money {
     static func format(cents: Int, currency: String) -> String {

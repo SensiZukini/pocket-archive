@@ -9,3 +9,4 @@ PocketArchive/Info.plist
 __pycache__/
 *.pyc
 .env
+.cache/

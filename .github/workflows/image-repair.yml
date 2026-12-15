@@ -1,0 +1,117 @@
+name: Image repair
+# Full-catalog card-image audit and repair (sync/pa_sync/image_repair.py).
+# Daily: new cards first, then a rolling recheck (each image about once a month, unresolved weekly), so the
+# whole catalog is never re-downloaded in one day. State persists in the Actions cache; if the cache is gone,
+# the job reseeds from the committed manifest (data/images), so last good mappings survive.
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_run:
+    workflows: [Catalog sync]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      sets:
+        description: Optional comma-separated set ids (targeted repair)
+        default: ''
+      keys:
+        description: Optional comma-separated card keys to force-check (e.g. en/mep-001)
+        default: ''
+      recheck_days:
+        description: Recheck validated images older than this many days
+        default: '30'
+      publish_branch:
+        description: Push the refreshed manifest and reports to a new bot/image-manifest-<run> branch for review
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: image-repair
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r sync/requirements.txt
+      - name: pokemon-tcg-data (English identity-matched fallbacks; metadata only)
+        run: git clone --depth 1 https://github.com/PokemonTCG/pokemon-tcg-data.git "$RUNNER_TEMP/ptcg"
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/image_state.sqlite
+          key: image-state-${{ github.run_id }}
+          restore-keys: image-state-
+      - name: Run
+        working-directory: sync
+        env:
+          SETS: ${{ inputs.sets }}
+          KEYS: ${{ inputs.keys }}
+          RECHECK: ${{ inputs.recheck_days || '30' }}
+        run: |
+          python -m pa_sync image-repair --details --ptcg "$RUNNER_TEMP/ptcg" \
+            --sets "$SETS" --keys "$KEYS" --recheck-days "$RECHECK" --retry-days 7 --rps 10 --workers 8 --max-minutes 55
+          # New or changed English images on cards with a 1st Edition variant: which edition is pictured?
+          python -m pa_sync edition-stamp --state ../.cache/image_state.sqlite
+          python -m pa_sync image-repair --outputs-only
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/image_state.sqlite
+          key: image-state-${{ github.run_id }}
+      - name: Coverage report and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-coverage
+          path: |
+            docs/reports/image_coverage.md
+            docs/reports/image_coverage.json
+            docs/reports/image_unresolved_*.csv
+            data/images/manifest_*.jsonl
+            PocketArchive/Resources/image_manifest.json
+            PocketArchive/Resources/image_health.json
+          if-no-files-found: warn
+      - name: Changed outputs
+        id: diff
+        run: |
+          git add -N data/images docs/reports PocketArchive/Resources
+          if git diff --quiet -- data/images docs/reports PocketArchive/Resources; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Upload outputs for publishing
+        if: inputs.publish_branch && steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-outputs
+          path: |
+            data/images
+            docs/reports
+            PocketArchive/Resources/image_manifest.json
+            PocketArchive/Resources/image_health.json
+  publish:
+    # Separate job: the only one with write access, and it runs no catalog or network code.
+    needs: repair
+    if: inputs.publish_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: image-outputs
+          path: .
+        continue-on-error: true
+      - name: Push to a new review branch (merge by hand)
+        run: |
+          git add data/images docs/reports PocketArchive/Resources/image_manifest.json PocketArchive/Resources/image_health.json || true
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git -c user.name="pocket-archive-bot" -c user.email="actions@users.noreply.github.com" commit -m "Refresh image manifest and coverage reports"
+          git push origin HEAD:refs/heads/bot/image-manifest-${{ github.run_id }}

@@ -296,7 +296,7 @@ struct PrintJob {
             let results: [(String, UIImage?)] = await withTaskGroup(of: (String, UIImage?).self) { group in
                 for r in batch {
                     group.addTask {
-                        guard let url = cardImageURL(r.image, .high) else { return (r.key, nil) }
+                        guard let url = ImageResolver.url(key: r.key, base: r.image, quality: .high) else { return (r.key, nil) }
                         guard let result = try? await URLSession.shared.data(from: url),
                               (result.1 as? HTTPURLResponse)?.statusCode == 200,
                               let img = UIImage(data: result.0) else { return (r.key, nil) }

@@ -54,6 +54,14 @@ struct CardDetailContent: View {
                 .accessibilityLabel("\(ref.name) card image. Double tap to zoom.")
                 Text(ImageResolver.provenance(key: ref.key, base: ref.image))
                     .font(.pa(11)).foregroundStyle(Theme.secondary).frame(maxWidth: .infinity)
+                if let official = OfficialCardPage.url(for: ref.key) {
+                    Link(destination: official) {
+                        Label("Official card page (pokemon-card.com)", systemImage: "arrow.up.right.square")
+                            .font(.pa(12, .semibold))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .accessibilityHint("Opens the official Japanese card database. Its images are not reproduced in the app.")
+                }
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(ref.name).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
@@ -351,9 +359,15 @@ struct VariantTable: View {
                 Text("\(variants.count) listed").font(.pa(12)).foregroundStyle(Theme.secondary)
             }
             ForEach(variants) { v in row(v) }
-            if variants.contains(where: { !$0.imageShowsFinish }) {
+            // One image is shared by every listed edition/finish/stamp of this printing.
+            if variants.count > 1 || variants.contains(where: { !$0.imageShowsFinish }) {
                 Label("Base-printing image; finish not shown", systemImage: "photo.badge.exclamationmark")
                     .font(.pa(12)).foregroundStyle(Theme.secondary)
+            }
+            if let note = ImageResolver.editionNote(key: ref.key) {
+                Label(note, systemImage: "1.circle")
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
+                    .accessibilityIdentifier("edition-note")
             }
             if !unassigned.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {

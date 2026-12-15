@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import Pocket_Archive
 
 final class CoreTests: XCTestCase {
@@ -48,6 +49,8 @@ final class CoreTests: XCTestCase {
 
     func testImageResolverHasHonestFallbackOrder() {
         if case .tcgdex = ImageResolver.source(key: "en/base1-4", base: "https://assets.tcgdex.net/en/base/base1/4") {} else { XCTFail() }
+        XCTAssertEqual(ImageResolver.url(key: "en/base1-4", base: "https://assets.tcgdex.net/en/base/base1/4", quality: .high)?.absoluteString,
+                       "https://assets.tcgdex.net/en/base/base1/4/high.png")
         if case .none = ImageResolver.source(key: "ja/nonexistent-1", base: nil) {} else { XCTFail("Japanese cards without images must not borrow one") }
     }
 
@@ -55,5 +58,62 @@ final class CoreTests: XCTestCase {
         let r = ImageHealthReport.bundled()
         XCTAssertNotNil(r)
         XCTAssertEqual(Set(r?.langs.map(\.lang) ?? []), ["en", "ja"])
+    }
+
+    // Mirrors sync/tests/test_images.py UrlTests: one normaliser, complete URLs preserved.
+    func testCentralImageURLNormalisation() {
+        XCTAssertEqual(CardImageURL.card("https://assets.tcgdex.net/en/base/base1/4", .high)?.absoluteString,
+                       "https://assets.tcgdex.net/en/base/base1/4/high.png")
+        XCTAssertEqual(CardImageURL.card("https://assets.tcgdex.net/en/base/base1/4/", .low, ext: "webp")?.absoluteString,
+                       "https://assets.tcgdex.net/en/base/base1/4/low.webp")
+        for u in ["https://assets.tcgdex.net/en/base/base1/4/high.webp", "https://images.pokemontcg.io/svp/85_hires.png"] {
+            XCTAssertEqual(CardImageURL.card(u, .low)?.absoluteString, u, "complete URLs must not be double-suffixed")
+        }
+        XCTAssertEqual(CardImageURL.asset("https://assets.tcgdex.net/en/base/base1/logo")?.absoluteString,
+                       "https://assets.tcgdex.net/en/base/base1/logo.png")
+        XCTAssertNil(CardImageURL.card(nil, .low)); XCTAssertNil(CardImageURL.card("", .low))
+    }
+
+    func testBundledManifestDrivesResolver() throws {
+        let m = ImageResolver.manifest
+        XCTAssertGreaterThanOrEqual(m.v, 2, "image_manifest.json must be bundled")
+        XCTAssertFalse(m.unresolved.isEmpty)
+        // Repaired entries resolve to TCGdex even though the API record carries no image.
+        let (key, base) = try XCTUnwrap(m.repair.first)
+        if case .repaired(let b) = ImageResolver.source(key: key, base: nil) { XCTAssertEqual(b, base) } else { XCTFail() }
+        XCTAssertTrue(ImageResolver.url(key: key, base: nil, quality: .high)?.absoluteString.hasPrefix(base + "/") == true)
+        // Unresolved entries say why, even when an upstream URL exists (listed file missing / suspect art).
+        let (bad, issue) = try XCTUnwrap(m.unresolved.first)
+        if case .none(let reason) = ImageResolver.source(key: bad, base: "https://assets.tcgdex.net/x/y/z/1") {
+            XCTAssertEqual(reason, m.reasons[issue])
+        } else { XCTFail("an unresolved printing must never show a borrowed or broken image") }
+        XCTAssertNil(ImageResolver.url(key: bad, base: "https://assets.tcgdex.net/x/y/z/1", quality: .low))
+        // Japanese keys never resolve to an English fallback.
+        XCTAssertTrue(m.full.keys.allSatisfy { $0.hasPrefix("en/") || $0.hasPrefix("ja/") })
+        XCTAssertFalse(m.full.contains { $0.key.hasPrefix("ja/") && $0.value.contains("pokemontcg") })
+    }
+
+    /// The binder PDF downloads through the same resolver and embeds real images (network: live CDN).
+    func testBinderPDFEmbedsResolvedImages() async throws {
+        var s = PrintSettings(); s.calibration = false
+        let g = Geometry.compute(s, wantCols: 3, wantRows: 3)
+        let repairedKey = try XCTUnwrap(ImageResolver.manifest.repair.keys.sorted().first)
+        let (rl, rid) = try XCTUnwrap(CardRef.parse(key: repairedKey))
+        let refs: [CardRef?] = [
+            CardRef(lang: .en, cardId: "base1-4", name: "Charizard", localId: "4", image: "https://assets.tcgdex.net/en/base/base1/4", setId: "base1", setName: "Base Set"),
+            CardRef(lang: rl, cardId: rid, name: "repaired", localId: "", image: nil, setId: "", setName: nil),
+        ]
+        var job = PrintJob(title: "Test", settings: s, geometry: g, pages: [refs], owned: [])
+        await job.loadImages { _ in }
+        XCTAssertNotNil(job.images["en/base1-4"], "old card image must download for the PDF")
+        XCTAssertNotNil(job.images[repairedKey], "repaired card image must download for the PDF")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("binder-test.pdf")
+        try job.renderPDF(to: url)
+        let doc = try XCTUnwrap(CGPDFDocument(url as CFURL))
+        let page = try XCTUnwrap(doc.page(at: 1)?.dictionary)
+        var res: CGPDFDictionaryRef?; var xo: CGPDFDictionaryRef?
+        XCTAssertTrue(CGPDFDictionaryGetDictionary(page, "Resources", &res))
+        XCTAssertTrue(CGPDFDictionaryGetDictionary(try XCTUnwrap(res), "XObject", &xo))
+        XCTAssertGreaterThanOrEqual(CGPDFDictionaryGetCount(try XCTUnwrap(xo)), 2, "both card images are embedded in the PDF page")
     }
 }

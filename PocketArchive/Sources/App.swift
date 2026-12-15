@@ -67,6 +67,7 @@ final class AppState {
     let account: String
     var tab: AppTab = .explore
     var presentedCard: CardRef?
+    var explorePath = NavigationPath()
     var settings: SettingsData {
         didSet {
             SettingsStore.save(settings, account: account)
@@ -95,6 +96,28 @@ final class AppState {
     }
 
     func open(_ ref: CardRef) { presentedCard = ref }
+
+    /// Opens a printing by key ("en/base1-4"): deep links and UI-test launch arguments share this path.
+    func open(key: String) {
+        guard let (lang, id) = CardRef.parse(key: key) else { return }
+        Task { @MainActor in
+            if let d = try? await CatalogAPI.shared.card(lang, id) { self.open(CardRef(lang: lang, detail: d)) }
+        }
+    }
+
+    /// UI-test hooks: `-openSet en/mep` pushes that set's grid; `-openCard en/base1-4` presents a card.
+    func applyLaunchArguments() {
+        let args = ProcessInfo.processInfo.arguments
+        func value(_ flag: String) -> String? {
+            guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
+            return args[i + 1]
+        }
+        if let s = value("-openSet"), let (lang, id) = CardRef.parse(key: s) {
+            tab = .explore
+            explorePath.append(Route.set(lang, id))
+        }
+        if let c = value("-openCard") { open(key: c) }
+    }
 }
 
 struct RootView: View {
@@ -110,7 +133,13 @@ struct RootView: View {
         ZStack(alignment: .bottom) {
             ZStack {
                 ForEach(AppTab.allCases) { tab in
-                    NavigationStack { rootView(for: tab) }
+                    Group {
+                        if tab == .explore {
+                            NavigationStack(path: $app.explorePath) { rootView(for: tab) }
+                        } else {
+                            NavigationStack { rootView(for: tab) }
+                        }
+                    }
                         .opacity(app.tab == tab ? 1 : 0)
                         .allowsHitTesting(app.tab == tab)
                         .accessibilityHidden(app.tab != tab)
@@ -123,12 +152,10 @@ struct RootView: View {
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .onOpenURL { url in
             // pocketarchive://card/en/base1-4 opens that printing (shareable links, UI tests).
-            guard url.scheme == "pocketarchive", url.host == "card",
-                  let (lang, id) = CardRef.parse(key: String(url.path.dropFirst())) else { return }
-            Task {
-                if let d = try? await CatalogAPI.shared.card(lang, id) { app.open(CardRef(lang: lang, detail: d)) }
-            }
+            guard url.scheme == "pocketarchive", url.host == "card" else { return }
+            app.open(key: String(url.path.dropFirst()))
         }
+        .task { app.applyLaunchArguments() }
         .sheet(item: $app.presentedCard) { ref in
             CardDetailSheet(ref: ref)
                 .presentationDetents([.large])

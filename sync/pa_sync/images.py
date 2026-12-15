@@ -24,7 +24,8 @@ def norm_number(s: str) -> str:
     return f"{m.group(1)}{int(m.group(2))}{m.group(3)}" if m else s
 
 def tcgdex_url(image_base: str, quality: str = "high") -> str:
-    return f"{image_base}/{quality}.png"
+    from .image_urls import card_image_url  # the one normaliser; complete URLs are preserved
+    return card_image_url(image_base, quality)
 
 # ───────────── validation ─────────────
 

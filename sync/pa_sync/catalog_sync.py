@@ -20,8 +20,13 @@ def illustrator_key(name: str | None) -> str | None:
     return re.sub(r"[\s\.\-_・·]+", " ", s).strip() or None
 
 def load_overrides() -> dict:
-    p = os.path.join(ROOT, "PocketArchive", "Resources", "image_overrides.json")
-    return json.load(open(p)) if os.path.exists(p) else {}
+    """card key -> (image base or URL, source) from the image manifest (sync/pa_sync/image_repair.py)."""
+    p = os.path.join(ROOT, "PocketArchive", "Resources", "image_manifest.json")
+    if not os.path.exists(p): return {}
+    m = json.load(open(p))
+    out = {k: (u, "tcgdex-cdn") for k, u in m.get("repair", {}).items()}
+    out.update({k: (u, "pokemontcg-data" if "pokemontcg" in u else "manual") for k, u in m.get("full", {}).items()})
+    return out
 
 def fetch_stage(conn, run, langs, only_sets, budget, with_details: bool):
     """Fetch series/sets (+ card details within budget) into catalog_stage. Returns fetched sets."""
@@ -132,7 +137,8 @@ def publish(conn, run, dry_run: bool) -> dict:
                 if image:
                     img, src, status, note = image, "tcgdex", "unverified", None
                 elif cid in overrides:
-                    img, src, status, note = overrides[cid], "pokemontcg-data", "unverified", "curated English fallback (same set, number, name)"
+                    img, src = overrides[cid]
+                    status, note = "unverified", "image manifest: " + ("TCGdex file the API omits" if src == "tcgdex-cdn" else "same set, number and name")
                 else:
                     img, src, status, note = None, None, "missing", "no permitted source image for this exact printing"
                 h = hashlib.sha256(json.dumps([c, det.get("updated"), img], sort_keys=True).encode()).hexdigest()

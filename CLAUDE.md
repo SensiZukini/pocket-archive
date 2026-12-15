@@ -14,6 +14,7 @@ The backend is Supabase plus scheduled GitHub Actions jobs (`sync/`). There is n
 
 ## Where things are
 - `DESIGN.md`: design source of truth. Tokens and components are in `PocketArchive/Sources/Theme.swift`.
+- `docs/IMAGES.md`: one image resolver and manifest; never substitute another printing, language or edition.
 - `docs/ARCHITECTURE.md`, `docs/PROVIDERS.md`, `docs/SETUP.md`, `docs/ACCEPTANCE.md`, `docs/REPAIR_LEDGER.md`.
 - `docs/TOOLING.md`: which external skills/repos were adopted and how (reference notes, not runtime deps).
 
@@ -23,6 +24,8 @@ The backend is Supabase plus scheduled GitHub Actions jobs (`sync/`). There is n
   `PocketArchiveUITests`).
 - Backend tests (local): `PGURL=... python -m unittest discover -s sync/tests -v` and
   `python supabase/tests/test_isolation.py`.
+- Image audit/repair (full catalog, resumable): `cd sync && python -m pa_sync image-repair --details --ptcg <pokemon-tcg-data> --write-outputs`;
+  then `python -m pa_sync edition-stamp --state ../.cache/image_state.sqlite` and `python -m pa_sync ja-refs --ptcgdb <PTCG-database>`.
 - Context pack for review: `npx repomix@1.19.0` (config in `repomix.config.json`; excludes secrets and images).
 
 ## Working method (adapted from obra/superpowers and multica-ai/andrej-karpathy-skills; see docs/TOOLING.md)

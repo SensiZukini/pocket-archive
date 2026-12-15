@@ -92,4 +92,35 @@ final class ScreenshotTour: XCTestCase {
             }
         }
     }
+
+    /// Image coverage across eras: opens exact printings and set grids by key (launch arguments) and
+    /// captures what the app actually renders, including repaired files and honest placeholders.
+    func relaunch(_ args: [String]) {
+        app.terminate()
+        app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"] + args
+        app.launch()
+    }
+
+    func testImageCoverage() {
+        let cards = [
+            ("40-img-base1-4-charizard-1999", "en/base1-4"),
+            ("41-img-basep-1-wotc-promo", "en/basep-1"),
+            ("42-img-mep-001-repaired", "en/mep-001"),
+            ("43-img-ja-S6H-074-repaired", "ja/S6H-074"),
+            ("44-img-ja-PMCG1-unresolved", "ja/PMCG1-001"),
+            ("49-img-ja-SV11B-unresolved-official-link", "ja/SV11B-001"),
+        ]
+        for (name, key) in cards {
+            relaunch(["-openCard", key])
+            shot(name, wait: 9)
+        }
+        let sets = [("45-set-en-mep", "en/mep"), ("46-set-ja-SM9a", "ja/SM9a"), ("47-set-en-base1", "en/base1"), ("48-set-ja-PCG1", "ja/PCG1")]
+        for (name, key) in sets {
+            relaunch(["-openSet", key])
+            shot(name, wait: 10)
+            app.swipeUp(); app.swipeUp()
+            shot(name + "-scrolled", wait: 5)   // lazy grid: images below the fold load on scroll
+        }
+    }
 }
