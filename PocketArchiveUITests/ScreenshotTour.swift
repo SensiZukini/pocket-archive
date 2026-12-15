@@ -59,11 +59,12 @@ final class ScreenshotTour: XCTestCase {
         shot("09-lists")
         _ = tapFirst(["tab-profile"])
         shot("10-profile")
-        if tapContaining("Settings") { shot("11-settings", wait: 2) }
+        if tapFirst(["row-Settings"]) { shot("11-settings", wait: 2); app.swipeUp(); shot("11b-settings-scrolled", wait: 1) }
     }
 
     func testExtras() {
         _ = tapFirst(["tab-explore"])
+        app.swipeUp()
         if tapContaining("Finish guide") { shot("12-finish-guide", wait: 2); app.navigationBars.buttons.firstMatch.tap() }
         if tapContaining("Printing explorer") {
             let field = app.textFields.firstMatch
@@ -82,8 +83,24 @@ final class ScreenshotTour: XCTestCase {
             field.tap()
             field.typeText("Absol\n")
             shot("20-search-results", wait: 8)
-            let tile = app.images.element(boundBy: 2)
-            if tile.waitForExistence(timeout: 5) { tile.tap(); shot("21-card-detail", wait: 6); app.swipeUp(); shot("22-card-detail-scrolled", wait: 3) }
+            let tiles = app.descendants(matching: .any).matching(identifier: "card-tile")
+            let tile = tiles.element(boundBy: 1)
+            if tile.waitForExistence(timeout: 8) {
+                if !tile.isHittable { app.swipeUp() }
+                tile.tap(); shot("21-card-detail", wait: 6); app.swipeUp(); shot("22-card-detail-scrolled", wait: 3)
+                app.swipeUp(); shot("23-card-detail-variants", wait: 2)
+            }
         }
+    }
+
+    func testVariantTable() {
+        // Base Set Charizard: four catalog variants (Unlimited, 1st Edition Shadowless, Shadowless, 1999-2000 copyright).
+        app.open(URL(string: "pocketarchive://card/en/base1-4")!)
+        shot("24-charizard", wait: 8)
+        app.swipeUp(); shot("25-charizard-variants", wait: 2)
+        app.swipeUp(); shot("26-charizard-prices", wait: 2)
+        // A Japanese printing.
+        app.open(URL(string: "pocketarchive://card/ja/SV2a-006")!)
+        shot("27-japanese-card", wait: 8)
     }
 }

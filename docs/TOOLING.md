@@ -1,0 +1,30 @@
+# Tooling and adoption matrix
+
+All ten repositories were shallow-cloned and read on 2026-12-15, at the commits below. Their
+instructions were treated as third-party input: none of their install scripts were run, and none
+of them became a runtime dependency of the app. Most of them target web stacks (React, Next.js,
+Tailwind) or agent setups, while Pocket Archive is a native SwiftUI app. Most adoption is
+therefore **reference-only**: their rules were applied to our own docs and code.
+
+| # | Repository (resolved URL) | Commit | License | Relevant files reviewed | Status | What was adopted / why not | Where | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| 1 | https://github.com/pbakaus/impeccable | `41a6f566f600` | Apache-2.0 | `DESIGN.md` (frontmatter tokens + sections), `PRODUCT.md`, `.devin/skills/impeccable/SKILL.md` (modes, "redesign replaces", anti-patterns) | Reference-only | DESIGN.md format (token frontmatter + Overview/Colors/Typography/Components/Do-Don't). "Operate" mode: precision over spectacle in a collector tool. "Redesign replaces": the old yellow-on-charcoal look was treated as an anti-reference, not polished. Its CLI/shot scripts are web-only, so they were not installed. | `DESIGN.md` | DESIGN.md structure; the redesign in `Theme.swift` |
+| 2 | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | `8b1c52645dde` | MIT | `src/ui-ux-pro-max/data/stacks/swiftui.csv` (50 SwiftUI rules), `styles.csv` | Reference-only | Checked against the SwiftUI rules: `@Observable` + `@Bindable` (used), `.task` for async (used), Lazy stacks for grids (used), reduced motion (setting + `Theme.anim`), accessibility labels (tiles, pockets, tray). The **Dynamic Type** rule found a real gap (fixed font sizes). The fix scales the type scale through `UIFontMetrics` (`Font.pa`). Its Python search CLI was not installed: the CSV was enough. | `Theme.swift` (`Font.pa`), views | Commit "Scale type with Dynamic Type" |
+| 3 | https://github.com/VoltAgent/awesome-claude-design | `8f746b5bbb69` | MIT | `README.md` (index of 68 DESIGN.md examples) | Reference-only | Confirms DESIGN.md as the single design source that an agent reads. None of the brand-clone DESIGN.md files were copied: the direction is original. | n/a | n/a |
+| 4 | https://github.com/oil-oil/oil-ui | `a772af1462db` | MIT | `SKILL.md`, `skills/oil-motion-effect/references/*` | Reference-only | Motion guidance: animate state changes only, keep it short, respect reduced motion. Its web motion snippets do not apply to SwiftUI. | `DESIGN.md` (Motion) | `Theme.anim()` returns nil under Reduce Motion |
+| 5 | https://github.com/obra/superpowers | `522986dabe61` | MIT | `skills/systematic-debugging`, `verification-before-completion`, `test-driven-development`, `writing-plans` | Integrated (method) | Root cause before fix, and evidence before claims, condensed into 4 lines in `CLAUDE.md`. Used in practice: price-sync duplicates were traced to provider timestamp jitter before fixing; every "works" claim in the handoff cites a test run. The full plugin was not installed: it would load many always-on skills into every session. | `CLAUDE.md` | `sync/tests/test_acceptance.py`; CI logs |
+| 6 | https://github.com/vercel-labs/agent-skills | `18e8440f8e9e` | MIT (stated in README; no LICENSE file) | `skills/react-native-skills`, `web-design-guidelines`, `writing-guidelines` | Incompatible / reference-only | Mostly React/Next.js/Vercel deployment skills. `writing-guidelines` informed the plain-language copy for empty and error states. Nothing installed. | n/a | Empty-state copy |
+| 7 | https://github.com/yamadashy/repomix | `c922d32911e0` (npm `repomix@1.19.0`) | MIT | `README.md`, config schema, security check | Integrated (dev tool) | Project-local `repomix.config.json`: source/docs only; excludes `.env*`, keys, images, card resources and reports; security check on. Run with `npx repomix@1.19.0` (pinned and not added to any lockfile). Verified 2026-12-15: 63 files and about 138k tokens packed. The security check excluded 2 files whose example/fake credential strings matched (`docs/SETUP.md`, the log-scrub unit test): a false positive, but the exclusion is the safe default. | `repomix.config.json` | `build/repomix-output.xml` (gitignored) |
+| 8 | https://github.com/multica-ai/andrej-karpathy-skills (requested as forrestchang/andrej-karpathy-skills, which redirects here) | `2c606141936f` | MIT (stated in README; no LICENSE file) | `CLAUDE.md` (think first, simplicity, surgical changes, goal-driven) | Integrated (method) | "Surgical changes" and "define success criteria, loop until verified" were merged into `CLAUDE.md`. The upstream file was not copied in whole. | `CLAUDE.md` | n/a |
+| 9 | https://github.com/davila7/claude-code-templates | `2216e28dca9a` | MIT | `cli-tool/components` index (agents, commands, hooks, settings) | Redundant | A large catalog of generic agents/commands. Nothing it offers is missing here (CI, tests and docs exist), and installing its CLI would add broad permissions and hooks. Not installed. | n/a | n/a |
+| 10 | https://github.com/lackeyjb/playwright-skill | `dd47a6a023e2` | MIT | `skills/playwright-skill/SKILL.md`, `run.js` | Incompatible (stack) | Playwright drives browsers, and this app is native iOS. The same idea (scripted walkthroughs with screenshots on the real app) is done with **XCUITest** in `PocketArchiveUITests/ScreenshotTour.swift`, run by the "Simulator screenshots" workflow. | `PocketArchiveUITests/` | CI release assets `screens-*` |
+
+## Decisions where they overlapped
+- One design source of truth: `DESIGN.md`, implemented in `Theme.swift`.
+- One UI test path: XCUITest in CI. Playwright does not apply.
+- One small working method in `CLAUDE.md`, not several always-on skill packs.
+
+## Install, update, remove
+- Repomix: there is nothing to install. To update, change the pinned version in `CLAUDE.md`.
+  To remove it, delete `repomix.config.json`.
+- Everything else is reference-only. Removing it means editing `CLAUDE.md` and `DESIGN.md`.

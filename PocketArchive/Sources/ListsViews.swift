@@ -16,11 +16,11 @@ struct ListsHomeView: View {
         let shown = lists.filter { (query.isEmpty || normalize($0.name).contains(normalize(query))) && (!favoritesOnly || $0.favorite) }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("Lists").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.text)
+                Text("Lists").font(.pa(30, .heavy)).foregroundStyle(Theme.text)
                 HStack(spacing: 10) {
                     SearchField(placeholder: "Search lists", text: $query)
                     Button { showNew = true } label: {
-                        Label("New List", systemImage: "plus").font(.system(size: 15, weight: .bold))
+                        Label("New List", systemImage: "plus").font(.pa(15, .bold))
                             .foregroundStyle(Theme.onAccent).padding(.horizontal, 14).frame(minHeight: 50)
                             .background(Theme.accent, in: RoundedRectangle(cornerRadius: 14))
                     }
@@ -95,7 +95,7 @@ struct ListPanel: View {
             .frame(width: 64)
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text(list.name).font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text).lineLimit(2)
+                    Text(list.name).font(.pa(17, .bold)).foregroundStyle(Theme.text).lineLimit(2)
                     Spacer()
                     Image(systemName: list.favorite ? "heart.fill" : "heart").foregroundStyle(list.favorite ? Theme.coral : Theme.secondary)
                 }
@@ -103,7 +103,7 @@ struct ListPanel: View {
                 HStack(spacing: 8) {
                     Text(list.kind.label)
                     Text("·")
-                    Image(systemName: "lock.fill").font(.system(size: 11))
+                    Image(systemName: "lock.fill").font(.pa(11))
                     Text("Private")
                     Spacer()
                     if list.kind == .dynamic {
@@ -113,7 +113,7 @@ struct ListPanel: View {
                         Text("\(have)/\(entries.count)").monospacedDigit()
                     }
                 }
-                .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                .font(.pa(13)).foregroundStyle(Theme.secondary)
             }
         }
         .padding(14)
@@ -211,15 +211,15 @@ struct ListDetailView: View {
                 if let list {
                     let refs = refs(for: list)
                     TitlePill(title: list.name, systemImage: list.kind == .wishlist ? "heart" : "list.star")
-                    Text(describe(list, count: refs.count)).font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    Text(describe(list, count: refs.count)).font(.pa(13)).foregroundStyle(Theme.secondary)
                     HStack(spacing: 10) {
                         Button { makeBinder(list, refs) } label: { Label("Binder", systemImage: "book.closed") }
                             .buttonStyle(SecondaryButtonStyle())
                         Button { renaming = true; newName = list.name } label: { Label("Rename", systemImage: "pencil") }
                             .buttonStyle(SecondaryButtonStyle())
                     }
-                    if let message { Text(message).font(.system(size: 13)).foregroundStyle(Theme.green) }
-                    ForEach(errors, id: \.self) { Text($0).font(.system(size: 12)).foregroundStyle(Theme.coral) }
+                    if let message { Text(message).font(.pa(13)).foregroundStyle(Theme.green) }
+                    ForEach(errors, id: \.self) { Text($0).font(.pa(12)).foregroundStyle(Theme.coral) }
                     if loading { ProgressView().frame(maxWidth: .infinity).padding() }
                     if refs.isEmpty && !loading {
                         EmptyState(icon: "rectangle.stack.badge.plus", title: "Empty list", message: list.kind == .dynamic ? "No catalog cards match this rule yet." : "Open any card and tap Add to List.")
@@ -227,9 +227,9 @@ struct ListDetailView: View {
                         CardGridSection(refs: refs)
                     }
                     if list.kind != .dynamic && !refs.isEmpty {
-                        Text("To remove a card, long-press it below.").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                        Text("To remove a card, long-press it below.").font(.pa(12)).foregroundStyle(Theme.secondary)
                         ForEach(refs) { r in
-                            Text("\(r.name) · \(r.lang.short) \(r.localId)").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                            Text("\(r.name) · \(r.lang.short) \(r.localId)").font(.pa(13)).foregroundStyle(Theme.secondary)
                                 .contextMenu { Button("Remove from list", role: .destructive) { remove(r, from: list) } }
                         }
                     }

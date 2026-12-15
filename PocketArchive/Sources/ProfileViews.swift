@@ -14,11 +14,11 @@ struct ActivityRow: View {
             HStack(spacing: 10) {
                 CardImage(key: event.cardKey, base: event.image).frame(width: 34)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(event.action).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text)
-                    Text(event.cardName).font(.system(size: 13)).foregroundStyle(Theme.secondary).lineLimit(1)
+                    Text(event.action).font(.pa(14, .semibold)).foregroundStyle(Theme.text)
+                    Text(event.cardName).font(.pa(13)).foregroundStyle(Theme.secondary).lineLimit(1)
                 }
                 Spacer()
-                Text(event.date, style: .relative).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                Text(event.date, style: .relative).font(.pa(12)).foregroundStyle(Theme.secondary)
             }
         }
         .buttonStyle(.plain)

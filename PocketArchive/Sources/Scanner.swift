@@ -21,10 +21,10 @@ struct ScanHomeView: View {
                 ZStack(alignment: .bottomLeading) {
                     Theme.hero.frame(height: 190).clipShape(RoundedRectangle(cornerRadius: 24))
                     VStack(alignment: .leading, spacing: 8) {
-                        Image(systemName: "camera.viewfinder").font(.system(size: 30, weight: .bold)).foregroundStyle(Theme.accent)
-                        Text("Scan a stack").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.text)
+                        Image(systemName: "camera.viewfinder").font(.pa(30, .bold)).foregroundStyle(Theme.accent)
+                        Text("Scan a stack").font(.pa(30, .heavy)).foregroundStyle(Theme.text)
                         Text("Keep capturing — matching runs in the background. Review everything once, then add it all.")
-                            .font(.system(size: 14)).foregroundStyle(Theme.secondary)
+                            .font(.pa(14)).foregroundStyle(Theme.secondary)
                     }
                     .padding(18)
                 }
@@ -48,14 +48,14 @@ struct ScanHomeView: View {
                 .padding(14).background(Theme.panel, in: RoundedRectangle(cornerRadius: 18))
                 let done = sessions.filter { $0.statusRaw != "open" }
                 if !done.isEmpty {
-                    Text("Scan receipts").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
+                    Text("Scan receipts").font(.pa(18, .bold)).foregroundStyle(Theme.text)
                     ForEach(done.prefix(20)) { s in
                         Button { receipt = s } label: {
                             HStack {
                                 Image(systemName: s.statusRaw == "undone" ? "arrow.uturn.backward.circle" : "doc.text.fill").foregroundStyle(Theme.accent)
                                 VStack(alignment: .leading) {
-                                    Text((s.committedAt ?? s.startedAt).formatted(date: .abbreviated, time: .shortened)).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
-                                    Text(ScanReceipt.decode(s.receiptJSON)?.summary ?? s.statusRaw.capitalized).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                                    Text((s.committedAt ?? s.startedAt).formatted(date: .abbreviated, time: .shortened)).font(.pa(15, .semibold)).foregroundStyle(Theme.text)
+                                    Text(ScanReceipt.decode(s.receiptJSON)?.summary ?? s.statusRaw.capitalized).font(.pa(12)).foregroundStyle(Theme.secondary)
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
@@ -76,8 +76,8 @@ struct ScanHomeView: View {
 
     private func tip(_ n: String, _ t: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            Text(n).font(.system(size: 12, weight: .heavy)).foregroundStyle(Theme.onAccent).frame(width: 22, height: 22).background(Theme.accent, in: Circle())
-            Text(t).font(.system(size: 14)).foregroundStyle(Theme.text)
+            Text(n).font(.pa(12, .heavy)).foregroundStyle(Theme.onAccent).frame(width: 22, height: 22).background(Theme.accent, in: Circle())
+            Text(t).font(.pa(14)).foregroundStyle(Theme.text)
         }
     }
 }
@@ -222,7 +222,7 @@ struct ContinuousScannerView: View {
                     .allowsHitTesting(false)
             } else {
                 VStack(spacing: 12) {
-                    Image(systemName: camera.denied ? "video.slash" : "camera").font(.system(size: 40)).foregroundStyle(.white.opacity(0.7))
+                    Image(systemName: camera.denied ? "video.slash" : "camera").font(.pa(40)).foregroundStyle(.white.opacity(0.7))
                     Text(camera.denied ? "Camera access is off. Allow it in Settings, or add photos from your library." : "Camera unavailable on this device. Add photos from your library instead.")
                         .multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.85)).padding(.horizontal, 40)
                 }
@@ -259,18 +259,18 @@ struct ContinuousScannerView: View {
     private var topBar: some View {
         HStack {
             Button { dismiss() } label: {
-                Label("Pause", systemImage: "pause.fill").font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
+                Label("Pause", systemImage: "pause.fill").font(.pa(15, .semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 12).padding(.vertical, 8).background(.black.opacity(0.45), in: Capsule())
             }
             .accessibilityHint("Keeps this scan so you can resume it later")
             Spacer()
             let pending = items.filter { $0.state == .pending }.count
             Text(pending > 0 ? "Matching \(pending)…" : "\(items.count) captured")
-                .font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+                .font(.pa(14, .semibold)).foregroundStyle(.white)
                 .padding(.horizontal, 12).padding(.vertical, 8).background(.black.opacity(0.45), in: Capsule())
             Spacer()
             Button { reviewing = true } label: {
-                Text("Done").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.onAccent)
+                Text("Done").font(.pa(15, .bold)).foregroundStyle(Theme.onAccent)
                     .padding(.horizontal, 16).padding(.vertical, 8).background(Theme.accent, in: Capsule())
             }
             .disabled(items.isEmpty)
@@ -301,7 +301,7 @@ struct ContinuousScannerView: View {
     private var controls: some View {
         HStack(alignment: .center) {
             PhotosPicker(selection: $photoItem, matching: .images) {
-                Image(systemName: "photo.on.rectangle").font(.system(size: 22)).foregroundStyle(.white)
+                Image(systemName: "photo.on.rectangle").font(.pa(22)).foregroundStyle(.white)
                     .frame(width: 54, height: 54).background(.black.opacity(0.45), in: Circle())
             }
             .accessibilityLabel("Add from photo library")
@@ -316,8 +316,8 @@ struct ContinuousScannerView: View {
             .accessibilityLabel("Capture card")
             Spacer()
             VStack(spacing: 2) {
-                Image(systemName: camera.autoCapture ? "a.circle.fill" : "a.circle").font(.system(size: 24))
-                Text(camera.autoCapture ? "Auto" : "Manual").font(.system(size: 10, weight: .semibold))
+                Image(systemName: camera.autoCapture ? "a.circle.fill" : "a.circle").font(.pa(24))
+                Text(camera.autoCapture ? "Auto" : "Manual").font(.pa(10, .semibold))
             }
             .foregroundStyle(.white).frame(width: 54, height: 54)
             .onTapGesture { camera.autoCapture.toggle() }
@@ -391,7 +391,7 @@ struct TrayThumb: View {
                 .frame(width: 64, height: 86).clipShape(RoundedRectangle(cornerRadius: 8))
                 badge.padding(3)
             }
-            Text(item.ref?.name ?? item.state.label).font(.system(size: 10, weight: .semibold)).foregroundStyle(.white).lineLimit(1).frame(width: 70)
+            Text(item.ref?.name ?? item.state.label).font(.pa(10, .semibold)).foregroundStyle(.white).lineLimit(1).frame(width: 70)
         }
         .padding(4).background(.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
         .accessibilityElement(children: .ignore)
@@ -563,23 +563,23 @@ struct CorrectionSheet: View {
                             Image(uiImage: img).resizable().scaledToFit().frame(width: 110).clipShape(RoundedRectangle(cornerRadius: 10))
                         }
                         VStack(alignment: .leading, spacing: 6) {
-                            Text(item.state.label).font(.system(size: 13, weight: .bold)).foregroundStyle(item.state == .matched ? Theme.green : Theme.coral)
-                            if !item.failure.isEmpty { Text(item.failure).font(.system(size: 13)).foregroundStyle(Theme.secondary) }
+                            Text(item.state.label).font(.pa(13, .bold)).foregroundStyle(item.state == .matched ? Theme.green : Theme.coral)
+                            if !item.failure.isEmpty { Text(item.failure).font(.pa(13)).foregroundStyle(Theme.secondary) }
                             ForEach(item.evidence.split(separator: "\n").map(String.init), id: \.self) { e in
-                                Label(e, systemImage: "checkmark").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                                Label(e, systemImage: "checkmark").font(.pa(12)).foregroundStyle(Theme.secondary)
                             }
                         }
                     }
                     if let best = item.ref {
-                        Text("Current match").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                        Text("Current match").font(.pa(15, .bold)).foregroundStyle(Theme.text)
                         choice(best, selected: true)
                     }
                     let alts = item.alternatives
                     if !alts.isEmpty {
-                        Text("Other likely matches").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                        Text("Other likely matches").font(.pa(15, .bold)).foregroundStyle(Theme.text)
                         ForEach(alts) { a in choice(a, selected: false) }
                     }
-                    Text("Search manually").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                    Text("Search manually").font(.pa(15, .bold)).foregroundStyle(Theme.text)
                     HStack {
                         SearchField(placeholder: "Name or 日本語名", text: $query).onSubmit { Task { await search() } }
                         Button("Search") { Task { await search() } }.buttonStyle(.borderedProminent).tint(Theme.accent)
@@ -617,8 +617,8 @@ struct CorrectionSheet: View {
             HStack(spacing: 12) {
                 CardImage(ref: r).frame(width: 56)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(r.name).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
-                    Text("\(r.lang.label) · \(r.setName ?? r.setId) · No. \(r.localId)").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    Text(r.name).font(.pa(15, .bold)).foregroundStyle(Theme.text)
+                    Text("\(r.lang.label) · \(r.setName ?? r.setId) · No. \(r.localId)").font(.pa(12)).foregroundStyle(Theme.secondary)
                 }
                 Spacer()
                 if selected { Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.green) }

@@ -154,8 +154,8 @@ struct TitlePill: View {
     var systemImage: String = "circle.grid.2x2"
     var body: some View {
         HStack(spacing: 8) {
-            Image(systemName: systemImage).font(.system(size: 14, weight: .semibold))
-            Text(title).font(.system(size: 15, weight: .semibold))
+            Image(systemName: systemImage).font(.pa(14, .semibold))
+            Text(title).font(.pa(15, .semibold))
         }
         .foregroundStyle(Theme.text)
         .padding(.horizontal, 14).padding(.vertical, 8)
@@ -166,7 +166,7 @@ struct TitlePill: View {
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 17, weight: .bold))
+            .font(.pa(17, .bold))
             .foregroundStyle(Theme.onAccent)
             .frame(maxWidth: .infinity, minHeight: 50)
             .background(Theme.accent.opacity(configuration.isPressed ? 0.8 : 1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -176,7 +176,7 @@ struct PrimaryButtonStyle: ButtonStyle {
 struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 15, weight: .semibold))
+            .font(.pa(15, .semibold))
             .foregroundStyle(Theme.text)
             .frame(maxWidth: .infinity, minHeight: 48)
             .background(Theme.deep.opacity(configuration.isPressed ? 0.6 : 1), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -196,7 +196,7 @@ struct Segmented<T: Hashable>: View {
                     withAnimation(Theme.anim()) { selection = item.0 }
                 } label: {
                     Text(item.1)
-                        .font(.system(size: compact ? 13 : 14, weight: .semibold))
+                        .font(.pa(compact ? 13 : 14, .semibold))
                         .lineLimit(1).minimumScaleFactor(0.75)
                         .foregroundStyle(selection == item.0 ? Theme.text : Theme.secondary)
                         .frame(maxWidth: .infinity, minHeight: compact ? 32 : 38)
@@ -217,7 +217,7 @@ struct SearchField: View {
     @Binding var text: String
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").foregroundStyle(Theme.secondary).font(.system(size: 18, weight: .semibold))
+            Image(systemName: "magnifyingglass").foregroundStyle(Theme.secondary).font(.pa(18, .semibold))
             TextField("", text: $text, prompt: Text(placeholder).foregroundColor(Theme.secondary))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -259,9 +259,9 @@ struct Chip: View {
     let value: String
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(label).font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.secondary)
+            Text(label).font(.pa(12, .medium)).foregroundStyle(Theme.secondary)
             Text(value)
-                .font(.system(size: 14, weight: .semibold))
+                .font(.pa(14, .semibold))
                 .foregroundStyle(Theme.text)
                 .padding(.horizontal, 10).padding(.vertical, 5)
                 .overlay(Capsule().stroke(Theme.border, lineWidth: 1))
@@ -277,9 +277,9 @@ struct EmptyState: View {
     let message: String
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: icon).font(.system(size: 38, weight: .regular)).foregroundStyle(Theme.secondary)
-            Text(title).font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
-            Text(message).font(.system(size: 15)).foregroundStyle(Theme.secondary).multilineTextAlignment(.center)
+            Image(systemName: icon).font(.pa(38, .regular)).foregroundStyle(Theme.secondary)
+            Text(title).font(.pa(18, .bold)).foregroundStyle(Theme.text)
+            Text(message).font(.pa(15)).foregroundStyle(Theme.secondary).multilineTextAlignment(.center)
         }
         .padding(32)
         .frame(maxWidth: .infinity)
@@ -292,8 +292,8 @@ struct ErrorBanner: View {
     var body: some View {
         Panel {
             VStack(alignment: .leading, spacing: 10) {
-                Label("Couldn't load", systemImage: "wifi.exclamationmark").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.coral)
-                Text(message).font(.system(size: 14)).foregroundStyle(Theme.secondary)
+                Label("Couldn't load", systemImage: "wifi.exclamationmark").font(.pa(16, .bold)).foregroundStyle(Theme.coral)
+                Text(message).font(.pa(14)).foregroundStyle(Theme.secondary)
                 if let retry {
                     Button("Try again", action: retry).buttonStyle(SecondaryButtonStyle())
                 }
@@ -305,5 +305,14 @@ struct ErrorBanner: View {
 extension View {
     func screenBackground() -> some View {
         self.background(Theme.bg.ignoresSafeArea())
+    }
+}
+
+extension Font {
+    /// The DESIGN.md type scale, scaled with the user's Dynamic Type setting (capped so fixed-size
+    /// chrome such as avatars and badges stays intact). Text set this way still uses SF / Hiragino.
+    static func pa(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
+        let scaled = UIFontMetrics.default.scaledValue(for: size)
+        return .system(size: min(max(scaled, size * 0.9), size * 1.4), weight: weight)
     }
 }

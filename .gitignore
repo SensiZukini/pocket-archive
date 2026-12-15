@@ -5,3 +5,7 @@ output/
 Payload/
 .DS_Store
 dist/
+PocketArchive/Info.plist
+__pycache__/
+*.pyc
+.env

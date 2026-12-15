@@ -1,8 +1,11 @@
 # Pocket Archive
 
-A native SwiftUI iPhone app for collecting English and Japanese Pokémon TCG cards: browse every series and set, track ownership by variant and condition, work through a Pokédex of caught species, build master-set lists and wishlists, scan cards with on-device OCR, arrange 9-pocket binders, and print A4/Letter binder placeholder PDFs at true card size.
+A native SwiftUI iPhone app for collectors of **physical** English and Japanese Pokémon cards. It has six tabs: Explore (catalogs, Pokédex, printing explorer, finish guide, card-show mode), Collection (value chart, quality center, upgrades, missing-card planner, binders), Scan (continuous scanner with review and receipts), Artists, Lists and Profile (accounts, settings, data status, image health).
 
-Japanese cards get a "Find this card in Japan" block with search links for Mercari, Yahoo Auctions, Yahoo Flea Market and more.
+Editions, finishes and stamps are separate variants, taken from the catalog's own variant list. TCG Pocket (digital) cards are excluded. Missing images, prices and history are shown as missing, never invented. Japanese cards get links to Japanese marketplaces.
+
+- Design: [DESIGN.md](DESIGN.md) · Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Setup/runbook: [docs/SETUP.md](docs/SETUP.md)
+- Providers: [docs/PROVIDERS.md](docs/PROVIDERS.md) · Acceptance tests: [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) · Repairs: [docs/REPAIR_LEDGER.md](docs/REPAIR_LEDGER.md)
 
 ## Data
 - Cards, sets, images, prices: [TCGdex](https://tcgdex.dev) (open source API)
@@ -13,4 +16,4 @@ Unofficial fan project. Pokémon and card images are © their respective owners.
 ## Build
 Every push to `main` runs `.github/workflows/build-ipa.yml` on a macOS runner (XcodeGen + Xcode 16) and publishes an **unsigned** IPA as a GitHub release. Sign it with your own tool before installing.
 
-Requires iOS 17+.
+Requires iOS 17+. Accounts and shared price history need a free Supabase project (optional; see docs/SETUP.md). Without one, the app runs in guest mode on the device.

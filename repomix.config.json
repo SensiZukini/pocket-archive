@@ -1,0 +1,33 @@
+{
+  "$schema": "https://repomix.com/schemas/latest/schema.json",
+  "output": {
+    "filePath": "build/repomix-output.xml",
+    "style": "xml",
+    "removeComments": false,
+    "showLineNumbers": false,
+    "topFilesLength": 10
+  },
+  "include": [
+    "PocketArchive/Sources/**",
+    "PocketArchiveTests/**",
+    "PocketArchiveUITests/**",
+    "sync/**/*.py",
+    "supabase/**/*.sql",
+    "supabase/**/*.py",
+    ".github/workflows/**",
+    "data/curation/**",
+    "docs/*.md",
+    "*.md",
+    "project.yml"
+  ],
+  "ignore": {
+    "useGitignore": true,
+    "useDefaultPatterns": true,
+    "customPatterns": [
+      ".env", ".env.*", "!.env.example", "**/*.p12", "**/*.mobileprovision", "**/*.pem",
+      "**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.ipa", "**/*.xcresult/**",
+      "PocketArchive/Resources/**", "docs/reports/**", "build/**", "output/**"
+    ]
+  },
+  "security": { "enableSecurityCheck": true }
+}

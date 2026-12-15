@@ -31,7 +31,7 @@ struct ImageHealthView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Every physical card should show its own printing. This screen reports what is still missing instead of hiding those cards. Images are never borrowed from a different printing.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                 if let report {
                     Segmented(items: report.langs.map { ($0.lang, $0.lang == "en" ? "English" : "Japanese") }, selection: $lang, compact: true)
                     if let l = report.langs.first(where: { $0.lang == lang }) {
@@ -43,21 +43,21 @@ struct ImageHealthView: View {
                                 row("Unresolved", l.unresolved, Theme.coral)
                                 if l.digitalExcluded > 0 { row("Digital (TCG Pocket) cards excluded", l.digitalExcluded, Theme.secondary) }
                                 ProgressLine(value: l.physical == 0 ? 0 : Double(l.tcgdex + l.fallback) / Double(l.physical), gradient: [Theme.green, Theme.blue])
-                                Text(l.note).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                                Text(l.note).font(.pa(12)).foregroundStyle(Theme.secondary)
                                 Text("Audit of \(report.generated). The nightly asset-audit job re-validates image bytes once the backend is set up.")
-                                    .font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                                    .font(.pa(11)).foregroundStyle(Theme.secondary)
                             }
                         }
-                        Text("Sets with unresolved images").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                        Text("Sets with unresolved images").font(.pa(17, .bold)).foregroundStyle(Theme.text)
                         ForEach(showAll ? l.sets : Array(l.sets.prefix(25))) { s in
                             NavigationLink(value: Route.set(lang == "en" ? .en : .ja, s.id)) {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(s.name ?? s.id).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
-                                        Text("\(s.id) · \(s.cards) cards").font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                                        Text(s.name ?? s.id).font(.pa(14, .semibold)).foregroundStyle(Theme.text).lineLimit(1)
+                                        Text("\(s.id) · \(s.cards) cards").font(.pa(11)).foregroundStyle(Theme.secondary)
                                     }
                                     Spacer()
-                                    Text("\(s.unresolved) missing").font(.system(size: 13, weight: .bold)).monospacedDigit().foregroundStyle(Theme.coral)
+                                    Text("\(s.unresolved) missing").font(.pa(13, .bold)).monospacedDigit().foregroundStyle(Theme.coral)
                                 }
                                 .padding(10).background(Theme.panel, in: RoundedRectangle(cornerRadius: 12))
                             }
@@ -70,7 +70,7 @@ struct ImageHealthView: View {
                 } else {
                     ErrorBanner(message: "The bundled image audit is missing from this build.")
                 }
-                Text("On this device").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                Text("On this device").font(.pa(17, .bold)).foregroundStyle(Theme.text)
                 Panel {
                     VStack(alignment: .leading, spacing: 8) {
                         row("Saved cards without an image source", mine.count, mine.isEmpty ? Theme.green : Theme.coral)
@@ -90,9 +90,9 @@ struct ImageHealthView: View {
 
     private func row(_ label: String, _ v: Int, _ c: Color) -> some View {
         HStack {
-            Text(label).font(.system(size: 14)).foregroundStyle(Theme.text)
+            Text(label).font(.pa(14)).foregroundStyle(Theme.text)
             Spacer()
-            Text(v.formatted()).font(.system(size: 15, weight: .bold)).monospacedDigit().foregroundStyle(c)
+            Text(v.formatted()).font(.pa(15, .bold)).monospacedDigit().foregroundStyle(c)
         }
     }
 }
@@ -112,8 +112,8 @@ struct DataStatusView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Where the numbers come from and how fresh they are. Nothing here is estimated: missing data is shown as missing.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
-                Text("On this device").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
+                Text("On this device").font(.pa(17, .bold)).foregroundStyle(Theme.text)
                 Panel {
                     VStack(alignment: .leading, spacing: 8) {
                         kv("Catalog source", "TCGdex v2 (live, cached on device)")
@@ -126,14 +126,14 @@ struct DataStatusView: View {
                         kv("Verified image fallbacks", "\(ImageResolver.overrides.count)")
                     }
                 }
-                Text("Backend").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                Text("Backend").font(.pa(17, .bold)).foregroundStyle(Theme.text)
                 if !SupabaseConfig.isConfigured {
                     Panel {
                         VStack(alignment: .leading, spacing: 8) {
-                            Label("Setup required", systemImage: "wrench.and.screwdriver").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.accent)
+                            Label("Setup required", systemImage: "wrench.and.screwdriver").font(.pa(15, .bold)).foregroundStyle(Theme.accent)
                             Text("Shared price history, scheduled catalog checks and account sync need a Supabase project. The steps are in docs/SETUP.md in the repository. Until then the app works fully on this device.")
-                                .font(.system(size: 13)).foregroundStyle(Theme.secondary)
-                            NavigationLink("Server settings", value: Route.account).font(.system(size: 14, weight: .semibold))
+                                .font(.pa(13)).foregroundStyle(Theme.secondary)
+                            NavigationLink("Server settings", value: Route.account).font(.pa(14, .semibold))
                         }
                     }
                 } else {
@@ -157,9 +157,9 @@ struct DataStatusView: View {
                         HStack(alignment: .top) {
                             Circle().fill(color(s["state"] as? String)).frame(width: 10, height: 10).padding(.top, 5)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(str(s["source"])).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text)
-                                Text("\(str(s["state"])) · last success \(date(s["last_success_at"]))").font(.system(size: 12)).foregroundStyle(Theme.secondary)
-                                if let d = s["detail"] as? String, !d.isEmpty { Text(d).font(.system(size: 12)).foregroundStyle(Theme.secondary) }
+                                Text(str(s["source"])).font(.pa(14, .semibold)).foregroundStyle(Theme.text)
+                                Text("\(str(s["state"])) · last success \(date(s["last_success_at"]))").font(.pa(12)).foregroundStyle(Theme.secondary)
+                                if let d = s["detail"] as? String, !d.isEmpty { Text(d).font(.pa(12)).foregroundStyle(Theme.secondary) }
                             }
                             Spacer()
                         }
@@ -191,9 +191,9 @@ struct DataStatusView: View {
 
     private func kv(_ k: String, _ v: String) -> some View {
         HStack(alignment: .top) {
-            Text(k).font(.system(size: 13)).foregroundStyle(Theme.secondary)
+            Text(k).font(.pa(13)).foregroundStyle(Theme.secondary)
             Spacer(minLength: 12)
-            Text(v).font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.text).multilineTextAlignment(.trailing)
+            Text(v).font(.pa(13, .semibold)).foregroundStyle(Theme.text).multilineTextAlignment(.trailing)
         }
     }
     private func str(_ v: Any?) -> String {
@@ -231,15 +231,15 @@ struct FinishGuideView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text("How to tell finishes apart with the card in your hand. When a scan cannot tell, the app asks instead of guessing.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                 ForEach(Self.entries) { e in
                     HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: e.icon).font(.system(size: 20, weight: .semibold)).foregroundStyle(Theme.accent)
+                        Image(systemName: e.icon).font(.pa(20, .semibold)).foregroundStyle(Theme.accent)
                             .frame(width: 42, height: 42).background(Theme.accent.opacity(0.12), in: RoundedRectangle(cornerRadius: 12))
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(e.title).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
-                            Text(e.tell).font(.system(size: 14)).foregroundStyle(Theme.text)
-                            Text(e.note).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                            Text(e.title).font(.pa(16, .bold)).foregroundStyle(Theme.text)
+                            Text(e.tell).font(.pa(14)).foregroundStyle(Theme.text)
+                            Text(e.note).font(.pa(12)).foregroundStyle(Theme.secondary)
                         }
                     }
                     .padding(12).frame(maxWidth: .infinity, alignment: .leading)
@@ -273,15 +273,15 @@ struct CardShowView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Segmented(items: [(0, "Wants (\(wants.count))"), (1, "Upgrades (\(upgrades.count))")], selection: $mode)
                 Text("Screen stays awake while this is open. Values are hidden unless you turned them on in Settings.")
-                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
                 if mode == 0 {
                     if wants.isEmpty { EmptyState(icon: "heart", title: "Wishlist is empty", message: "Tap the heart on any card to add it.") }
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
                         ForEach(wants) { r in
                             VStack(alignment: .leading, spacing: 6) {
                                 CardImage(ref: r).onTapGesture { app.open(r) }
-                                Text(r.name).font(.system(size: 16, weight: .heavy)).foregroundStyle(Theme.text).lineLimit(1)
-                                Text("\(r.lang.short) · \(r.setName ?? r.setId) · #\(r.localId)").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.secondary).lineLimit(2)
+                                Text(r.name).font(.pa(16, .heavy)).foregroundStyle(Theme.text).lineLimit(1)
+                                Text("\(r.lang.short) · \(r.setName ?? r.setId) · #\(r.localId)").font(.pa(13, .semibold)).foregroundStyle(Theme.secondary).lineLimit(2)
                             }
                         }
                     }
@@ -292,10 +292,10 @@ struct CardShowView: View {
                             HStack(spacing: 12) {
                                 CardImage(ref: s.ref).frame(width: 70)
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(s.name).font(.system(size: 18, weight: .heavy)).foregroundStyle(Theme.text)
-                                    Text("\(s.lang.short) · \(s.setName) · #\(s.localId)").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                                    Text(s.name).font(.pa(18, .heavy)).foregroundStyle(Theme.text)
+                                    Text("\(s.lang.short) · \(s.setName) · #\(s.localId)").font(.pa(13)).foregroundStyle(Theme.secondary)
                                     Text("Have \(h.condition.rawValue) \(h.variantLabel) → want \(h.upgradeTarget.isEmpty ? "better" : h.upgradeTarget)")
-                                        .font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.accent)
+                                        .font(.pa(14, .semibold)).foregroundStyle(Theme.accent)
                                 }
                             }
                             .onTapGesture { app.open(s.ref) }
@@ -329,16 +329,20 @@ struct QualityCenterView: View {
         let noImage = snapshots.filter { ownedKeys.contains($0.cardKey) }.filter { if case .none = ImageResolver.source(key: $0.cardKey, base: $0.image) { return true }; return false }
         let noPrice = live.filter { h in snap[h.cardKey]?.price(h.variantRaw, currency: app.settings.currency) == nil }
         let missingSnapshot = live.filter { snap[$0.cardKey] == nil }
+        let digital = live.filter { h in snap[h.cardKey].map { PhysicalPolicy.isDigital(setId: $0.setId, lang: $0.lang) } ?? false }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Things in your collection that need a decision from you. Nothing here is fixed automatically.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                 section("Needs a variant", "Older entries were saved as a generic finish. Pick the exact edition and finish on the card page.", variantReview, snap)
                 section("Condition unknown", "Set a condition so value and binder notes are right.", unknownCondition, snap)
+                if !digital.isEmpty {
+                    section("Digital cards (TCG Pocket)", "These came from an older version. Pocket cards are digital, so they are no longer listed in the catalog. They are kept until you remove them.", digital, snap)
+                }
                 section("No price for this variant", "The price source has no quote for the exact variant. The app does not borrow another variant's price.", noPrice, snap)
                 if !missingSnapshot.isEmpty {
                     Text("\(missingSnapshot.count) lots have no saved card details. Open them once while online to refresh.")
-                        .font(.system(size: 12)).foregroundStyle(Theme.coral)
+                        .font(.pa(12)).foregroundStyle(Theme.coral)
                 }
                 group("No image source", "\(noImage.count)") {
                     ForEach(noImage.prefix(20), id: \.cardKey) { s in Button { app.open(s.ref) } label: { CardRow(ref: s.ref, qty: 0) }.buttonStyle(.plain) }
@@ -354,7 +358,7 @@ struct QualityCenterView: View {
     @ViewBuilder
     private func section(_ title: String, _ help: String, _ items: [Holding], _ snap: [String: CardSnapshot]) -> some View {
         group(title, "\(items.count)") {
-            Text(help).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+            Text(help).font(.pa(12)).foregroundStyle(Theme.secondary)
             ForEach(items.prefix(30), id: \.uid) { h in
                 if let s = snap[h.cardKey] {
                     Button { app.open(s.ref) } label: { CardRow(ref: s.ref, qty: h.quantity) }.buttonStyle(.plain)
@@ -366,9 +370,9 @@ struct QualityCenterView: View {
     private func group<C: View>(_ title: String, _ count: String, @ViewBuilder content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(title).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
+                Text(title).font(.pa(16, .bold)).foregroundStyle(Theme.text)
                 Spacer()
-                Text(count).font(.system(size: 14, weight: .heavy)).monospacedDigit()
+                Text(count).font(.pa(14, .heavy)).monospacedDigit()
                     .foregroundStyle(count == "0" ? Theme.green : Theme.accent)
             }
             content()
@@ -391,7 +395,7 @@ struct UpgradesView: View {
         let candidates = holdings.filter { !$0.upgradeWanted && !$0.disposed && [Condition.lp, .mp, .hp, .damaged].contains($0.condition) }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("Copies you want to replace with a better one.").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                Text("Copies you want to replace with a better one.").font(.pa(13)).foregroundStyle(Theme.secondary)
                 if wanted.isEmpty { EmptyState(icon: "arrow.up.circle", title: "Nothing marked yet", message: "Mark below, or from a holding on any card page.") }
                 ForEach(wanted, id: \.uid) { h in
                     if let s = snap[h.cardKey] {
@@ -401,11 +405,11 @@ struct UpgradesView: View {
                                 .accessibilityLabel("Stop tracking upgrade")
                         }
                         Text("Have \(h.condition.rawValue) · \(h.variantLabel)\(h.upgradeTarget.isEmpty ? "" : " → \(h.upgradeTarget)")")
-                            .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                            .font(.pa(12)).foregroundStyle(Theme.secondary)
                     }
                 }
                 if !candidates.isEmpty {
-                    Text("Played copies you could upgrade").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text).padding(.top, 6)
+                    Text("Played copies you could upgrade").font(.pa(16, .bold)).foregroundStyle(Theme.text).padding(.top, 6)
                     ForEach(candidates.prefix(40), id: \.uid) { h in
                         if let s = snap[h.cardKey] {
                             HStack {
@@ -448,13 +452,13 @@ struct MissingCardPlannerView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Pick a set you have started. The planner lists what is missing so you can add it to your wishlist in one go.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                 if started.isEmpty { EmptyState(icon: "map", title: "No sets started", message: "Add a card first; sets you have started show up here.") }
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(started, id: \.key) { s in
                             Button { Task { await pick(s.key) } } label: {
-                                Text("\(s.name) · \(s.count)").font(.system(size: 13, weight: .semibold))
+                                Text("\(s.name) · \(s.count)").font(.pa(13, .semibold))
                                     .padding(.horizontal, 12).padding(.vertical, 8)
                                     .foregroundStyle(selected == s.key ? Theme.onAccent : Theme.text)
                                     .background(selected == s.key ? Theme.accent : Theme.panel, in: Capsule())
@@ -468,7 +472,7 @@ struct MissingCardPlannerView: View {
                     let refs = (set.cards ?? []).map { CardRef(lang: lang, brief: $0, setName: set.name) }.physicalOnly()
                     let missing = refs.filter { !own.owns($0.key) }
                     HStack {
-                        Text("\(refs.count - missing.count)/\(refs.count) · \(missing.count) missing").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                        Text("\(refs.count - missing.count)/\(refs.count) · \(missing.count) missing").font(.pa(15, .bold)).foregroundStyle(Theme.text)
                         Spacer()
                         Button("Add all to wishlist") {
                             let w = CollectionOps.wishlist(in: ctx)
@@ -478,7 +482,7 @@ struct MissingCardPlannerView: View {
                         .buttonStyle(SecondaryButtonStyle()).frame(width: 190)
                         .disabled(missing.isEmpty)
                     }
-                    if let message { Text(message).font(.system(size: 12)).foregroundStyle(Theme.green) }
+                    if let message { Text(message).font(.pa(12)).foregroundStyle(Theme.green) }
                     ForEach(missing) { r in Button { app.open(r) } label: { CardRow(ref: r, qty: 0) }.buttonStyle(.plain) }
                 }
             }

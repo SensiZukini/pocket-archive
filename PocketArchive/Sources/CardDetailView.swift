@@ -13,7 +13,7 @@ struct CardDetailSheet: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button { dismiss() } label: {
-                            Image(systemName: "xmark").font(.system(size: 14, weight: .bold))
+                            Image(systemName: "xmark").font(.pa(14, .bold))
                                 .frame(width: 32, height: 32).background(Theme.panel, in: Circle())
                         }
                         .accessibilityLabel("Close")
@@ -53,10 +53,10 @@ struct CardDetailContent: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("\(ref.name) card image. Double tap to zoom.")
                 Text(ImageResolver.provenance(key: ref.key, base: ref.image))
-                    .font(.system(size: 11)).foregroundStyle(Theme.secondary).frame(maxWidth: .infinity)
+                    .font(.pa(11)).foregroundStyle(Theme.secondary).frame(maxWidth: .infinity)
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(ref.name).font(.system(size: 28, weight: .heavy)).foregroundStyle(Theme.text)
+                    Text(ref.name).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
                     breadcrumb
                 }
 
@@ -101,7 +101,7 @@ struct CardDetailContent: View {
         }
         .overlay(alignment: .bottom) {
             if let toast {
-                Text(toast).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.onAccent)
+                Text(toast).font(.pa(14, .semibold)).foregroundStyle(Theme.onAccent)
                     .padding(.horizontal, 16).padding(.vertical, 10)
                     .background(Theme.accent, in: Capsule())
                     .padding(.bottom, 20)
@@ -153,13 +153,13 @@ struct CardDetailContent: View {
 
     private var breadcrumb: some View {
         HStack(spacing: 8) {
-            Text(ref.lang.short).font(.system(size: 11, weight: .heavy))
+            Text(ref.lang.short).font(.pa(11, .heavy))
                 .padding(.horizontal, 6).padding(.vertical, 2).background(Theme.selected, in: Capsule())
             NavigationLink(value: Route.set(ref.lang, ref.setId)) {
-                Text(ref.setName ?? ref.setId).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                Text(ref.setName ?? ref.setId).font(.pa(14, .semibold)).lineLimit(1)
             }
             Text("·")
-            Text("No. \(ref.localId)").font(.system(size: 14)).monospacedDigit()
+            Text("No. \(ref.localId)").font(.pa(14)).monospacedDigit()
         }
         .foregroundStyle(Theme.secondary)
         .padding(.horizontal, 12).padding(.vertical, 7)
@@ -182,7 +182,7 @@ struct CardDetailContent: View {
             } label: { Label("New list with this card", systemImage: "plus") }
         } label: {
             Label("Add to List", systemImage: "plus.rectangle.on.rectangle")
-                .font(.system(size: 17, weight: .bold))
+                .font(.pa(17, .bold))
                 .foregroundStyle(Theme.onAccent)
                 .frame(maxWidth: .infinity, minHeight: 52)
                 .background(Theme.accent, in: RoundedRectangle(cornerRadius: 14))
@@ -212,8 +212,8 @@ struct CardDetailContent: View {
     private func marketLabel(_ title: String, sub: String) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
-                Text(sub).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                Text(title).font(.pa(16, .bold)).foregroundStyle(Theme.text)
+                Text(sub).font(.pa(12)).foregroundStyle(Theme.secondary)
             }
             Spacer()
             Image(systemName: "arrow.up.right.square").foregroundStyle(Theme.secondary)
@@ -233,11 +233,11 @@ struct CardDetailContent: View {
                 ForEach(slabs) { h in
                     HStack {
                         VStack(alignment: .leading) {
-                            Text("\(h.gradingCompany) \(h.grade)").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
-                            Text("\(h.variantLabel)\(h.certNumber.isEmpty ? "" : " · cert \(h.certNumber) (not verified)")").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                            Text("\(h.gradingCompany) \(h.grade)").font(.pa(16, .bold)).foregroundStyle(Theme.text)
+                            Text("\(h.variantLabel)\(h.certNumber.isEmpty ? "" : " · cert \(h.certNumber) (not verified)")").font(.pa(13)).foregroundStyle(Theme.secondary)
                         }
                         Spacer()
-                        Text("×\(h.quantity)").font(.system(size: 16, weight: .bold)).monospacedDigit().foregroundStyle(Theme.green)
+                        Text("×\(h.quantity)").font(.pa(16, .bold)).monospacedDigit().foregroundStyle(Theme.green)
                     }
                     .padding(14).background(Theme.panel, in: RoundedRectangle(cornerRadius: 16))
                 }
@@ -246,7 +246,7 @@ struct CardDetailContent: View {
             }
         } else if d == nil {
             Text("Variant details load with the card. Your copies are listed under Collection.")
-                .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                .font(.pa(13)).foregroundStyle(Theme.secondary)
         } else {
             VariantTable(ref: ref, variants: variants, holdings: myHoldings.filter { !$0.graded },
                          onAdd: { v in
@@ -269,10 +269,10 @@ struct CardDetailContent: View {
                 EmptyView()
             } else if d?.variants == nil {
                 Text("The catalog doesn't list variants for this card, so a single Non-holo entry is shown.")
-                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
             } else {
                 Text("This card only has the catalog's basic variant flags (no edition or stamp detail).")
-                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
             }
         }
     }
@@ -281,10 +281,10 @@ struct CardDetailContent: View {
     private func familyLink(_ d: CardDetail) -> some View {
         NavigationLink(value: Route.family(name: d.name, dexIds: d.dexId ?? [])) {
             HStack(spacing: 12) {
-                Image(systemName: "square.stack.3d.down.right").font(.system(size: 18)).foregroundStyle(Theme.accent)
+                Image(systemName: "square.stack.3d.down.right").font(.pa(18)).foregroundStyle(Theme.accent)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Card family & printings").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
-                    Text("Every \(d.name) printing in English and Japanese, with variants").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    Text("Card family & printings").font(.pa(15, .bold)).foregroundStyle(Theme.text)
+                    Text("Every \(d.name) printing in English and Japanese, with variants").font(.pa(12)).foregroundStyle(Theme.secondary)
                 }
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
@@ -296,15 +296,15 @@ struct CardDetailContent: View {
 
     private var notesPanel: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("Private notes", systemImage: "lock.doc").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
+            Label("Private notes", systemImage: "lock.doc").font(.pa(16, .bold)).foregroundStyle(Theme.text)
             TextField("Where you got it, trades, things to check…", text: $noteText, axis: .vertical)
                 .lineLimit(3...8)
                 .padding(12).background(Theme.deep, in: RoundedRectangle(cornerRadius: 12))
                 .foregroundStyle(Theme.text)
             HStack {
-                Text("Only on your devices and your account.").font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                Text("Only on your devices and your account.").font(.pa(11)).foregroundStyle(Theme.secondary)
                 Spacer()
-                Button("Save note") { saveNote(); flash("Note saved") }.font(.system(size: 14, weight: .semibold))
+                Button("Save note") { saveNote(); flash("Note saved") }.font(.pa(14, .semibold))
             }
         }
         .onAppear {
@@ -341,27 +341,27 @@ struct VariantTable: View {
         let unassigned = holdings.filter { h in h.needsVariantReview && !variants.contains { $0.key == h.variantRaw } }
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Variants").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                Text("Variants").font(.pa(17, .bold)).foregroundStyle(Theme.text)
                 Spacer()
-                Text("\(variants.count) listed").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                Text("\(variants.count) listed").font(.pa(12)).foregroundStyle(Theme.secondary)
             }
             ForEach(variants) { v in row(v) }
             if variants.contains(where: { !$0.imageShowsFinish }) {
                 Label("Base-printing image; finish not shown", systemImage: "photo.badge.exclamationmark")
-                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
             }
             if !unassigned.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    Label("Needs a variant", systemImage: "questionmark.diamond").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.coral)
+                    Label("Needs a variant", systemImage: "questionmark.diamond").font(.pa(15, .bold)).foregroundStyle(Theme.coral)
                     Text("These copies were added before edition/finish details were available, and more than one variant fits. Pick the right one; nothing is guessed.")
-                        .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                        .font(.pa(12)).foregroundStyle(Theme.secondary)
                     ForEach(unassigned) { h in
                         HStack {
-                            Text("\(h.quantity)× \(h.variantLabel) · \(h.condition.rawValue)").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text)
+                            Text("\(h.quantity)× \(h.variantLabel) · \(h.condition.rawValue)").font(.pa(14, .semibold)).foregroundStyle(Theme.text)
                             Spacer()
                             Menu("Assign") {
                                 ForEach(variants) { v in Button(v.summary) { onAssign(h, v) } }
-                            }.font(.system(size: 14, weight: .bold))
+                            }.font(.pa(14, .bold))
                         }
                     }
                 }
@@ -369,7 +369,7 @@ struct VariantTable: View {
             }
             if let updated = variants.compactMap({ app.settings.currency == .usd ? $0.usdUpdated : $0.eurUpdated }).first {
                 Text("\(app.settings.currency == .usd ? "TCGplayer market" : "Cardmarket trend") via TCGdex · provider updated \(updated.prefix(10))")
-                    .font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                    .font(.pa(11)).foregroundStyle(Theme.secondary)
             }
         }
     }
@@ -384,27 +384,27 @@ struct VariantTable: View {
                     tag(v.editionLabel, strong: v.isFirstEdition)
                     tag(v.finishLabel, strong: v.finish != "normal")
                 }
-                Text(v.distributionLabel).font(.system(size: 12)).foregroundStyle(Theme.secondary).lineLimit(2)
+                Text(v.distributionLabel).font(.pa(12)).foregroundStyle(Theme.secondary).lineLimit(2)
                 Text(cents.map { app.settings.hideValues ? "••••" : Money.format(cents: $0, currency: cur) } ?? "No price")
-                    .font(.system(size: 14, weight: .semibold)).monospacedDigit()
+                    .font(.pa(14, .semibold)).monospacedDigit()
                     .foregroundStyle(cents == nil ? Theme.secondary : Theme.green)
                 if v.sharedCardmarket && app.settings.currency == .eur {
-                    Text("Cardmarket prices this together with another variant").font(.system(size: 10)).foregroundStyle(Theme.secondary)
+                    Text("Cardmarket prices this together with another variant").font(.pa(10)).foregroundStyle(Theme.secondary)
                 }
             }
             Spacer(minLength: 4)
             Button { onRemove(v) } label: {
-                Image(systemName: "minus").font(.system(size: 16, weight: .bold)).frame(width: 40, height: 40)
+                Image(systemName: "minus").font(.pa(16, .bold)).frame(width: 40, height: 40)
                     .background(Theme.selected, in: RoundedRectangle(cornerRadius: 11))
                     .foregroundStyle(qty == 0 ? Theme.secondary : Theme.text)
             }
             .disabled(qty == 0)
             .accessibilityLabel("Remove one \(v.summary)")
-            Text("\(qty)").font(.system(size: 17, weight: .bold)).monospacedDigit()
+            Text("\(qty)").font(.pa(17, .bold)).monospacedDigit()
                 .frame(minWidth: 34, minHeight: 40).background(Theme.deep, in: RoundedRectangle(cornerRadius: 11))
                 .foregroundStyle(Theme.text).accessibilityLabel("\(qty) owned")
             Button { onAdd(v) } label: {
-                Image(systemName: "plus").font(.system(size: 16, weight: .bold)).frame(width: 40, height: 40)
+                Image(systemName: "plus").font(.pa(16, .bold)).frame(width: 40, height: 40)
                     .background(Theme.accent, in: RoundedRectangle(cornerRadius: 11)).foregroundStyle(Theme.onAccent)
             }
             .accessibilityLabel("Add one \(v.summary), condition \(app.settings.quickCondition.rawValue)")
@@ -417,7 +417,7 @@ struct VariantTable: View {
     }
 
     private func tag(_ s: String, strong: Bool) -> some View {
-        Text(s).font(.system(size: 12, weight: .bold)).lineLimit(1)
+        Text(s).font(.pa(12, .bold)).lineLimit(1)
             .padding(.horizontal, 8).padding(.vertical, 3)
             .foregroundStyle(strong ? Theme.onAccent : Theme.text)
             .background(strong ? Theme.accent : Theme.selected, in: Capsule())
@@ -437,8 +437,8 @@ struct CardFacts: View {
             if let abilities = d.abilities, !abilities.isEmpty {
                 ForEach(abilities, id: \.self) { a in
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("\(a.type ?? "Ability") · \(a.name)").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.coral)
-                        if let e = a.effect { Text(e).font(.system(size: 14)).foregroundStyle(Theme.text) }
+                        Text("\(a.type ?? "Ability") · \(a.name)").font(.pa(16, .bold)).foregroundStyle(Theme.coral)
+                        if let e = a.effect { Text(e).font(.pa(14)).foregroundStyle(Theme.text) }
                     }
                 }
             }
@@ -451,20 +451,20 @@ struct CardFacts: View {
                             }
                             .accessibilityElement()
                             .accessibilityLabel("Cost: " + (atk.cost ?? []).joined(separator: ", "))
-                            Text(atk.name).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
+                            Text(atk.name).font(.pa(16, .bold)).foregroundStyle(Theme.text)
                             Spacer()
                             if let dmg = atk.damage?.value, !dmg.isEmpty {
-                                Text(dmg).font(.system(size: 18, weight: .heavy)).monospacedDigit().foregroundStyle(Theme.text)
+                                Text(dmg).font(.pa(18, .heavy)).monospacedDigit().foregroundStyle(Theme.text)
                                     .accessibilityLabel("Damage \(dmg)")
                             }
                         }
-                        if let e = atk.effect, !e.isEmpty { Text(e).font(.system(size: 14)).foregroundStyle(Theme.secondary) }
+                        if let e = atk.effect, !e.isEmpty { Text(e).font(.pa(14)).foregroundStyle(Theme.secondary) }
                     }
                     .padding(12).background(Theme.panel, in: RoundedRectangle(cornerRadius: 14))
                 }
             }
             if let effect = d.effect, !effect.isEmpty {
-                Text(effect).font(.system(size: 14)).foregroundStyle(Theme.text)
+                Text(effect).font(.pa(14)).foregroundStyle(Theme.text)
                     .padding(12).background(Theme.panel, in: RoundedRectangle(cornerRadius: 14))
             }
 
@@ -488,34 +488,34 @@ struct CardFacts: View {
 
             if let ill = d.illustrator, !ill.isEmpty {
                 NavigationLink(value: Route.illustrator(ill)) {
-                    HStack { Image(systemName: "paintbrush.pointed"); Text("Illustrated by \(ill)").font(.system(size: 15, weight: .semibold)); Spacer(); Image(systemName: "chevron.right") }
+                    HStack { Image(systemName: "paintbrush.pointed"); Text("Illustrated by \(ill)").font(.pa(15, .semibold)); Spacer(); Image(systemName: "chevron.right") }
                         .foregroundStyle(Theme.text).padding(14).background(Theme.panel, in: RoundedRectangle(cornerRadius: 14))
                 }.buttonStyle(.plain)
             }
             ForEach(d.dexId ?? [], id: \.self) { id in
                 if let s = SpeciesDB.shared.species(id) {
                     NavigationLink(value: Route.species(id)) {
-                        HStack { Image(systemName: "circle.circle"); Text("\(s.en) · \(s.ja) \(s.dexLabel)").font(.system(size: 15, weight: .semibold)); Spacer(); Image(systemName: "chevron.right") }
+                        HStack { Image(systemName: "circle.circle"); Text("\(s.en) · \(s.ja) \(s.dexLabel)").font(.pa(15, .semibold)); Spacer(); Image(systemName: "chevron.right") }
                             .foregroundStyle(Theme.text).padding(14).background(Theme.panel, in: RoundedRectangle(cornerRadius: 14))
                     }.buttonStyle(.plain)
                 }
             }
 
             Divider().overlay(Theme.border)
-            Text("Legality").font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
+            Text("Legality").font(.pa(16, .bold)).foregroundStyle(Theme.text)
             if lang == .ja {
                 Text("Format legality from the catalog applies to the international game; Japanese regulation may differ.")
-                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
             }
             HStack(spacing: 10) {
                 legal("Standard", d.legal?.standard)
                 legal("Expanded", d.legal?.expanded)
             }
             if let desc = d.description, !desc.isEmpty {
-                Text(desc).font(.system(size: 13).italic()).foregroundStyle(Theme.secondary)
+                Text(desc).font(.pa(13).italic()).foregroundStyle(Theme.secondary)
             }
             Text("Source: TCGdex card \(d.id)\(d.updated.map { " · catalog updated \($0.prefix(10))" } ?? "")")
-                .font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                .font(.pa(11)).foregroundStyle(Theme.secondary)
         }
     }
 
@@ -531,7 +531,7 @@ struct CardFacts: View {
             Image(systemName: v == true ? "checkmark.circle.fill" : (v == false ? "xmark.circle.fill" : "questionmark.circle"))
             Text("\(name): \(text)")
         }
-        .font(.system(size: 13, weight: .semibold)).foregroundStyle(color)
+        .font(.pa(13, .semibold)).foregroundStyle(color)
         .padding(.horizontal, 10).padding(.vertical, 6).overlay(Capsule().stroke(Theme.border))
     }
 }
@@ -540,7 +540,7 @@ struct EnergyDot: View {
     let type: String
     var body: some View {
         Circle().fill(Theme.typeColor(type)).frame(width: 18, height: 18)
-            .overlay(Text(String(type.prefix(1))).font(.system(size: 10, weight: .heavy)).foregroundStyle(.white))
+            .overlay(Text(String(type.prefix(1))).font(.pa(10, .heavy)).foregroundStyle(.white))
     }
 }
 
@@ -555,40 +555,40 @@ struct PricePanel: View {
     var body: some View {
         let variants = detail.cardVariants
         VStack(alignment: .leading, spacing: 12) {
-            Text("Market prices").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
+            Text("Market prices").font(.pa(18, .bold)).foregroundStyle(Theme.text)
             if ref.lang == .ja {
                 Text("TCGdex prices track the international market (TCGplayer, Cardmarket). Japanese-market prices aren't available from a permitted source, so none are shown rather than borrowing an English quote. Use the Japan shopping links for current listings.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
             }
             Panel {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        Text("Variant").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.secondary)
+                        Text("Variant").font(.pa(13, .semibold)).foregroundStyle(Theme.secondary)
                         Spacer()
-                        Text("TCGplayer").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.secondary).frame(width: 80, alignment: .trailing)
-                        Text("Cardmarket").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.secondary).frame(width: 86, alignment: .trailing)
+                        Text("TCGplayer").font(.pa(13, .semibold)).foregroundStyle(Theme.secondary).frame(width: 80, alignment: .trailing)
+                        Text("Cardmarket").font(.pa(13, .semibold)).foregroundStyle(Theme.secondary).frame(width: 86, alignment: .trailing)
                     }
                     ForEach(variants) { v in
                         HStack {
-                            Text(v.summary).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(2)
+                            Text(v.summary).font(.pa(14, .semibold)).foregroundStyle(Theme.text).lineLimit(2)
                             Spacer()
                             value(v.usdCents, "USD").frame(width: 80, alignment: .trailing)
                             value(v.eurCents, "EUR").frame(width: 86, alignment: .trailing)
                         }
                     }
                     if let u = variants.compactMap(\.usdUpdated).first {
-                        Text("TCGplayer market price, provider updated \(u.prefix(16).replacingOccurrences(of: "T", with: " "))").font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                        Text("TCGplayer market price, provider updated \(u.prefix(16).replacingOccurrences(of: "T", with: " "))").font(.pa(11)).foregroundStyle(Theme.secondary)
                     }
                     if let u = variants.compactMap(\.eurUpdated).first {
-                        Text("Cardmarket trend, provider updated \(u.prefix(16).replacingOccurrences(of: "T", with: " "))").font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                        Text("Cardmarket trend, provider updated \(u.prefix(16).replacingOccurrences(of: "T", with: " "))").font(.pa(11)).foregroundStyle(Theme.secondary)
                     }
                     if variants.allSatisfy({ $0.usdCents == nil && $0.eurCents == nil }) {
-                        Text("No provider has a price for this card.").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                        Text("No provider has a price for this card.").font(.pa(13)).foregroundStyle(Theme.secondary)
                     }
                 }
             }
             if !variants.isEmpty {
-                Text("Price history").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
+                Text("Price history").font(.pa(18, .bold)).foregroundStyle(Theme.text)
                 if variants.count > 1 {
                     Picker("Variant", selection: $selected) {
                         ForEach(variants) { Text($0.summary).tag($0.key) }
@@ -598,14 +598,14 @@ struct PricePanel: View {
                 PriceHistoryView(cardKey: ref.key, variantKey: selected.isEmpty ? variants[0].key : selected)
             }
             Text("These are provider aggregate quotes for ungraded near-mint copies, not individual sales. Other conditions and graded copies are not priced here.")
-                .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                .font(.pa(12)).foregroundStyle(Theme.secondary)
         }
         .onAppear { if selected.isEmpty { selected = variants.first?.key ?? "" } }
     }
 
     private func value(_ cents: Int?, _ cur: String) -> some View {
         Text(cents.map { app.settings.hideValues ? "••••" : Money.format(cents: $0, currency: cur) } ?? "—")
-            .font(.system(size: 14, weight: .semibold)).monospacedDigit()
+            .font(.pa(14, .semibold)).monospacedDigit()
             .foregroundStyle(cents == nil ? Theme.secondary : Theme.green)
     }
 }
@@ -622,7 +622,7 @@ struct HoldingsPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Your copies").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
+            Text("Your copies").font(.pa(18, .bold)).foregroundStyle(Theme.text)
             if holdings.isEmpty {
                 Text("You don't own this card yet.").foregroundStyle(Theme.secondary)
             }
@@ -630,14 +630,14 @@ struct HoldingsPanel: View {
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("\(h.quantity)× \(h.variantLabel) · \(h.graded ? "\(h.gradingCompany) \(h.grade)" : h.condition.rawValue)")
-                            .font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
-                        if let c = h.purchaseCents { Text("Paid \(Money.format(cents: c, currency: h.purchaseCurrency)) each").font(.system(size: 13)).foregroundStyle(Theme.secondary) }
-                        if !h.location.isEmpty { Text("Location: \(h.location)").font(.system(size: 13)).foregroundStyle(Theme.secondary) }
-                        if h.upgradeWanted { Label("Upgrade wanted\(h.upgradeTarget.isEmpty ? "" : ": \(h.upgradeTarget)")", systemImage: "arrow.up.circle").font(.system(size: 13)).foregroundStyle(Theme.accent) }
-                        if !h.notes.isEmpty { Text(h.notes).font(.system(size: 13)).foregroundStyle(Theme.secondary) }
+                            .font(.pa(15, .bold)).foregroundStyle(Theme.text)
+                        if let c = h.purchaseCents { Text("Paid \(Money.format(cents: c, currency: h.purchaseCurrency)) each").font(.pa(13)).foregroundStyle(Theme.secondary) }
+                        if !h.location.isEmpty { Text("Location: \(h.location)").font(.pa(13)).foregroundStyle(Theme.secondary) }
+                        if h.upgradeWanted { Label("Upgrade wanted\(h.upgradeTarget.isEmpty ? "" : ": \(h.upgradeTarget)")", systemImage: "arrow.up.circle").font(.pa(13)).foregroundStyle(Theme.accent) }
+                        if !h.notes.isEmpty { Text(h.notes).font(.pa(13)).foregroundStyle(Theme.secondary) }
                     }
                     Spacer()
-                    Button("Edit") { editing = h }.font(.system(size: 14, weight: .semibold))
+                    Button("Edit") { editing = h }.font(.pa(14, .semibold))
                     Button {
                         CollectionOps.decrement(h, ref: ref, in: ctx)
                     } label: { Image(systemName: "minus.circle") }
@@ -838,7 +838,7 @@ struct ZoomView: View {
                 .onTapGesture(count: 2) { withAnimation(Theme.anim()) { scale = 1; last = 1; offset = .zero; lastOffset = .zero } }
                 .padding()
             Button { dismiss() } label: {
-                Image(systemName: "xmark").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                Image(systemName: "xmark").font(.pa(16, .bold)).foregroundStyle(.white)
                     .frame(width: 40, height: 40).background(.white.opacity(0.15), in: Circle())
             }
             .padding()

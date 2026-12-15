@@ -62,7 +62,7 @@ struct ProfileView: View {
             VStack(spacing: 16) {
                 header(profile, own: own)
                 if let bio = profile?.bio, !bio.isEmpty {
-                    Text(bio).font(.system(size: 15)).foregroundStyle(Theme.text).multilineTextAlignment(.center).padding(.horizontal)
+                    Text(bio).font(.pa(15)).foregroundStyle(Theme.text).multilineTextAlignment(.center).padding(.horizontal)
                 }
                 accountBadge
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
@@ -111,20 +111,20 @@ struct ProfileView: View {
                     if let p, let img = ProfileImages.avatar(p, account: app.account) {
                         Image(uiImage: img).resizable().scaledToFill()
                     } else {
-                        Text(initials(p?.displayName ?? "C")).font(.system(size: 32, weight: .heavy)).foregroundStyle(Theme.onAccent)
+                        Text(initials(p?.displayName ?? "C")).font(.pa(32, .heavy)).foregroundStyle(Theme.onAccent)
                             .frame(maxWidth: .infinity, maxHeight: .infinity).background(Theme.accent)
                     }
                 }
                 .frame(width: 86, height: 86).clipShape(Circle())
-                Text("Lv \(own.level)").font(.system(size: 12, weight: .heavy)).foregroundStyle(Theme.onAccent)
+                Text("Lv \(own.level)").font(.pa(12, .heavy)).foregroundStyle(Theme.onAccent)
                     .padding(.horizontal, 8).padding(.vertical, 2).background(Theme.accent, in: Capsule()).offset(y: 52)
             }
             .offset(y: 54)
         }
         .padding(.bottom, 56)
-        Text(p?.displayName ?? "Collector").font(.system(size: 26, weight: .heavy)).foregroundStyle(Theme.text)
+        Text(p?.displayName ?? "Collector").font(.pa(26, .heavy)).foregroundStyle(Theme.text)
         Text("Collecting since \((p?.joined ?? Date()).formatted(date: .abbreviated, time: .omitted))")
-            .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+            .font(.pa(13)).foregroundStyle(Theme.secondary)
     }
 
     private var accountBadge: some View {
@@ -133,7 +133,7 @@ struct ProfileView: View {
             Text(accounts.isSignedIn ? "Signed in · \(accounts.email)" : "Guest on this device · sign in from Settings to sync")
                 .lineLimit(1).minimumScaleFactor(0.8)
         }
-        .font(.system(size: 13, weight: .semibold))
+        .font(.pa(13, .semibold))
         .foregroundStyle(accounts.isSignedIn ? Theme.green : Theme.secondary)
         .padding(.horizontal, 12).padding(.vertical, 7)
         .background(Theme.panel, in: Capsule())
@@ -146,12 +146,12 @@ struct ProfileView: View {
 
     private func stat(_ icon: String, _ value: String, _ label: String, _ sub: String, _ tint: Color) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(tint)
+            Image(systemName: icon).font(.pa(18, .semibold)).foregroundStyle(tint)
                 .frame(width: 36, height: 36).background(tint.opacity(Theme.colorful ? 0.16 : 0.08), in: RoundedRectangle(cornerRadius: 10))
             VStack(alignment: .leading, spacing: 2) {
-                Text(value).font(.system(size: 20, weight: .heavy)).monospacedDigit().foregroundStyle(Theme.text)
-                Text(label).font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.text)
-                Text(sub).font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                Text(value).font(.pa(20, .heavy)).monospacedDigit().foregroundStyle(Theme.text)
+                Text(label).font(.pa(13, .semibold)).foregroundStyle(Theme.text)
+                Text(sub).font(.pa(11)).foregroundStyle(Theme.secondary)
             }
             Spacer(minLength: 0)
         }
@@ -162,15 +162,15 @@ struct ProfileView: View {
     }
 
     private func link(_ icon: String, _ title: String, _ route: Route) -> some View {
-        NavigationLink(value: route) { rowLabel(icon, title) }.buttonStyle(.plain)
+        NavigationLink(value: route) { rowLabel(icon, title) }.buttonStyle(.plain).accessibilityIdentifier("row-\(title)")
     }
     private func row(_ icon: String, _ title: String, _ sub: String?, action: @escaping () -> Void) -> some View {
         Button(action: action) { rowLabel(icon, title) }.buttonStyle(.plain)
     }
     private func rowLabel(_ icon: String, _ title: String) -> some View {
         HStack(spacing: 14) {
-            Image(systemName: icon).font(.system(size: 19)).foregroundStyle(Theme.accent).frame(width: 30)
-            Text(title).font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.text)
+            Image(systemName: icon).font(.pa(19)).foregroundStyle(Theme.accent).frame(width: 30)
+            Text(title).font(.pa(16, .semibold)).foregroundStyle(Theme.text)
             Spacer()
             Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
         }
@@ -180,7 +180,7 @@ struct ProfileView: View {
 
     private var recent: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Recent activity", systemImage: "clock").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
+            Label("Recent activity", systemImage: "clock").font(.pa(18, .bold)).foregroundStyle(Theme.text)
             Panel(padding: 10) {
                 VStack(spacing: 8) {
                     if activity.isEmpty { Text("No activity yet.").foregroundStyle(Theme.secondary).frame(maxWidth: .infinity) }

@@ -25,6 +25,9 @@ targets:
       properties:
         PASupabaseURL: $(PA_SUPABASE_URL)
         PASupabaseAnonKey: $(PA_SUPABASE_ANON_KEY)
+        CFBundleURLTypes:
+          - CFBundleURLName: app.pocketarchive.ios
+            CFBundleURLSchemes: [pocketarchive]
     settings:
       base:
         # Public project URL and anon key only (safe for clients; data is protected by RLS).

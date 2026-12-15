@@ -24,20 +24,20 @@ struct PokedexView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("\(caughtCount)").font(.system(size: 30, weight: .heavy)).monospacedDigit().foregroundStyle(Theme.text)
-                    Text("/ \(total) Caught").font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.secondary)
+                    Text("\(caughtCount)").font(.pa(30, .heavy)).monospacedDigit().foregroundStyle(Theme.text)
+                    Text("/ \(total) Caught").font(.pa(16, .semibold)).foregroundStyle(Theme.secondary)
                     Spacer()
                     Text("\(total == 0 ? 0 : Int(Double(caughtCount) / Double(total) * 100))%")
-                        .font(.system(size: 26, weight: .heavy)).monospacedDigit().foregroundStyle(Theme.text)
+                        .font(.pa(26, .heavy)).monospacedDigit().foregroundStyle(Theme.text)
                 }
                 ProgressLine(value: total == 0 ? 0 : Double(caughtCount) / Double(total))
                 Text("A species is caught when you own at least one card that features it.")
-                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
                 SearchField(placeholder: "Search Pokémon (English, 日本語, #)", text: $query)
                 HStack(spacing: 10) {
                     Button { showGens = true } label: {
                         HStack {
-                            Text(gen.map { "Generation \(roman($0))" } ?? "All Generations").font(.system(size: 15, weight: .semibold))
+                            Text(gen.map { "Generation \(roman($0))" } ?? "All Generations").font(.pa(15, .semibold))
                             Spacer()
                             Image(systemName: "chevron.down")
                         }
@@ -100,11 +100,11 @@ struct SpeciesTile: View {
             .offset(y: animate && caught && bob ? -3 : 0)
             .animation(animate && caught ? .easeInOut(duration: 1.2).repeatForever(autoreverses: true) : .default, value: bob)
             .onAppear { bob = true }
-            Text(species.en).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.8)
+            Text(species.en).font(.pa(15, .bold)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.8)
             HStack {
-                Text(species.dexLabel).font(.system(size: 12, weight: .medium)).monospacedDigit()
+                Text(species.dexLabel).font(.pa(12, .medium)).monospacedDigit()
                 Spacer()
-                Text(species.ja).font(.system(size: 12)).lineLimit(1)
+                Text(species.ja).font(.pa(12)).lineLimit(1)
             }.foregroundStyle(Theme.secondary)
         }
         .padding(12)
@@ -142,7 +142,7 @@ struct GenerationSheet: View {
             dismiss()
         } label: {
             HStack {
-                Text(title).font(.system(size: 17, weight: .semibold)).foregroundStyle(Theme.text)
+                Text(title).font(.pa(17, .semibold)).foregroundStyle(Theme.text)
                 Spacer()
                 if selection == g { Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.blue) }
             }
@@ -187,11 +187,11 @@ struct SpeciesDetailView: View {
                         VStack(spacing: 8) {
                             AsyncImage(url: s.artworkURL) { $0.resizable().aspectRatio(contentMode: .fit) } placeholder: { ProgressView() }
                                 .frame(height: 170)
-                            Text(s.en).font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.text)
-                            Text("\(s.ja) · \(s.dexLabel)").font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.secondary)
+                            Text(s.en).font(.pa(30, .heavy)).foregroundStyle(Theme.text)
+                            Text("\(s.ja) · \(s.dexLabel)").font(.pa(15, .semibold)).foregroundStyle(Theme.secondary)
                             HStack(spacing: 6) {
                                 ForEach(s.types, id: \.self) { t in
-                                    Text(t.capitalized).font(.system(size: 13, weight: .bold))
+                                    Text(t.capitalized).font(.pa(13, .bold))
                                         .padding(.horizontal, 10).padding(.vertical, 4)
                                         .foregroundStyle(Theme.typeColor(t))
                                         .overlay(Capsule().stroke(Theme.typeColor(t), lineWidth: 1.5))
@@ -217,8 +217,8 @@ struct SpeciesDetailView: View {
                         Button { createBinder(s, scoped) } label: { Label("Open in Binder", systemImage: "book.closed") }
                             .buttonStyle(SecondaryButtonStyle())
                     }
-                    if let message { Text(message).font(.system(size: 13)).foregroundStyle(Theme.green) }
-                    ForEach(errors, id: \.self) { e in Text(e).font(.system(size: 12)).foregroundStyle(Theme.coral) }
+                    if let message { Text(message).font(.pa(13)).foregroundStyle(Theme.green) }
+                    ForEach(errors, id: \.self) { e in Text(e).font(.pa(12)).foregroundStyle(Theme.coral) }
                     if loading { ProgressView().frame(maxWidth: .infinity).padding() }
                     CardGridSection(refs: scoped)
                 } else {
@@ -246,7 +246,7 @@ struct SpeciesDetailView: View {
                                 HStack(spacing: 6) {
                                     AsyncImage(url: e.spriteURL) { $0.interpolation(.none).resizable().aspectRatio(contentMode: .fit) } placeholder: { Color.clear }
                                         .frame(width: 36, height: 36)
-                                    Text((e.id == prev?.id ? "← " : "→ ") + e.en).font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text)
+                                    Text((e.id == prev?.id ? "← " : "→ ") + e.en).font(.pa(14, .semibold)).foregroundStyle(Theme.text)
                                 }
                                 .padding(.horizontal, 10).padding(.vertical, 6)
                                 .background(Theme.panel, in: Capsule())
@@ -261,8 +261,8 @@ struct SpeciesDetailView: View {
 
     private func stat(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(label).font(.system(size: 12, weight: .medium)).foregroundStyle(Theme.secondary)
-            Text(value).font(.system(size: 16, weight: .bold)).monospacedDigit().foregroundStyle(Theme.text)
+            Text(label).font(.pa(12, .medium)).foregroundStyle(Theme.secondary)
+            Text(value).font(.pa(16, .bold)).monospacedDigit().foregroundStyle(Theme.text)
                 .lineLimit(2).minimumScaleFactor(0.7)
         }
         .padding(12)
@@ -323,9 +323,9 @@ struct IllustratorView: View {
             VStack(alignment: .leading, spacing: 14) {
                 TitlePill(title: name, systemImage: "paintbrush.pointed")
                 Text("Every catalog card credited to \(name). Name spellings can differ between sources, so some cards may be credited under another spelling.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                 ScopePicker()
-                ForEach(errors, id: \.self) { Text($0).font(.system(size: 12)).foregroundStyle(Theme.coral) }
+                ForEach(errors, id: \.self) { Text($0).font(.pa(12)).foregroundStyle(Theme.coral) }
                 if loading { ProgressView().frame(maxWidth: .infinity).padding() }
                 CardGridSection(refs: cards.filter { app.scope.langs.contains($0.lang) })
             }

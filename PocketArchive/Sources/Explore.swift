@@ -15,16 +15,16 @@ struct ExploreView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(spacing: 6) {
                             Image(systemName: "moon.stars.fill").foregroundStyle(Theme.accent)
-                            Text("POCKET ARCHIVE").font(.system(size: 12, weight: .heavy)).tracking(2).foregroundStyle(Theme.secondary)
+                            Text("POCKET ARCHIVE").font(.pa(12, .heavy)).tracking(2).foregroundStyle(Theme.secondary)
                         }
-                        Text("Every physical card,\nEnglish and Japanese.").font(.system(size: 28, weight: .heavy)).foregroundStyle(Theme.text)
+                        Text("Every physical card,\nEnglish and Japanese.").font(.pa(28, .heavy)).foregroundStyle(Theme.text)
                     }
                     .padding(18)
                 }
                 NavigationLink(value: Route.search) {
                     HStack(spacing: 10) {
-                        Image(systemName: "magnifyingglass").font(.system(size: 18, weight: .semibold))
-                        Text("Search cards, 日本語名, numbers…").font(.system(size: 16))
+                        Image(systemName: "magnifyingglass").font(.pa(18, .semibold))
+                        Text("Search cards, 日本語名, numbers…").font(.pa(16))
                         Spacer()
                     }
                     .foregroundStyle(Theme.secondary)
@@ -35,7 +35,7 @@ struct ExploreView: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("explore-search")
 
-                Text("Catalogs").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
+                Text("Catalogs").font(.pa(18, .bold)).foregroundStyle(Theme.text)
                 ForEach(CardLang.allCases) { lang in
                     NavigationLink(value: Route.seriesList(lang)) {
                         catalogCard(lang)
@@ -44,7 +44,7 @@ struct ExploreView: View {
                     .accessibilityIdentifier("catalog-\(lang.rawValue)")
                 }
 
-                Text("Discover").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.text)
+                Text("Discover").font(.pa(18, .bold)).foregroundStyle(Theme.text)
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     tile("circle.circle", "Pokédex", "1,025 species", Theme.accent, .pokedex)
                     tile("square.stack.3d.down.right", "Printing explorer", "Editions & finishes", Theme.accent2, .printingExplorer)
@@ -53,7 +53,7 @@ struct ExploreView: View {
                 }
 
                 Text("Physical cards only. TCGdex is the catalog source; Pokémon TCG Pocket (a digital game) is excluded by catalog series.")
-                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
             }
             .padding(16)
         }
@@ -64,13 +64,13 @@ struct ExploreView: View {
 
     private func catalogCard(_ lang: CardLang) -> some View {
         HStack(spacing: 14) {
-            Text(lang.short).font(.system(size: 20, weight: .heavy)).foregroundStyle(Theme.onAccent)
+            Text(lang.short).font(.pa(20, .heavy)).foregroundStyle(Theme.onAccent)
                 .frame(width: 54, height: 54)
                 .background(LinearGradient(colors: lang == .en ? [Theme.accent, Theme.blue] : [Theme.accent2, Theme.coral], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 16))
             VStack(alignment: .leading, spacing: 3) {
-                Text("\(lang.label) Pokémon TCG").font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text)
+                Text("\(lang.label) Pokémon TCG").font(.pa(17, .bold)).foregroundStyle(Theme.text)
                 Text(lang == .en ? "International English releases" : "日本語版 · Japanese releases & promos")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
             }
             Spacer()
             Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
@@ -83,10 +83,10 @@ struct ExploreView: View {
     private func tile(_ icon: String, _ title: String, _ sub: String, _ tint: Color, _ route: Route) -> some View {
         NavigationLink(value: route) {
             VStack(alignment: .leading, spacing: 10) {
-                Image(systemName: icon).font(.system(size: 20, weight: .semibold)).foregroundStyle(tint)
+                Image(systemName: icon).font(.pa(20, .semibold)).foregroundStyle(tint)
                     .frame(width: 40, height: 40).background(tint.opacity(Theme.colorful ? 0.18 : 0.08), in: RoundedRectangle(cornerRadius: 12))
-                Text(title).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
-                Text(sub).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                Text(title).font(.pa(15, .bold)).foregroundStyle(Theme.text)
+                Text(sub).font(.pa(12)).foregroundStyle(Theme.secondary)
             }
             .padding(14).frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.panel, in: RoundedRectangle(cornerRadius: 18))
@@ -109,7 +109,7 @@ struct CollectionView: View {
         let review = holdings.filter { !$0.disposed && $0.needsVariantReview }.count
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Collection").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.text)
+                Text("Collection").font(.pa(30, .heavy)).foregroundStyle(Theme.text)
                 CollectionValueChart()
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                     small("checkmark.shield", "Quality center", review > 0 ? "\(review) to review" : "All tidy", .qualityCenter)
@@ -133,10 +133,10 @@ struct CollectionView: View {
     private func small(_ icon: String, _ title: String, _ sub: String, _ route: Route) -> some View {
         NavigationLink(value: route) {
             HStack(spacing: 10) {
-                Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(Theme.accent)
+                Image(systemName: icon).font(.pa(17, .semibold)).foregroundStyle(Theme.accent)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.8)
-                    Text(sub).font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                    Text(title).font(.pa(14, .bold)).foregroundStyle(Theme.text).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(sub).font(.pa(11)).foregroundStyle(Theme.secondary)
                 }
                 Spacer(minLength: 0)
             }
@@ -160,7 +160,7 @@ struct ArtistEntry: Identifiable, Hashable {
 enum ArtistDirectory {
     static func key(_ s: String) -> String {
         s.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
-            .replacingOccurrences(of: "\"", with: "")
+            .replacingOccurrences(of: "\"", with: " ")
             .components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }.joined(separator: " ")
     }
 
@@ -202,27 +202,30 @@ struct ArtistsView: View {
     var body: some View {
         let q = ArtistDirectory.key(query)
         let shown = artists.filter { q.isEmpty || $0.key.contains(q) }
-        let groups = Dictionary(grouping: shown) { String($0.name.prefix(1)).uppercased() }
+        let groups = Dictionary(grouping: shown) { a -> String in
+            guard let c = a.key.first else { return "#" }
+            return c.isLetter ? String(c).uppercased() : "#"
+        }
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12, pinnedViews: []) {
-                Text("Artists").font(.system(size: 30, weight: .heavy)).foregroundStyle(Theme.text)
+                Text("Artists").font(.pa(30, .heavy)).foregroundStyle(Theme.text)
                 Text("The illustrators behind every printing. Credits come from the catalog; spellings that differ only in punctuation are merged.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                 SearchField(placeholder: "Search artists", text: $query)
-                ForEach(errors, id: \.self) { Text($0).font(.system(size: 12)).foregroundStyle(Theme.coral) }
+                ForEach(errors, id: \.self) { Text($0).font(.pa(12)).foregroundStyle(Theme.coral) }
                 if loading { ProgressView().frame(maxWidth: .infinity).padding(30) }
                 if !loading && shown.isEmpty { EmptyState(icon: "paintpalette", title: "No artists found", message: "Try another spelling.") }
-                Text("\(shown.count) artists").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                Text("\(shown.count) artists").font(.pa(12)).foregroundStyle(Theme.secondary)
                 ForEach(groups.keys.sorted(), id: \.self) { letter in
-                    Text(letter).font(.system(size: 14, weight: .heavy)).foregroundStyle(Theme.accent).padding(.top, 6)
+                    Text(letter).font(.pa(14, .heavy)).foregroundStyle(Theme.accent).padding(.top, 6)
                     ForEach(groups[letter] ?? []) { a in
                         NavigationLink(value: Route.artist(a.name, a.credits)) {
                             HStack(spacing: 12) {
-                                Text(String(a.name.prefix(1)).uppercased()).font(.system(size: 16, weight: .heavy)).foregroundStyle(Theme.onAccent)
+                                Text(String(a.key.prefix(1)).uppercased()).font(.pa(16, .heavy)).foregroundStyle(Theme.onAccent)
                                     .frame(width: 38, height: 38).background(Theme.accent.opacity(0.85), in: Circle())
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(a.name).font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
-                                    Text(a.langs.sorted { $0.rawValue < $1.rawValue }.map(\.label).joined(separator: " · ")).font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                                    Text(a.name).font(.pa(15, .semibold)).foregroundStyle(Theme.text)
+                                    Text(a.langs.sorted { $0.rawValue < $1.rawValue }.map(\.label).joined(separator: " · ")).font(.pa(11)).foregroundStyle(Theme.secondary)
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
@@ -272,8 +275,8 @@ struct ArtistDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(name).font(.system(size: 28, weight: .heavy)).foregroundStyle(Theme.text)
-                    if credits.count > 1 { Text("Also credited as: \(credits.filter { $0 != name }.joined(separator: ", "))").font(.system(size: 12)).foregroundStyle(Theme.secondary) }
+                    Text(name).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
+                    if credits.count > 1 { Text("Also credited as: \(credits.filter { $0 != name }.joined(separator: ", "))").font(.pa(12)).foregroundStyle(Theme.secondary) }
                     HStack(spacing: 16) {
                         stat("\(shown.count)", "printings")
                         stat("\(shown.filter { own.owns($0.key) }.count)", "owned")
@@ -282,7 +285,7 @@ struct ArtistDetailView: View {
                 }
                 ScopePicker()
                 Segmented(items: [(true, "Gallery"), (false, "Checklist")], selection: $gallery, compact: true)
-                ForEach(errors, id: \.self) { Text($0).font(.system(size: 12)).foregroundStyle(Theme.coral) }
+                ForEach(errors, id: \.self) { Text($0).font(.pa(12)).foregroundStyle(Theme.coral) }
                 if loading { ProgressView().frame(maxWidth: .infinity).padding() }
                 if gallery {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 8)], spacing: 8) {
@@ -321,8 +324,8 @@ struct ArtistDetailView: View {
 
     private func stat(_ v: String, _ l: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(v).font(.system(size: 18, weight: .heavy)).monospacedDigit().foregroundStyle(Theme.text)
-            Text(l).font(.system(size: 11)).foregroundStyle(Theme.secondary)
+            Text(v).font(.pa(18, .heavy)).monospacedDigit().foregroundStyle(Theme.text)
+            Text(l).font(.pa(11)).foregroundStyle(Theme.secondary)
         }
     }
 }
@@ -342,11 +345,11 @@ struct CardFamilyView: View {
         let bySet = Dictionary(grouping: refs, by: { "\($0.lang.rawValue)|\($0.setName ?? $0.setId)" })
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text(name).font(.system(size: 28, weight: .heavy)).foregroundStyle(Theme.text)
+                Text(name).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
                 Text("Every printing named \"\(name)\" in the physical English and Japanese catalogs. Open a printing to see its editions, finishes and stamps as separate variants.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                 HStack {
-                    Text("\(refs.count) printings · \(refs.filter { own.owns($0.key) }.count) owned").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.text)
+                    Text("\(refs.count) printings · \(refs.filter { own.owns($0.key) }.count) owned").font(.pa(13, .semibold)).foregroundStyle(Theme.text)
                     Spacer()
                 }
                 if loading { ProgressView().frame(maxWidth: .infinity).padding() }
@@ -354,8 +357,8 @@ struct CardFamilyView: View {
                     let items = bySet[k] ?? []
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text(items.first?.lang.short ?? "").font(.system(size: 10, weight: .heavy)).padding(.horizontal, 6).padding(.vertical, 2).background(Theme.selected, in: Capsule())
-                            Text(items.first?.setName ?? items.first?.setId ?? "").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                            Text(items.first?.lang.short ?? "").font(.pa(10, .heavy)).padding(.horizontal, 6).padding(.vertical, 2).background(Theme.selected, in: Capsule())
+                            Text(items.first?.setName ?? items.first?.setId ?? "").font(.pa(15, .bold)).foregroundStyle(Theme.text)
                         }
                         ForEach(items) { r in
                             Button { app.open(r) } label: { CardRow(ref: r, qty: own.qty(r.key)) }.buttonStyle(.plain)
@@ -398,18 +401,18 @@ struct PrintingExplorerView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("Printing explorer").font(.system(size: 28, weight: .heavy)).foregroundStyle(Theme.text)
+                Text("Printing explorer").font(.pa(28, .heavy)).foregroundStyle(Theme.text)
                 Text("Pick a Pokémon to compare its printings across sets and languages, then open a printing to see which editions, finishes and stamps exist. Only combinations the catalog lists are shown.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                 SearchField(placeholder: "Pokémon name, 日本語名 or #", text: $query)
                 ForEach(SpeciesDB.shared.search(query).prefix(query.isEmpty ? 0 : 30)) { s in
                     NavigationLink(value: Route.family(name: s.en, dexIds: [s.id])) {
                         HStack(spacing: 12) {
                             AsyncImage(url: s.spriteURL) { $0.interpolation(.none).resizable().aspectRatio(contentMode: .fit) } placeholder: { Color.clear }
                                 .frame(width: 44, height: 44)
-                            Text("\(s.en) · \(s.ja)").font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
+                            Text("\(s.en) · \(s.ja)").font(.pa(15, .semibold)).foregroundStyle(Theme.text)
                             Spacer()
-                            Text(s.dexLabel).font(.system(size: 12)).monospacedDigit().foregroundStyle(Theme.secondary)
+                            Text(s.dexLabel).font(.pa(12)).monospacedDigit().foregroundStyle(Theme.secondary)
                         }
                         .padding(10).background(Theme.panel, in: RoundedRectangle(cornerRadius: 14))
                     }

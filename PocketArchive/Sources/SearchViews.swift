@@ -27,7 +27,7 @@ struct SearchView: View {
                     .buttonStyle(PrimaryButtonStyle())
 
                 if !speciesHits.isEmpty {
-                    Text("Pokémon").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                    Text("Pokémon").font(.pa(15, .bold)).foregroundStyle(Theme.text)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
                             ForEach(speciesHits.prefix(12)) { s in
@@ -35,7 +35,7 @@ struct SearchView: View {
                                     HStack(spacing: 6) {
                                         AsyncImage(url: s.spriteURL) { $0.interpolation(.none).resizable().aspectRatio(contentMode: .fit) } placeholder: { Color.clear }
                                             .frame(width: 32, height: 32)
-                                        Text("\(s.en) · \(s.ja)").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.text)
+                                        Text("\(s.en) · \(s.ja)").font(.pa(14, .semibold)).foregroundStyle(Theme.text)
                                     }
                                     .padding(.horizontal, 10).padding(.vertical, 6).background(Theme.panel, in: Capsule())
                                 }.buttonStyle(.plain)
@@ -50,9 +50,9 @@ struct SearchView: View {
                 if query.isEmpty && results.isEmpty {
                     if !recents.isEmpty {
                         HStack {
-                            Text("Recent searches").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
+                            Text("Recent searches").font(.pa(15, .bold)).foregroundStyle(Theme.text)
                             Spacer()
-                            Button("Clear") { recentRaw = "" }.font(.system(size: 13))
+                            Button("Clear") { recentRaw = "" }.font(.pa(13))
                         }
                         ForEach(recents, id: \.self) { r in
                             Button { query = r; run(r, remember: true) } label: {
@@ -65,7 +65,7 @@ struct SearchView: View {
                         EmptyState(icon: "sparkle.magnifyingglass", title: "Find any card", message: "Search by English or Japanese name (e.g. Absol or アブソル), or scan a card with the camera.")
                     }
                 } else if !searching {
-                    Text("\(results.count) cards · \(app.scope.label)").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    Text("\(results.count) cards · \(app.scope.label)").font(.pa(13)).foregroundStyle(Theme.secondary)
                     if !results.isEmpty { CardGridSection(refs: results) }
                     else if error == nil && !query.isEmpty {
                         EmptyState(icon: "magnifyingglass", title: "No matches", message: "Try the other language's name, fewer words, or browse the Pokémon page instead.")

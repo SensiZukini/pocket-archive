@@ -87,10 +87,10 @@ struct SeriesListView: View {
                     let physical = ordered.filter { PhysicalPolicy.status(series: $0.id, lang: lang) == .physical }
                     let hidden = ordered.count - physical.count
                     let filtered = physical.filter { query.isEmpty || normalize($0.name).contains(normalize(query)) }
-                    Text("\(filtered.count) series").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    Text("\(filtered.count) series").font(.pa(13)).foregroundStyle(Theme.secondary)
                     if hidden > 0 {
                         Text("\(hidden) catalog series hidden: digital-only (Pokémon TCG Pocket) or not yet reviewed as physical.")
-                            .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                            .font(.pa(12)).foregroundStyle(Theme.secondary)
                     }
                     LazyVStack(spacing: 14) {
                         ForEach(filtered) { s in
@@ -136,12 +136,12 @@ struct BannerPanel: View {
                     } placeholder: { Color.clear }
                     .padding(18)
                 } else {
-                    Text(title).font(.system(size: 22, weight: .heavy)).foregroundStyle(Theme.text.opacity(0.85))
+                    Text(title).font(.pa(22, .heavy)).foregroundStyle(Theme.text.opacity(0.85))
                         .multilineTextAlignment(.center).padding()
                 }
                 if let trailing {
                     VStack { HStack { Spacer()
-                        Text(trailing).font(.system(size: 11, weight: .heavy)).foregroundStyle(Theme.deep)
+                        Text(trailing).font(.pa(11, .heavy)).foregroundStyle(Theme.deep)
                             .padding(.horizontal, 8).padding(.vertical, 4).background(Theme.text, in: Capsule())
                     }; Spacer() }.padding(10)
                 }
@@ -149,12 +149,12 @@ struct BannerPanel: View {
             .frame(height: 120)
             .clipped()
             VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.text).lineLimit(2)
-                Text(subtitle).font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                Text(title).font(.pa(17, .bold)).foregroundStyle(Theme.text).lineLimit(2)
+                Text(subtitle).font(.pa(13)).foregroundStyle(Theme.secondary)
                 if let progress {
                     HStack(spacing: 10) {
                         ProgressLine(value: progress, gradient: [Theme.green, Theme.green])
-                        Text(progressText ?? "").font(.system(size: 12, weight: .semibold)).monospacedDigit().foregroundStyle(Theme.secondary)
+                        Text(progressText ?? "").font(.pa(12, .semibold)).monospacedDigit().foregroundStyle(Theme.secondary)
                     }
                 }
             }
@@ -187,7 +187,7 @@ struct SerieDetailView: View {
                     let own = Ownership(holdings)
                     let ownedBySet = Dictionary(grouping: snapshots.filter { $0.lang == lang && own.owns($0.cardKey) }, by: \.setId)
                     let sets = (serie.sets ?? []).reversed().filter { !PhysicalPolicy.isDigital(setId: $0.id, lang: lang) }.filter { query.isEmpty || normalize($0.name).contains(normalize(query)) }
-                    Text("\(sets.count) releases").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    Text("\(sets.count) releases").font(.pa(13)).foregroundStyle(Theme.secondary)
                     LazyVStack(spacing: 14) {
                         ForEach(sets) { set in
                             let total = set.cardCount?.total ?? 0
@@ -241,21 +241,21 @@ struct SetDetailView: View {
                             AsyncImage(url: url) { $0.resizable().aspectRatio(contentMode: .fit) } placeholder: { Color.clear }
                                 .frame(height: 90)
                         }
-                        Text(set.name).font(.system(size: 26, weight: .heavy)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
+                        Text(set.name).font(.pa(26, .heavy)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
                         Text([set.serie?.name, set.releaseDate.map { "Released \($0)" }, lang.label].compactMap { $0 }.joined(separator: " · "))
-                            .font(.system(size: 13)).foregroundStyle(Theme.secondary).multilineTextAlignment(.center)
+                            .font(.pa(13)).foregroundStyle(Theme.secondary).multilineTextAlignment(.center)
                         HStack {
-                            Text("\(have)/\(refs.count) collected").font(.system(size: 14, weight: .semibold)).monospacedDigit()
+                            Text("\(have)/\(refs.count) collected").font(.pa(14, .semibold)).monospacedDigit()
                             Spacer()
-                            Text(refs.isEmpty ? "–" : "\(Int(Double(have) / Double(refs.count) * 100))%").font(.system(size: 14, weight: .bold)).monospacedDigit()
+                            Text(refs.isEmpty ? "–" : "\(Int(Double(have) / Double(refs.count) * 100))%").font(.pa(14, .bold)).monospacedDigit()
                         }.foregroundStyle(Theme.text)
                         ProgressLine(value: refs.isEmpty ? 0 : Double(have) / Double(refs.count), gradient: [Theme.green, Theme.green])
                         Text("Completion counts one of each catalog printing (any variant), including cards numbered beyond the set total.")
-                            .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                            .font(.pa(12)).foregroundStyle(Theme.secondary)
                         ReleaseStory(set: set, refs: refs)
                         if let official = set.cardCount?.official, let total = set.cardCount?.total, total != refs.count {
                             Text("Catalog lists \(refs.count) cards; set data says \(total) total / \(official) numbered. Some cards may be missing from the source.")
-                                .font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.accent)
+                                .font(.pa(12, .semibold)).foregroundStyle(Theme.accent)
                         }
                         Button {
                             let b = Binder(name: set.name, source: "Set \(set.id) (\(lang.short))", scope: lang == .en ? .en : .ja, refs: refs.sorted { naturalLess($0.localId, $1.localId) })
@@ -264,7 +264,7 @@ struct SetDetailView: View {
                             binderMessage = "Binder \"\(set.name)\" created with \(refs.count) pockets. Open it from Profile → Binders."
                         } label: { Label("Create binder from this set", systemImage: "book.closed") }
                             .buttonStyle(SecondaryButtonStyle())
-                        if let binderMessage { Text(binderMessage).font(.system(size: 13)).foregroundStyle(Theme.green) }
+                        if let binderMessage { Text(binderMessage).font(.pa(13)).foregroundStyle(Theme.green) }
                     }
                     .padding(16)
                     .background(Theme.panel, in: RoundedRectangle(cornerRadius: 20))
@@ -300,11 +300,11 @@ struct ReleaseStory: View {
         if names > 0 { facts.append("\(names) different card names") }
         if let l = set.legal { facts.append("Standard: \(l.standard == true ? "legal" : "not legal") · Expanded: \(l.expanded == true ? "legal" : "not legal")") }
         return VStack(alignment: .leading, spacing: 6) {
-            Text("Release story").font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.text)
+            Text("Release story").font(.pa(14, .bold)).foregroundStyle(Theme.text)
             ForEach(facts, id: \.self) { f in
-                Label(f, systemImage: "circle.fill").labelStyle(BulletLabel()).font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                Label(f, systemImage: "circle.fill").labelStyle(BulletLabel()).font(.pa(13)).foregroundStyle(Theme.secondary)
             }
-            Text("From the catalog's set record.").font(.system(size: 11)).foregroundStyle(Theme.secondary.opacity(0.8))
+            Text("From the catalog's set record.").font(.pa(11)).foregroundStyle(Theme.secondary.opacity(0.8))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

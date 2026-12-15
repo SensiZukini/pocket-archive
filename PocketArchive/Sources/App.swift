@@ -121,6 +121,14 @@ struct RootView: View {
             BottomBar(selection: $app.tab, ownership: Ownership(holdings), avatar: profiles.first.flatMap { ProfileImages.avatar($0, account: app.account) })
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
+        .onOpenURL { url in
+            // pocketarchive://card/en/base1-4 opens that printing (shareable links, UI tests).
+            guard url.scheme == "pocketarchive", url.host == "card",
+                  let (lang, id) = CardRef.parse(key: String(url.path.dropFirst())) else { return }
+            Task {
+                if let d = try? await CatalogAPI.shared.card(lang, id) { app.open(CardRef(lang: lang, detail: d)) }
+            }
+        }
         .sheet(item: $app.presentedCard) { ref in
             CardDetailSheet(ref: ref)
                 .presentationDetents([.large])
@@ -195,8 +203,8 @@ struct BottomBar: View {
                     } else {
                         VStack(spacing: 4) {
                             Capsule().fill(selection == tab ? Theme.accent : .clear).frame(width: 18, height: 3)
-                            Image(systemName: tab.icon).font(.system(size: 19, weight: .semibold))
-                            Text(tab.label).font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                            Image(systemName: tab.icon).font(.pa(19, .semibold))
+                            Text(tab.label).font(.pa(10, .semibold)).lineLimit(1).minimumScaleFactor(0.8)
                         }
                         .foregroundStyle(selection == tab ? Theme.text : Theme.secondary)
                         .frame(maxWidth: .infinity, minHeight: 54)
@@ -224,9 +232,9 @@ struct BottomBar: View {
                 Circle().fill(LinearGradient(colors: [Theme.accent, Theme.accent2], startPoint: .topLeading, endPoint: .bottomTrailing))
                     .frame(width: 50, height: 50)
                     .shadow(color: Theme.accent.opacity(0.35), radius: 8, y: 3)
-                Image(systemName: "camera.viewfinder").font(.system(size: 21, weight: .bold)).foregroundStyle(Theme.onAccent)
+                Image(systemName: "camera.viewfinder").font(.pa(21, .bold)).foregroundStyle(Theme.onAccent)
             }
-            Text("Scan").font(.system(size: 10, weight: .semibold)).foregroundStyle(selection == .scan ? Theme.text : Theme.secondary)
+            Text("Scan").font(.pa(10, .semibold)).foregroundStyle(selection == .scan ? Theme.text : Theme.secondary)
         }
         .offset(y: -8)
         .frame(maxWidth: .infinity)
@@ -244,13 +252,13 @@ struct BottomBar: View {
                     if let avatar {
                         Image(uiImage: avatar).resizable().scaledToFill()
                     } else {
-                        Image(systemName: "person.fill").font(.system(size: 14)).foregroundStyle(Theme.text)
+                        Image(systemName: "person.fill").font(.pa(14)).foregroundStyle(Theme.text)
                             .frame(maxWidth: .infinity, maxHeight: .infinity).background(Theme.selected)
                     }
                 }
                 .frame(width: 27, height: 27).clipShape(Circle())
             }
-            Text("Lv \(ownership.level)").font(.system(size: 10, weight: .semibold)).monospacedDigit()
+            Text("Lv \(ownership.level)").font(.pa(10, .semibold)).monospacedDigit()
                 .foregroundStyle(selection == .profile ? Theme.text : Theme.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: 54)

@@ -50,7 +50,7 @@ struct CardImage: View {
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Theme.border, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
             .overlay(VStack(spacing: 6) {
                 Image(systemName: icon).font(.title3)
-                Text(text).font(.system(size: 11, weight: .medium)).multilineTextAlignment(.center).padding(.horizontal, 6)
+                Text(text).font(.pa(11, .medium)).multilineTextAlignment(.center).padding(.horizontal, 6)
             }.foregroundStyle(Theme.secondary))
             .accessibilityLabel(text)
     }
@@ -91,7 +91,7 @@ struct CardTile: View {
                     if let onWish {
                         Button(action: onWish) {
                             Image(systemName: wished ? "heart.fill" : "heart")
-                                .font(.system(size: 13, weight: .bold))
+                                .font(.pa(13, .bold))
                                 .foregroundStyle(wished ? Theme.coral : Theme.text)
                                 .frame(width: 30, height: 30)
                                 .background(Theme.deep.opacity(0.75), in: Circle())
@@ -104,7 +104,7 @@ struct CardTile: View {
                 .overlay(alignment: .bottomLeading) {
                     if qty > 0 {
                         Label("\(qty)", systemImage: "checkmark.seal.fill")
-                            .font(.system(size: 11, weight: .bold)).monospacedDigit()
+                            .font(.pa(11, .bold)).monospacedDigit()
                             .foregroundStyle(Theme.deep)
                             .padding(.horizontal, 7).padding(.vertical, 3)
                             .background(Theme.green, in: Capsule())
@@ -113,19 +113,19 @@ struct CardTile: View {
                     }
                 }
             HStack(alignment: .firstTextBaseline) {
-                Text(ref.name).font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.text).lineLimit(1)
+                Text(ref.name).font(.pa(14, .bold)).foregroundStyle(Theme.text).lineLimit(1)
                 Spacer(minLength: 4)
                 if let price {
-                    Text(price).font(.system(size: 13, weight: .semibold)).monospacedDigit().foregroundStyle(Theme.green)
+                    Text(price).font(.pa(13, .semibold)).monospacedDigit().foregroundStyle(Theme.green)
                 }
             }
             HStack(spacing: 6) {
-                Text(ref.localId).font(.system(size: 12, weight: .medium)).monospacedDigit()
+                Text(ref.localId).font(.pa(12, .medium)).monospacedDigit()
                 Text(ref.lang.short)
-                    .font(.system(size: 10, weight: .heavy))
+                    .font(.pa(10, .heavy))
                     .padding(.horizontal, 5).padding(.vertical, 1)
                     .overlay(Capsule().stroke(Theme.border))
-                if let s = ref.setName, !s.isEmpty { Text(s).font(.system(size: 12)).lineLimit(1) }
+                if let s = ref.setName, !s.isEmpty { Text(s).font(.pa(12)).lineLimit(1) }
             }
             .foregroundStyle(Theme.secondary)
         }
@@ -177,14 +177,14 @@ struct CardGridSection: View {
                     }
                 } label: {
                     Label(sort.label, systemImage: "arrow.up.arrow.down")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.pa(14, .semibold))
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background(Theme.deep, in: RoundedRectangle(cornerRadius: 12))
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border))
                 }
                 Button { listMode.toggle() } label: {
                     Label(listMode ? "List" : "Grid", systemImage: listMode ? "list.bullet" : "square.grid.2x2")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.pa(14, .semibold))
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background(Theme.deep, in: RoundedRectangle(cornerRadius: 12))
                         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border))
@@ -218,6 +218,7 @@ struct CardGridSection: View {
                         .onTapGesture { app.open(r) }
                         .accessibilityAddTraits(.isButton)
                         .accessibilityAction(named: "Open details") { app.open(r) }
+                        .accessibilityIdentifier("card-tile")
                     }
                 }
             }
@@ -240,13 +241,13 @@ struct CardRow: View {
         HStack(spacing: 12) {
             CardImage(ref: ref).frame(width: 52)
             VStack(alignment: .leading, spacing: 4) {
-                Text(ref.name).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text).lineLimit(1)
+                Text(ref.name).font(.pa(15, .bold)).foregroundStyle(Theme.text).lineLimit(1)
                 Text("\(ref.lang.short) · \(ref.setName ?? ref.setId) · \(ref.localId)")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary).lineLimit(1)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary).lineLimit(1)
             }
             Spacer()
             if qty > 0 {
-                Text("×\(qty)").font(.system(size: 15, weight: .bold)).monospacedDigit().foregroundStyle(Theme.green)
+                Text("×\(qty)").font(.pa(15, .bold)).monospacedDigit().foregroundStyle(Theme.green)
             }
             Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
         }

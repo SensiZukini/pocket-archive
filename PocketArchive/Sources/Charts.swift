@@ -122,17 +122,17 @@ struct PriceHistoryView: View {
                 if let first = shown.first, let last = shown.last, !app.settings.hideValues {
                     let delta = last.cents - first.cents
                     Text("\(Money.format(cents: first.cents, currency: currency)) → \(Money.format(cents: last.cents, currency: currency)) (\(delta >= 0 ? "+" : "")\(Money.format(cents: delta, currency: currency))) over the range shown")
-                        .font(.system(size: 12, weight: .semibold)).foregroundStyle(delta >= 0 ? Theme.green : Theme.coral)
+                        .font(.pa(12, .semibold)).foregroundStyle(delta >= 0 ? Theme.green : Theme.coral)
                 }
             } else {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("Not enough history yet", systemImage: "chart.line.uptrend.xyaxis").font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text)
-                    Text(emptyText(count: all.count)).font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    Label("Not enough history yet", systemImage: "chart.line.uptrend.xyaxis").font(.pa(15, .bold)).foregroundStyle(Theme.text)
+                    Text(emptyText(count: all.count)).font(.pa(12)).foregroundStyle(Theme.secondary)
                 }
                 .padding(14).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Theme.deep, in: RoundedRectangle(cornerRadius: 14))
             }
-            Text(sourceNote).font(.system(size: 11)).foregroundStyle(Theme.secondary)
+            Text(sourceNote).font(.pa(11)).foregroundStyle(Theme.secondary)
         }
         .task(id: "\(variantKey)-\(provider)") { await loadServer() }
     }
@@ -197,13 +197,13 @@ struct CollectionValueChart: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Priced value").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    Text("Priced value").font(.pa(13)).foregroundStyle(Theme.secondary)
                     Text(app.settings.hideValues ? "••••" : (pts.last.map { Money.format(cents: $0.cents, currency: cur) } ?? "—"))
-                        .font(.system(size: 26, weight: .heavy)).monospacedDigit().foregroundStyle(Theme.text)
+                        .font(.pa(26, .heavy)).monospacedDigit().foregroundStyle(Theme.text)
                 }
                 Spacer()
                 if let last = pts.last?.s {
-                    Text("\(last.pricedLots) of \(last.totalLots) lots priced").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.secondary)
+                    Text("\(last.pricedLots) of \(last.totalLots) lots priced").font(.pa(12, .semibold)).foregroundStyle(Theme.secondary)
                 }
             }
             Segmented(items: ChartRange.allCases.map { ($0, $0.rawValue) }, selection: $range, compact: true)
@@ -216,10 +216,10 @@ struct CollectionValueChart: View {
                 .frame(height: 150)
             } else {
                 Text(app.settings.hideValues ? "Values are hidden in Settings." : "The chart fills in day by day: Pocket Archive records your collection's priced value once a day when you open the app. Nothing before your first snapshot is estimated.")
-                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
             }
             Text("Raw copies with a stored \(app.settings.currency == .usd ? "TCGplayer market" : "Cardmarket trend") price. Graded and unpriced copies (most Japanese cards) are excluded, not guessed.")
-                .font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                .font(.pa(11)).foregroundStyle(Theme.secondary)
         }
         .padding(16)
         .background(Theme.panel, in: RoundedRectangle(cornerRadius: 20))

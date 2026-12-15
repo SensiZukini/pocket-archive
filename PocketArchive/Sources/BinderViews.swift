@@ -10,7 +10,7 @@ struct BindersView: View {
             VStack(alignment: .leading, spacing: 12) {
                 TitlePill(title: "Binders", systemImage: "book.closed")
                 Text("Create binders from a set page, a Pokémon page or any list. Each binder keeps its own arrangement and language scope.")
-                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                 if binders.isEmpty {
                     EmptyState(icon: "book.closed", title: "No binders yet", message: "Open a set or Pokémon and tap Create binder.")
                 }
@@ -18,12 +18,12 @@ struct BindersView: View {
                     NavigationLink(value: Route.binder(b.uid)) {
                         let slots = b.slots
                         HStack(spacing: 12) {
-                            Image(systemName: "book.closed.fill").font(.system(size: 26)).foregroundStyle(Theme.accent)
+                            Image(systemName: "book.closed.fill").font(.pa(26)).foregroundStyle(Theme.accent)
                                 .frame(width: 50, height: 50).background(Theme.deep, in: RoundedRectangle(cornerRadius: 12))
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(b.name).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.text)
+                                Text(b.name).font(.pa(16, .bold)).foregroundStyle(Theme.text)
                                 Text("\(slots.filter { $0.ref != nil }.count) cards · \(Int(ceil(Double(slots.count) / Double(b.pocketsPerPage)))) pages · \(b.columns)×\(b.rows) · \(b.scope.label)")
-                                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                                    .font(.pa(12)).foregroundStyle(Theme.secondary)
                             }
                             Spacer()
                             Image(systemName: "chevron.right").foregroundStyle(Theme.secondary)
@@ -74,8 +74,8 @@ struct BinderDetailView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text(b.name).font(.system(size: 24, weight: .heavy)).foregroundStyle(Theme.text)
-                Text("\(owned)/\(total) owned · \(pages) pages · \(b.scope.label) · \(b.source)").font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                Text(b.name).font(.pa(24, .heavy)).foregroundStyle(Theme.text)
+                Text("\(owned)/\(total) owned · \(pages) pages · \(b.scope.label) · \(b.source)").font(.pa(13)).foregroundStyle(Theme.secondary)
                 ProgressLine(value: total == 0 ? 0 : Double(owned) / Double(total), gradient: [Theme.green, Theme.green])
 
                 HStack(spacing: 8) {
@@ -103,7 +103,7 @@ struct BinderDetailView: View {
                         if !undoStack.isEmpty { Button("Undo last change") { if let last = undoStack.popLast() { b.slotsJSON = last; try? ctx.save() } } }
                     } label: {
                         Label("Arrange", systemImage: "square.grid.3x3")
-                            .font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.text)
+                            .font(.pa(15, .semibold)).foregroundStyle(Theme.text)
                             .frame(maxWidth: .infinity, minHeight: 50)
                             .background(Theme.deep, in: RoundedRectangle(cornerRadius: 14))
                             .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border))
@@ -111,14 +111,14 @@ struct BinderDetailView: View {
                 }
 
                 Text(selected == nil ? "Tap a pocket to select it, then tap another pocket to swap them." : "Pocket \((selected ?? 0) + 1) selected — tap another pocket to swap, or use the buttons.")
-                    .font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                    .font(.pa(12)).foregroundStyle(Theme.secondary)
                 if let sel = selected {
                     HStack(spacing: 8) {
                         Button("Insert blank before") { mutate(b) { s in s.insert(BinderSlot(ref: nil), at: min(sel, s.count)) }; selected = nil }
                         Button("Clear pocket") { mutate(b) { s in if sel < s.count { s[sel] = BinderSlot(ref: nil) } }; selected = nil }
                         Button("Open card") { if sel < slots.count, let r = slots[sel].ref { app.open(r) } }
                     }
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.pa(13, .semibold))
                     .buttonStyle(.bordered)
                 }
 
@@ -130,7 +130,7 @@ struct BinderDetailView: View {
                             Button { page = p; overview = false } label: {
                                 VStack(spacing: 4) {
                                     pageGrid(b, slots: slots, page: p, own: own, mini: true)
-                                    Text("Page \(p + 1)").font(.system(size: 11)).foregroundStyle(Theme.secondary)
+                                    Text("Page \(p + 1)").font(.pa(11)).foregroundStyle(Theme.secondary)
                                 }
                             }.buttonStyle(.plain)
                         }
@@ -148,7 +148,7 @@ struct BinderDetailView: View {
                     HStack {
                         Button { page = max(0, page - 1) } label: { Image(systemName: "chevron.left") }.disabled(page == 0)
                         Spacer()
-                        Text("Page \(page + 1) of \(pages)").font(.system(size: 14, weight: .semibold)).monospacedDigit()
+                        Text("Page \(page + 1) of \(pages)").font(.pa(14, .semibold)).monospacedDigit()
                         Spacer()
                         Button { page = min(pages - 1, page + 1) } label: { Image(systemName: "chevron.right") }.disabled(page >= pages - 1)
                     }
@@ -201,11 +201,11 @@ struct BinderDetailView: View {
             if let r = slot?.ref {
                 CardImage(ref: r, dimmed: !isOwned)
                 if !mini && !isOwned {
-                    VStack { Spacer(); Text("Missing").font(.system(size: 9, weight: .bold)).padding(.horizontal, 4).background(Theme.deep.opacity(0.8), in: Capsule()) }
+                    VStack { Spacer(); Text("Missing").font(.pa(9, .bold)).padding(.horizontal, 4).background(Theme.deep.opacity(0.8), in: Capsule()) }
                         .foregroundStyle(Theme.text).padding(3)
                 }
             } else if !mini {
-                Text(slot == nil ? "" : "Blank").font(.system(size: 10)).foregroundStyle(Theme.secondary)
+                Text(slot == nil ? "" : "Blank").font(.pa(10)).foregroundStyle(Theme.secondary)
             }
         }
         .overlay(RoundedRectangle(cornerRadius: mini ? 2 : 6).stroke(selected == index && !mini ? Theme.blue : .clear, lineWidth: 3))
@@ -264,27 +264,27 @@ struct BinderChangePreview: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text(change.title).font(.system(size: 22, weight: .heavy)).foregroundStyle(Theme.text)
+                    Text(change.title).font(.pa(22, .heavy)).foregroundStyle(Theme.text)
                     Panel {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("\(moved.count) pockets change").font(.system(size: 16, weight: .bold)).foregroundStyle(moved.isEmpty ? Theme.green : Theme.accent)
-                            Text("Pages: \(pagesBefore) → \(pagesAfter)").font(.system(size: 14)).foregroundStyle(Theme.text)
+                            Text("\(moved.count) pockets change").font(.pa(16, .bold)).foregroundStyle(moved.isEmpty ? Theme.green : Theme.accent)
+                            Text("Pages: \(pagesBefore) → \(pagesAfter)").font(.pa(14)).foregroundStyle(Theme.text)
                             if !touchedPages.isEmpty {
                                 Text("Pages to re-sleeve: \(touchedPages.prefix(30).map(String.init).joined(separator: ", "))\(touchedPages.count > 30 ? "…" : "")")
-                                    .font(.system(size: 13)).foregroundStyle(Theme.secondary)
+                                    .font(.pa(13)).foregroundStyle(Theme.secondary)
                             }
-                            Text("You can undo this from Arrange afterwards.").font(.system(size: 12)).foregroundStyle(Theme.secondary)
+                            Text("You can undo this from Arrange afterwards.").font(.pa(12)).foregroundStyle(Theme.secondary)
                         }
                     }
                     ForEach(moved.prefix(40), id: \.self) { i in
                         HStack {
-                            Text("Pocket \(i + 1) (p.\(i / per + 1))").font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.secondary).frame(width: 110, alignment: .leading)
-                            Text(i < change.before.count ? (change.before[i].ref?.name ?? "empty") : "—").font(.system(size: 13)).foregroundStyle(Theme.secondary).lineLimit(1)
-                            Image(systemName: "arrow.right").font(.system(size: 11)).foregroundStyle(Theme.secondary)
-                            Text(i < change.after.count ? (change.after[i].ref?.name ?? "empty") : "removed").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
+                            Text("Pocket \(i + 1) (p.\(i / per + 1))").font(.pa(12, .semibold)).foregroundStyle(Theme.secondary).frame(width: 110, alignment: .leading)
+                            Text(i < change.before.count ? (change.before[i].ref?.name ?? "empty") : "—").font(.pa(13)).foregroundStyle(Theme.secondary).lineLimit(1)
+                            Image(systemName: "arrow.right").font(.pa(11)).foregroundStyle(Theme.secondary)
+                            Text(i < change.after.count ? (change.after[i].ref?.name ?? "empty") : "removed").font(.pa(13, .semibold)).foregroundStyle(Theme.text).lineLimit(1)
                         }
                     }
-                    if moved.count > 40 { Text("and \(moved.count - 40) more").font(.system(size: 12)).foregroundStyle(Theme.secondary) }
+                    if moved.count > 40 { Text("and \(moved.count - 40) more").font(.pa(12)).foregroundStyle(Theme.secondary) }
                 }
                 .padding(16)
             }
