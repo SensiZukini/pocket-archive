@@ -37,3 +37,24 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: "YES"
         INFOPLIST_KEY_UIFileSharingEnabled: "YES"
+  PocketArchiveUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: PocketArchiveUITests
+    dependencies:
+      - target: PocketArchive
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        PRODUCT_BUNDLE_IDENTIFIER: app.pocketarchive.ios.uitests
+        TEST_TARGET_NAME: PocketArchive
+schemes:
+  PocketArchive:
+    build:
+      targets:
+        PocketArchive: all
+        PocketArchiveUITests: [test]
+    test:
+      targets:
+        - PocketArchiveUITests

@@ -1,0 +1,55 @@
+name: Simulator screenshots
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: Name for this screenshot set (e.g. before, after)
+        required: false
+        default: review
+  push:
+    branches: [main]
+    paths: ["PocketArchive/**", "PocketArchiveUITests/**", "PocketArchiveTests/**", "project.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: ui-screenshots
+  cancel-in-progress: true
+jobs:
+  screenshots:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+      - name: Generate project
+        run: brew install xcodegen && xcodegen generate
+      - name: Pick simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 16')];print(c[0]['udid'])")
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+      - name: Run tests and screenshot tour
+        env:
+          TEST_RUNNER_SCREENSHOT_DIR: ${{ github.workspace }}/screenshots
+        run: |
+          set -o pipefail
+          mkdir -p screenshots output
+          xcodebuild test -project PocketArchive.xcodeproj -scheme PocketArchive \
+            -destination "id=${{ steps.sim.outputs.udid }}" -resultBundlePath output/tests.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee output/test.log | grep -E "error:|Test Case|Executed|TEST (SUCCEEDED|FAILED)" || true
+          grep -q "TEST SUCCEEDED" output/test.log || echo "::warning::Some tests failed; see test.log"
+          ls screenshots
+      - name: Report compiler errors
+        if: failure()
+        run: grep -E "^/.*error:" output/test.log | sort -u | head -40 | while IFS= read -r l; do echo "::error::${l#$GITHUB_WORKSPACE/}"; done
+      - name: Publish screenshots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd screenshots 2>/dev/null && zip -q ../output/screenshots.zip *.png; cd ..
+          FILES="output/test.log"
+          [ -f output/screenshots.zip ] && FILES="$FILES output/screenshots.zip"
+          gh release create "screens-${{ github.run_number }}" $FILES --target "${{ github.sha }}" --prerelease \
+            --title "Screenshots ${{ github.run_number }} (${{ inputs.label || 'push' }})" --notes "Simulator screenshots and test log for ${{ github.sha }}."
