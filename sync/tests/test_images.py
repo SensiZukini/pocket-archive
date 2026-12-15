@@ -39,7 +39,9 @@ class UrlTests(unittest.TestCase):
         self.assertEqual(asset_url("https://assets.tcgdex.net/univ/base/base1/symbol.webp"), "https://assets.tcgdex.net/univ/base/base1/symbol.webp")
     def test_strip_and_candidates(self):
         self.assertEqual(strip_to_base(CDN + "/high.png"), CDN)
-        self.assertEqual(tcgdex_cdn_candidates("ja", "SM", "SM9a", "010"), ["https://assets.tcgdex.net/ja/SM/SM9a/010", "https://assets.tcgdex.net/ja/sm/SM9a/010"])
+        self.assertEqual(tcgdex_cdn_candidates("ja", "SM", "SM9a", "010")[:2], ["https://assets.tcgdex.net/ja/SM/SM9a/010", "https://assets.tcgdex.net/ja/SM/SM9a/10"])
+        self.assertIn("https://assets.tcgdex.net/en/ex/ex5.5/001", tcgdex_cdn_candidates("en", "ex", "ex5.5", "1"))
+        self.assertEqual(tcgdex_cdn_candidates("en", "sv", "svp", "SVP-1"), ["https://assets.tcgdex.net/en/sv/svp/SVP-1"])
     def test_empty(self):
         self.assertIsNone(card_image_url(None)); self.assertIsNone(card_image_url("")); self.assertIsNone(asset_url(None))
 

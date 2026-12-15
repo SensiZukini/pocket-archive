@@ -4,7 +4,7 @@
 |---|---|---|---|
 | English catalog (series, sets, cards) | TCGdex v2 `/en` | **Live** | Open data. 21,439 physical cards; 2,480 TCG Pocket cards excluded by series `tcgp`. |
 | Japanese catalog | TCGdex v2 `/ja` | **Live** | 13,361 cards across 204 sets, all physical. |
-| Card images, English | TCGdex assets; pokemon-tcg-data (images.pokemontcg.io) | **Live, 96.4%** | 20,675 of 21,439 physical cards have a byte-validated image: 19,806 TCGdex, 61 TCGdex files the API omits, 808 identity-matched fallbacks. 764 unresolved, each listed with its cause in `docs/reports/image_unresolved_en.csv`. Pipeline and terms: `docs/IMAGES.md`. |
+| Card images, English | TCGdex assets; pokemon-tcg-data (images.pokemontcg.io) | **Live, 96.5%** | 20,680 of 21,439 physical cards have a byte-validated image: 19,806 TCGdex, 66 TCGdex files the API omits, 808 identity-matched fallbacks. 759 unresolved (27 of them only on Scrydex, a host not yet permitted), each listed with its cause in `docs/reports/image_unresolved_en.csv`. Pipeline and terms: `docs/IMAGES.md`. |
 | Card images, Japanese | TCGdex assets; official site as reference link | **Partial, 56.8%** | 7,583 of 13,361 have a byte-validated image (4,010 listed by TCGdex, 3,573 TCGdex files the API omits). 5,778 unresolved: no permitted source (`image_unresolved_ja.csv`). 9,745 cards link to their official pokemon-card.com page (link only; the site does not permit image reuse). |
 | Editions / finishes / stamps | TCGdex `variants_detailed` | **Live** | Variant rows only where the source lists them. Older cards fall back to legacy flags. |
 | English market prices (USD) | TCGplayer aggregates via TCGdex | **Live** | Aggregate quotes (market, low, mid, high), per variant. They are not individual sales. |

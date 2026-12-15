@@ -1,26 +1,26 @@
 # Image coverage report
 
-Generated 2026-12-15T21:58:45Z by `python -m pa_sync image-repair`. Every number below comes from fetching the exact URL the app loads and validating its bytes.
+Generated 2026-12-15T22:32:39Z by `python -m pa_sync image-repair`. Every number below comes from fetching the exact URL the app loads and validating its bytes.
 
 ## English
 
 | | count |
 |---|---:|
 | Eligible physical cards | 21439 |
-| Validated image | 20675 (96.44%) |
-| Unresolved | 764 |
+| Validated image | 20680 (96.46%) |
+| Unresolved | 759 |
 | Suspected placeholder / wrong art | 0 |
 | Excluded non-physical (TCG Pocket) | 2480 |
 
-Before this repair: 20619 of 21439 cards had an image URL (19810 listed by TCGdex, 809 English fallbacks), 820 had none; the listed URLs were not byte-validated before this repair. After: 20675 validated (+56), 764 unresolved.
+Before this repair: 20619 of 21439 cards had an image URL (19810 listed by TCGdex, 809 English fallbacks), 820 had none; the listed URLs were not byte-validated before this repair. After: 20680 validated (+61), 759 unresolved.
 
-By source: pokemontcg 808, tcgdex 19806, tcgdex-cdn 61
+By source: pokemontcg 808, tcgdex 19806, tcgdex-cdn 66
 
-Repairs by category: A 63
+Repairs by category: A 68
 
-Unresolved by issue: listed_missing 3, no_source 761
+Unresolved by issue: fallback_host_not_permitted 27, listed_missing 3, no_source 729
 
-Variants: 34883 on cards with a validated image; 9180 are the card's only listed variant (the image is that printing); 25703 share one image across editions/finishes and are labelled "Base-printing image; finish not shown".
+Variants: 34888 on cards with a validated image; 9185 are the card's only listed variant (the image is that printing); 25703 share one image across editions/finishes and are labelled "Base-printing image; finish not shown".
 
 Edition stamp check (cards that list a 1st Edition variant): {'1st-edition': 937, 'no-1st-edition-stamp': 2}. 1239 Unlimited/other variants share a 1st Edition image; the app says so on those cards.
 
@@ -59,7 +59,6 @@ Sets with gaps (top 40 of 68; full list in `image_coverage.json`, every card in 
 | tk-dp-l DP trainer Kit (Lucario) | tk | 11 | 11 | 0 | 0 |
 | ecard2 Aquapolis | ecard | 186 | 8 | 0 | 32 |
 | xya Yellow A Alternate | xy | 6 | 6 | 0 | 0 |
-| ex5.5 Poké Card Creator Pack | ex | 5 | 5 | 0 | 0 |
 | 30th 30th Celebration | me | 161 | 3 | 0 | 0 |
 | swshp SWSH Black Star Promos | swsh | 307 | 3 | 0 | 19 |
 | xyp XY Black Star Promos | xy | 216 | 3 | 0 | 0 |
@@ -68,6 +67,7 @@ Sets with gaps (top 40 of 68; full list in `image_coverage.json`, every card in 
 | 2011bw McDonald's Collection 2011 | mc | 12 | 0 | 0 | 12 |
 | 2012bw McDonald's Collection 2012 | mc | 12 | 0 | 0 | 12 |
 | 2016xy McDonald's Collection 2016 | mc | 12 | 0 | 0 | 12 |
+| 2019sm McDonald's Collection 2019 | mc | 12 | 0 | 0 | 12 |
 
 ## Japanese
 

@@ -46,8 +46,13 @@ def tcgdex_cdn_candidates(lang: str, serie: str, set_id: str, local_id: str) -> 
     """Bases to probe when the API record has no `image`. TCGdex stores assets at
     assets.tcgdex.net/{lang}/{serie}/{set}/{localId}; the serie segment is sometimes lowercase."""
     out = []
+    # Same card number written differently ("1" vs "001", e.g. en/ex5.5): identity is unchanged.
+    ids = [local_id]
+    if local_id.isdigit():
+        ids += [local_id.zfill(3), local_id.lstrip("0") or "0"]
     for s in (serie, serie.lower()):
-        b = f"https://assets.tcgdex.net/{lang}/{s}/{set_id}/{local_id}"
-        if b not in out:
-            out.append(b)
+        for l in ids:
+            b = f"https://assets.tcgdex.net/{lang}/{s}/{set_id}/{l}"
+            if b not in out:
+                out.append(b)
     return out

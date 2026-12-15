@@ -80,36 +80,36 @@ en/2024sv-9,2024sv,McDonald's Collection 2024,9,Umbreon,unresolved,no_source,C,n
 en/30th-B,30th,30th Celebration,B,Mew,unresolved,listed_missing,C,HTTP 404
 en/30th-G,30th,30th Celebration,G,Mew,unresolved,listed_missing,C,HTTP 404
 en/30th-R,30th,30th Celebration,R,Mew,unresolved,listed_missing,C,HTTP 404
-en/30th-c-001,30th-c,30th Classic Collection,001,Charizard,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-002,30th-c,30th Classic Collection,002,Delcatty,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-003,30th-c,30th Classic Collection,003,Metagross,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-004,30th-c,30th Classic Collection,004,Genesect EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-005,30th-c,30th Classic Collection,005,Misty,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-006,30th-c,30th Classic Collection,006,Dark Tyranitar,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-007,30th-c,30th Classic Collection,007,Sneasel,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-008,30th-c,30th Classic Collection,008,Pikachu & Zekrom GX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-009,30th-c,30th Classic Collection,009,Greninja BREAK,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-010,30th-c,30th Classic Collection,010,Uxie,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-011,30th-c,30th Classic Collection,011,Crobat G,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-012,30th-c,30th Classic Collection,012,Raikou,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-013,30th-c,30th Classic Collection,013,Buzzwole GX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-014,30th-c,30th Classic Collection,014,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-015,30th-c,30th Classic Collection,015,Erika's Jigglypuff,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-016,30th-c,30th Classic Collection,016,Rayquaza EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-017,30th-c,30th Classic Collection,017,Solgaleo GX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-018,30th-c,30th Classic Collection,018,Gengar,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-001,30th-c,30th Classic Collection,001,Charizard,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-002,30th-c,30th Classic Collection,002,Delcatty,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-003,30th-c,30th Classic Collection,003,Metagross,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-004,30th-c,30th Classic Collection,004,Genesect EX,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-005,30th-c,30th Classic Collection,005,Misty,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-006,30th-c,30th Classic Collection,006,Dark Tyranitar,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-007,30th-c,30th Classic Collection,007,Sneasel,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-008,30th-c,30th Classic Collection,008,Pikachu & Zekrom GX,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-009,30th-c,30th Classic Collection,009,Greninja BREAK,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-010,30th-c,30th Classic Collection,010,Uxie,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-011,30th-c,30th Classic Collection,011,Crobat G,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-012,30th-c,30th Classic Collection,012,Raikou,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-013,30th-c,30th Classic Collection,013,Buzzwole GX,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-014,30th-c,30th Classic Collection,014,Pikachu,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-015,30th-c,30th Classic Collection,015,Erika's Jigglypuff,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-016,30th-c,30th Classic Collection,016,Rayquaza EX,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-017,30th-c,30th Classic Collection,017,Solgaleo GX,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-018,30th-c,30th Classic Collection,018,Gengar,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
 en/30th-c-019,30th-c,30th Classic Collection,019,Darkrai & Cresselia LEGEND,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
 en/30th-c-020,30th-c,30th Classic Collection,020,Darkrai & Cresselia LEGEND,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-021,30th-c,30th Classic Collection,021,N,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-021,30th-c,30th Classic Collection,021,N,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
 en/30th-c-022,30th-c,30th Classic Collection,022,Palkia,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-023,30th-c,30th Classic Collection,023,M Gardevoir EX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-024,30th-c,30th Classic Collection,024,Shining Celebi,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-025,30th-c,30th Classic Collection,025,Scizor ex,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-026,30th-c,30th Classic Collection,026,Mew VMAX,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-027,30th-c,30th Classic Collection,027,Arceus VSTAR,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-028,30th-c,30th Classic Collection,028,Zacian V,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-029,30th-c,30th Classic Collection,029,Lugia,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/30th-c-030,30th-c,30th Classic Collection,030,Magikarp,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
+en/30th-c-023,30th-c,30th Classic Collection,023,M Gardevoir EX,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-024,30th-c,30th Classic Collection,024,Shining Celebi,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-025,30th-c,30th Classic Collection,025,Scizor ex,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-026,30th-c,30th Classic Collection,026,Mew VMAX,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-027,30th-c,30th Classic Collection,027,Arceus VSTAR,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-028,30th-c,30th Classic Collection,028,Zacian V,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-029,30th-c,30th Classic Collection,029,Lugia,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
+en/30th-c-030,30th-c,30th Classic Collection,030,Magikarp,unresolved,fallback_host_not_permitted,C,"pokemon-tcg-data matches by set, number and name, but the image is on images.scrydex.com"
 en/ecard2-103a,ecard2,Aquapolis,103a,Porygon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
 en/ecard2-103b,ecard2,Aquapolis,103b,Porygon,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
 en/ecard2-50a,ecard2,Aquapolis,50a,Golduck,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
@@ -118,11 +118,6 @@ en/ecard2-74a,ecard2,Aquapolis,74a,Drowzee,unresolved,no_source,C,no image at TC
 en/ecard2-74b,ecard2,Aquapolis,74b,Drowzee,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
 en/ecard2-95a,ecard2,Aquapolis,95a,Mr. Mime,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
 en/ecard2-95b,ecard2,Aquapolis,95b,Mr. Mime,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/ex5.5-1,ex5.5,Poké Card Creator Pack,1,Treecko,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/ex5.5-2,ex5.5,Poké Card Creator Pack,2,Wurmple,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/ex5.5-3,ex5.5,Poké Card Creator Pack,3,Torchic,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/ex5.5-4,ex5.5,Poké Card Creator Pack,4,Mudkip,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
-en/ex5.5-5,ex5.5,Poké Card Creator Pack,5,Pikachu,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
 en/exu-!,exu,Unseen Forces Unown Collection,!,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
 en/exu-%3F,exu,Unseen Forces Unown Collection,%3F,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data
 en/exu-A,exu,Unseen Forces Unown Collection,A,Unown,unresolved,no_source,C,no image at TCGdex (API or CDN); no same set+number+name record in pokemon-tcg-data

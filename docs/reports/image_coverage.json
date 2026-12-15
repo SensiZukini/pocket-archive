@@ -1,27 +1,28 @@
 {
- "generated": "2026-12-15T21:58:45Z",
+ "generated": "2026-12-15T22:32:39Z",
  "langs": {
   "en": {
    "eligible_cards": 21439,
-   "validated": 20675,
-   "unresolved": 764,
+   "validated": 20680,
+   "unresolved": 759,
    "suspect": 0,
-   "coverage_pct": 96.44,
+   "coverage_pct": 96.46,
    "by_source": {
     "pokemontcg": 808,
     "tcgdex": 19806,
-    "tcgdex-cdn": 61
+    "tcgdex-cdn": 66
    },
    "repairs_by_category": {
-    "A": 63
+    "A": 68
    },
    "unresolved_by_issue": {
-    "no_source": 761,
-    "listed_missing": 3
+    "no_source": 729,
+    "listed_missing": 3,
+    "fallback_host_not_permitted": 27
    },
    "variants": {
-    "total": 34883,
-    "exact_image": 9180,
+    "total": 34888,
+    "exact_image": 9185,
     "base_reference": 25703
    },
    "edition_stamp": {
@@ -352,16 +353,6 @@
      "unresolved": 6
     },
     {
-     "id": "ex5.5",
-     "name": "Poké Card Creator Pack",
-     "serie": "ex",
-     "cards": 5,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 5
-    },
-    {
      "id": "30th",
      "name": "30th Celebration",
      "serie": "me",
@@ -529,6 +520,16 @@
      "tcgdex": 150,
      "repaired": 0,
      "fallback": 32,
+     "unresolved": 0
+    },
+    {
+     "id": "ex5.5",
+     "name": "Poké Card Creator Pack",
+     "serie": "ex",
+     "cards": 5,
+     "tcgdex": 0,
+     "repaired": 5,
+     "fallback": 0,
      "unresolved": 0
     },
     {

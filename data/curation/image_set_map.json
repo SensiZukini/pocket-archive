@@ -15,9 +15,12 @@
       "ptcg": "cel25c",
       "match": "name_unique",
       "why": "Celebrations Classic Collection: TCGdex CC001.. vs ptcg original numbers"
+    },
+    "30th-c": {
+      "ptcg": "me55c",
+      "match": "name_unique",
+      "why": "Same 30 cards in the same order (TCGdex 001-030 vs original numbers); verified name by name 2026-12-15. Images are on images.scrydex.com, which is not a permitted host, so these stay unresolved with that reason until its terms are accepted."
     }
   },
-  "_rejected": {
-    "30th-c": "TCGdex '30th Classic Collection' card list (Charizard, Delcatty, Metagross, Genesect EX...) does not match pokemon-tcg-data me55c (Pikachu, Charizard, Misty...); left unresolved rather than guessed"
-  }
+  "_rejected": {}
 }
