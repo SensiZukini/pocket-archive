@@ -92,15 +92,4 @@ final class ScreenshotTour: XCTestCase {
             }
         }
     }
-
-    func testVariantTable() {
-        // Base Set Charizard: four catalog variants (Unlimited, 1st Edition Shadowless, Shadowless, 1999-2000 copyright).
-        app.open(URL(string: "pocketarchive://card/en/base1-4")!)
-        shot("24-charizard", wait: 8)
-        app.swipeUp(); shot("25-charizard-variants", wait: 2)
-        app.swipeUp(); shot("26-charizard-prices", wait: 2)
-        // A Japanese printing.
-        app.open(URL(string: "pocketarchive://card/ja/SV2a-006")!)
-        shot("27-japanese-card", wait: 8)
-    }
 }

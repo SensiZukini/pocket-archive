@@ -151,12 +151,17 @@ struct CardDetailContent: View {
         Task { try? await Task.sleep(nanoseconds: 1_600_000_000); withAnimation(Theme.anim()) { toast = nil } }
     }
 
+    private var loadedSetName: String? {
+        if case .loaded(let d) = state { return d.set?.name }
+        return nil
+    }
+
     private var breadcrumb: some View {
         HStack(spacing: 8) {
             Text(ref.lang.short).font(.pa(11, .heavy))
                 .padding(.horizontal, 6).padding(.vertical, 2).background(Theme.selected, in: Capsule())
             NavigationLink(value: Route.set(ref.lang, ref.setId)) {
-                Text(ref.setName ?? ref.setId).font(.pa(14, .semibold)).lineLimit(1)
+                Text(loadedSetName ?? ref.setName ?? ref.setId).font(.pa(14, .semibold)).lineLimit(1)
             }
             Text("·")
             Text("No. \(ref.localId)").font(.pa(14)).monospacedDigit()
