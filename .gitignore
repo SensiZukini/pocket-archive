@@ -4,3 +4,4 @@ DerivedData/
 output/
 Payload/
 .DS_Store
+dist/
