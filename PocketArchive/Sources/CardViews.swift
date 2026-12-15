@@ -38,6 +38,7 @@ struct CardImage: View {
                     }
                 } else {
                     placeholder(icon: "photo", text: key?.hasPrefix("ja/") == true ? "No image source yet" : "No image for this printing")
+                        .accessibilityLabel(ImageResolver.provenance(key: key, base: base))
                 }
             }
             .saturation(dimmed ? 0 : 1)
