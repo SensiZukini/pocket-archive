@@ -1,0 +1,44 @@
+name: Catalog sync
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate and roll back instead of publishing
+        type: boolean
+        default: false
+      langs:
+        description: Languages
+        default: en,ja
+      sets:
+        description: Optional comma-separated set ids (targeted repair)
+        default: ''
+      max_requests:
+        description: Request budget
+        default: '4000'
+permissions:
+  contents: read
+concurrency:
+  group: catalog-sync.yml
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r sync/requirements.txt
+      - name: Run
+        working-directory: sync
+        env:
+          LANGS: ${{ inputs.langs || 'en,ja' }}
+          SETS: ${{ inputs.sets }}
+          MAXREQ: ${{ inputs.max_requests || '4000' }}
+          DRY: ${{ inputs.dry_run }}
+        run: python -m pa_sync catalog-sync --details --langs "$LANGS" --sets "$SETS" --max-requests "$MAXREQ" $([ "$DRY" = true ] && echo --dry-run)

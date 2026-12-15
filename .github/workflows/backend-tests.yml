@@ -1,0 +1,32 @@
+name: Backend tests
+on:
+  push:
+    paths: ['supabase/**', 'sync/**', 'data/**', '.github/workflows/backend-tests.yml']
+  pull_request:
+    paths: ['supabase/**', 'sync/**', 'data/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: pgtest
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r sync/requirements.txt
+      - name: Unit tests (policy, variants, image checks, log scrubbing)
+        run: python -m unittest discover -s sync/tests -v
+      - name: Two-user isolation + catalog policy (RLS)
+        env:
+          PGURL: dbname=postgres user=postgres password=pgtest host=127.0.0.1
+        run: python supabase/tests/test_isolation.py

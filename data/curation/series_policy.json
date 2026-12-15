@@ -1,0 +1,50 @@
+{
+  "_doc": "Explicit classification of TCGdex series ids. Digital-only products are excluded from every reader-facing surface. Unknown series are quarantined (needs_review) until listed here.",
+  "en": {
+    "digital": {
+      "tcgp": "Pokémon TCG Pocket — digital-only mobile game (TCGdex series 'tcgp')"
+    },
+    "physical": [
+      "misc",
+      "base",
+      "gym",
+      "neo",
+      "lc",
+      "ecard",
+      "ex",
+      "pop",
+      "tk",
+      "dp",
+      "pl",
+      "hgss",
+      "col",
+      "bw",
+      "mc",
+      "xy",
+      "sm",
+      "swsh",
+      "sv",
+      "me"
+    ]
+  },
+  "ja": {
+    "digital": {},
+    "physical": [
+      "PMCG",
+      "neo",
+      "VS",
+      "web",
+      "e",
+      "ADV",
+      "PCG",
+      "L",
+      "BW",
+      "XY",
+      "XYb",
+      "SM",
+      "S",
+      "M",
+      "SV"
+    ]
+  }
+}

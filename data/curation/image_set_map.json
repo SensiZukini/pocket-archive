@@ -1,0 +1,23 @@
+{
+  "_doc": "Curated TCGdex set -> pokemon-tcg-data set pairs for the English image fallback. 'match' is number_name (number AND normalised name must agree) or name_unique (name must be unique in the paired set; used where numbering schemes differ). Sets not listed are paired automatically only by identical set name or a unique identical release date.",
+  "sets": {
+    "svp": {
+      "ptcg": "svp",
+      "match": "number_name",
+      "why": "TCGdex 'SVP Black Star Promos' = ptcg 'Scarlet & Violet Black Star Promos'; numbers normalised (085 -> 85)"
+    },
+    "sve": {
+      "ptcg": "sve",
+      "match": "number_name",
+      "why": "Scarlet & Violet Energies"
+    },
+    "cel25cc": {
+      "ptcg": "cel25c",
+      "match": "name_unique",
+      "why": "Celebrations Classic Collection: TCGdex CC001.. vs ptcg original numbers"
+    }
+  },
+  "_rejected": {
+    "30th-c": "TCGdex '30th Classic Collection' card list (Charizard, Delcatty, Metagross, Genesect EX...) does not match pokemon-tcg-data me55c (Pikachu, Charizard, Misty...); left unresolved rather than guessed"
+  }
+}
