@@ -268,7 +268,7 @@ extension CardDetail {
         return Int((value * 100).rounded())
     }
 
-    var setId: String { set?.id ?? CardBrief.setId(fromCardId: id, localId: localId) }
+    var setId: String { self.set?.id ?? CardBrief.setId(fromCardId: id, localId: localId) }
 }
 
 extension CardBrief {
