@@ -26,6 +26,10 @@ jobs:
       - run: pip install -r sync/requirements.txt
       - name: Unit tests (policy, variants, image checks, log scrubbing)
         run: python -m unittest discover -s sync/tests -v
+      - name: Job acceptance tests (fixture provider, test clock; docs/ACCEPTANCE.md)
+        env:
+          PGURL: dbname=postgres user=postgres password=pgtest host=127.0.0.1
+        run: python -W ignore sync/tests/test_acceptance.py
       - name: Two-user isolation + catalog policy (RLS)
         env:
           PGURL: dbname=postgres user=postgres password=pgtest host=127.0.0.1

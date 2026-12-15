@@ -106,6 +106,7 @@ struct DataStatusView: View {
     @State private var sources: [[String: Any]] = []
     @State private var error: String?
     @State private var loading = false
+    @State private var cacheBytes: Int64 = 0
 
     var body: some View {
         ScrollView {
@@ -116,7 +117,7 @@ struct DataStatusView: View {
                 Panel {
                     VStack(alignment: .leading, spacing: 8) {
                         kv("Catalog source", "TCGdex v2 (live, cached on device)")
-                        kv("Catalog cache", ByteCountFormatter.string(fromByteCount: CatalogAPI.shared.cacheSize(), countStyle: .file))
+                        kv("Catalog cache", ByteCountFormatter.string(fromByteCount: cacheBytes, countStyle: .file))
                         kv("Price source", app.settings.currency == .usd ? "TCGplayer market (via TCGdex)" : "Cardmarket trend (via TCGdex)")
                         kv("Price points recorded here", "\(observations.count)")
                         kv("Newest price point", observations.first.map { $0.retrievedAt.formatted(date: .abbreviated, time: .shortened) } ?? "None yet")
@@ -176,6 +177,7 @@ struct DataStatusView: View {
     }
 
     private func load() async {
+        cacheBytes = await CatalogAPI.shared.cacheSize()
         guard SupabaseConfig.isConfigured else { return }
         loading = true; defer { loading = false }
         do {
@@ -386,7 +388,7 @@ struct UpgradesView: View {
     var body: some View {
         let snap = Dictionary(snapshots.map { ($0.cardKey, $0) }, uniquingKeysWith: { a, _ in a })
         let wanted = holdings.filter { $0.upgradeWanted && !$0.disposed }
-        let candidates = holdings.filter { !$0.upgradeWanted && !$0.disposed && [.lp, .mp, .hp, .damaged].contains($0.condition) }
+        let candidates = holdings.filter { !$0.upgradeWanted && !$0.disposed && [Condition.lp, .mp, .hp, .damaged].contains($0.condition) }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Copies you want to replace with a better one.").font(.system(size: 13)).foregroundStyle(Theme.secondary)
@@ -425,6 +427,8 @@ struct UpgradesView: View {
 
 // MARK: - Missing-card planner
 
+struct StartedSet: Hashable { let key: String; let name: String; let count: Int }
+
 struct MissingCardPlannerView: View {
     @Environment(AppState.self) private var app
     @Environment(\.modelContext) private var ctx
@@ -439,7 +443,7 @@ struct MissingCardPlannerView: View {
         let own = Ownership(holdings)
         let owned = snapshots.filter { own.owns($0.cardKey) }
         let started = Dictionary(grouping: owned, by: { "\($0.langRaw)|\($0.setId)" })
-            .map { (key: $0.key, name: $0.value.first?.setName ?? $0.key, count: $0.value.count) }
+            .map { StartedSet(key: $0.key, name: $0.value.first?.setName ?? $0.key, count: $0.value.count) }
             .sorted { $0.count > $1.count }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {

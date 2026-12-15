@@ -266,7 +266,7 @@ final class AccountManager {
         return dir.appendingPathComponent("PocketArchive.store")
     }
 
-    static func accountDirectory(_ account: String) -> URL {
+    nonisolated static func accountDirectory(_ account: String) -> URL {
         let dir = URL.applicationSupportDirectory.appendingPathComponent(account == AccountID.guest ? "Guest" : "Accounts/\(account)", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir

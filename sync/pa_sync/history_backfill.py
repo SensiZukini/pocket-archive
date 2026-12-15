@@ -5,6 +5,7 @@ history begins on the day Pocket Archive first retrieved a quote.
 """
 from __future__ import annotations
 import argparse
+import os
 from .common import connect, job_run, log, set_health, setup_required_exit, db_url
 
 def main(argv=None):
@@ -16,6 +17,7 @@ def main(argv=None):
     conn = connect()
     with job_run(conn, "history-backfill", "price_observations", f"{a.days} days", a.dry_run) as run:
         if run is None: return
+        today = os.environ.get("PA_TODAY") or None  # controlled test clock only
         with conn.cursor() as cur:
             cur.execute("""
               with series as (
@@ -24,7 +26,7 @@ def main(argv=None):
                 from price_observations o where o.status='valid' group by 1,2,3,4,5),
               days as (
                 select s.*, d::date as day from series s,
-                  generate_series(greatest(s.first_day, current_date - %s), current_date, interval '1 day') d),
+                  generate_series(greatest(s.first_day, coalesce(%s::date, current_date) - %s), coalesce(%s::date, current_date), interval '1 day') d),
               pick as (
                 select d.*, o.id as oid, o.amount_minor, o.source_updated_at,
                        row_number() over (partition by d.variant_id, d.provider, d.quote_type, d.condition_context, d.day
@@ -37,7 +39,7 @@ def main(argv=None):
               select variant_id, provider, quote_type, condition_context, day, currency, amount_minor, oid, source_updated_at,
                      (source_updated_at at time zone 'utc')::date <> day
               from pick where rn = 1
-              on conflict (variant_id, provider, quote_type, condition_context, day) do nothing""", (a.days,))
+              on conflict (variant_id, provider, quote_type, condition_context, day) do nothing""", (today, a.days, today))
             run.updated = cur.rowcount
         if a.dry_run: conn.rollback()
         else: conn.commit()

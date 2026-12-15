@@ -22,8 +22,13 @@ def pick_cards(conn, limit: int) -> list[str]:
           limit %s""", (limit,))
         return [r[0] for r in cur.fetchall()]
 
+def clock_today() -> str | None:
+    """Controlled test clock (acceptance test 17). Never set in scheduled workflows."""
+    return os.environ.get("PA_TODAY") or None
+
 def ingest_card(cur, card_id: str, detail: dict, run) -> int:
     inserted = 0
+    today = clock_today()
     for v in variants_from_card(detail):
         vid = f"{card_id}#{v['variant_key']}"
         cur.execute("select 1 from card_variants where id=%s", (vid,))
@@ -35,7 +40,7 @@ def ingest_card(cur, card_id: str, detail: dict, run) -> int:
                          v["source"], v["tcgplayer_product_id"], v["cardmarket_product_id"]))
         shared = sum(1 for o in variants_from_card(detail) if o["cardmarket_product_id"] and o["cardmarket_product_id"] == v["cardmarket_product_id"]) > 1
         for p in price_points(v["pricing"]):
-            if p["amount_minor"] is not None and p["amount_minor"] < 0:
+            if p["amount_minor"] is None or p["amount_minor"] < 0:
                 run.skipped += 1; continue
             # Provider timestamps jitter by milliseconds between replicas: treat an unchanged amount whose
             # update time is within an hour of the latest stored one as the same observation.
@@ -50,20 +55,20 @@ def ingest_card(cur, card_id: str, detail: dict, run) -> int:
                     continue
             prov = {"via": "tcgdex", "variant_source": v["source"], "shared_cardmarket_product": shared and p["provider"] == "cardmarket"}
             cur.execute("""insert into price_observations (variant_id, provider, quote_type, currency, amount_minor, source_product_id,
-                             source_updated_at, provenance) values (%s,%s,%s,%s,%s,%s,%s,%s)
+                             source_updated_at, provenance, retrieved_at) values (%s,%s,%s,%s,%s,%s,%s,%s,coalesce(%s::timestamptz, now()))
                            on conflict (variant_id, provider, quote_type, condition_context, source_updated_at)
                            do update set last_checked_at = now() returning (xmax = 0), id""",
                         (vid, p["provider"], p["quote_type"], p["currency"], p["amount_minor"], p["source_product_id"] or None,
-                         p["source_updated_at"], json.dumps(prov)))
+                         p["source_updated_at"], json.dumps(prov), today))
             new, oid = cur.fetchone()
             if new: inserted += 1
             cur.execute("""insert into price_daily_snapshots (variant_id, provider, quote_type, day, currency, amount_minor, observation_id,
-                             source_updated_at, carried_forward) values (%s,%s,%s,(now() at time zone 'utc')::date,%s,%s,%s,%s,false)
+                             source_updated_at, carried_forward) values (%s,%s,%s,coalesce(%s::date, (now() at time zone 'utc')::date),%s,%s,%s,%s,false)
                            on conflict (variant_id, provider, quote_type, condition_context, day) do update set
                              amount_minor=excluded.amount_minor, observation_id=excluded.observation_id,
                              source_updated_at=excluded.source_updated_at, carried_forward=false
                            where price_daily_snapshots.source_updated_at is distinct from excluded.source_updated_at""",
-                        (vid, p["provider"], p["quote_type"], p["currency"], p["amount_minor"], oid, p["source_updated_at"]))
+                        (vid, p["provider"], p["quote_type"], today, p["currency"], p["amount_minor"], oid, p["source_updated_at"]))
     return inserted
 
 def main(argv=None):
