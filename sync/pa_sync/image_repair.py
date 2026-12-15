@@ -104,6 +104,12 @@ def seed_from_manifest(db, langs):
                         r.get("w"), r.get("h"), r.get("mime"), r.get("bytes"), r.get("sha"), r.get("dhash"), r.get("match"),
                         r.get("issue"), r.get("detail"), r.get("category"), r.get("fails", 0), r.get("checked"), r.get("first_ok"),
                         r.get("depicts"), r.get("stamp_score")))
+            # Variant data too, so a fresh runner only fetches details for genuinely new cards.
+            db.execute("""insert or ignore into cards(key, lang, set_id, local_id, name, variants, detail_at)
+                          values (?,?,?,?,?,?,?)""",
+                       (r["key"], lang, r.get("set"), r.get("local"), r.get("name"),
+                        json.dumps(r["variants"]) if r.get("variants") is not None else None,
+                        r.get("checked") if r.get("variants") is not None else None))
             n += 1
     db.commit()
     return n
