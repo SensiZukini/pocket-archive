@@ -1,6 +1,6 @@
 # Image coverage report
 
-Generated 2026-12-15T21:27:37Z by `python -m pa_sync image-repair`. Every number below comes from fetching the exact URL the app loads and validating its bytes.
+Generated 2026-12-15T21:58:45Z by `python -m pa_sync image-repair`. Every number below comes from fetching the exact URL the app loads and validating its bytes.
 
 ## English
 
@@ -22,7 +22,7 @@ Unresolved by issue: listed_missing 3, no_source 761
 
 Variants: 34883 on cards with a validated image; 9180 are the card's only listed variant (the image is that printing); 25703 share one image across editions/finishes and are labelled "Base-printing image; finish not shown".
 
-Edition stamp check (cards that list a 1st Edition variant): {'1st-edition': 936, 'no-1st-edition-stamp': 2}. 1237 Unlimited/other variants share a 1st Edition image; the app says so on those cards.
+Edition stamp check (cards that list a 1st Edition variant): {'1st-edition': 937, 'no-1st-edition-stamp': 2}. 1239 Unlimited/other variants share a 1st Edition image; the app says so on those cards.
 
 Sets with gaps (top 40 of 68; full list in `image_coverage.json`, every card in `image_unresolved_en.csv`):
 

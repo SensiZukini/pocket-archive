@@ -407,7 +407,8 @@ def write_outputs(db, langs, before: dict | None):
                 if r.get("depicts"):
                     depicts_counter[r["depicts"]] += 1
                     if r["depicts"] == "1st-edition":
-                        other_editions += sum(1 for k in vs if "1st-edition" not in k.split("|")[2].split(",") and k != "firstEdition")
+                        other_editions += sum(1 for k in vs if k != "firstEdition" and not (k.count("|") >= 2 and
+                                              any(st.startswith("1st-edition") for st in k.split("|")[2].split(","))))
                 key = r["key"]
                 if r["source"] == "tcgdex-cdn" or (r["source"] == "manual" and "assets.tcgdex.net" in (r.get("url") or "")):
                     app["repair"][key] = r["url"]

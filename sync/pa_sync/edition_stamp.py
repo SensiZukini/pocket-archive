@@ -61,7 +61,8 @@ def main(argv=None):
     todo = []
     for key, url, ext, src, sid, variants in rows:
         v = json.loads(variants or "[]")
-        has_first = any("1st-edition" in k.split("|")[2].split(",") or k == "firstEdition" for k in v)
+        has_first = any(any(st.startswith("1st-edition") for st in k.split("|")[2].split(",")) or k == "firstEdition"
+                        for k in v if k.count("|") >= 2 or k == "firstEdition")
         if (only and sid in only) or (not only and has_first):
             todo.append((key, url if src in ("pokemontcg", "manual") and "assets.tcgdex.net" not in url else card_image_url(url, "high", ext or "png")))
     template = load_template()
@@ -76,8 +77,8 @@ def main(argv=None):
             db.execute("update manifest set stamp_score=?, depicts=? where key=?",
                        (round(score, 3), "1st-edition" if score >= STAMPED else "no-1st-edition-stamp" if score <= CLEAR else "uncertain", key))
     db.commit()
-    n1 = db.execute("select count(*) from manifest where depicts='1st-edition'").fetchone()[0]
-    log(f"edition-stamp: {n1} images show the 1st Edition stamp; {len(todo) - n1} do not")
+    counts = dict(db.execute("select depicts, count(*) from manifest where depicts is not null group by 1").fetchall())
+    log(f"edition-stamp: scored {len(todo)} new or changed images; totals {counts}")
 
 if __name__ == "__main__":
     main()

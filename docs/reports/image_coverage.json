@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T21:27:37Z",
+ "generated": "2026-12-15T21:58:45Z",
  "langs": {
   "en": {
    "eligible_cards": 21439,
@@ -26,10 +26,10 @@
    },
    "edition_stamp": {
     "images": {
-     "1st-edition": 936,
+     "1st-edition": 937,
      "no-1st-edition-stamp": 2
     },
-    "non_first_edition_variants_on_first_edition_images": 1237
+    "non_first_edition_variants_on_first_edition_images": 1239
    },
    "excluded_non_physical_cards": 2480,
    "before": {
