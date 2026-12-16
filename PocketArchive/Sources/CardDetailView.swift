@@ -6,6 +6,7 @@ enum DetailTab: String, CaseIterable { case card, price, collection }
 struct CardDetailSheet: View {
     let ref: CardRef
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppState.self) private var app
 
     var body: some View {
         NavigationStack {
@@ -20,6 +21,9 @@ struct CardDetailSheet: View {
                     }
                 }
                 .appDestinations()
+        }
+        .sheet(isPresented: Binding(get: { !app.fulfillmentOffers.isEmpty }, set: { if !$0 { app.fulfillmentOffers.removeAll() } })) {
+            FulfillmentSheet(offers: app.fulfillmentOffers) { app.fulfillmentOffers.removeAll() }
         }
     }
 }
@@ -40,6 +44,8 @@ struct CardDetailContent: View {
     @State private var toast: String?
     @State private var noteText = ""
     @State private var noteLoaded = false
+    @State private var showCompare = false
+    @State private var wishEditing: ListEntry?
 
     private var myHoldings: [Holding] { holdings.filter { $0.cardKey == ref.key && !$0.disposed } }
 
@@ -79,7 +85,26 @@ struct CardDetailContent: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(ref.name).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
+                    let dn = CardNames.display(ref)
+                    Text(dn.primary).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
+                        .accessibilityIdentifier("card-title")
+                    if let jp = dn.secondary {
+                        Text(jp).font(.pa(18, .semibold)).foregroundStyle(Theme.secondary)
+                            .accessibilityLabel("Japanese name \(jp)")
+                    }
+                    if dn.basis != .catalog {
+                        Text(dn.basis.note).font(.pa(11)).foregroundStyle(Theme.secondary)
+                    }
+                    if let fix = CatalogCorrections.entry(ref.key), !fix.fields.isEmpty {
+                        DisclosureGroup("Verified catalog correction") {
+                            VStack(alignment: .leading, spacing: 4) {
+                                ForEach(fix.fields) { f in Text("\(f.name): \(f.original) → \(f.corrected)").font(.pa(12)) }
+                                Text(fix.evidence).font(.pa(11)).foregroundStyle(Theme.secondary)
+                                Text("Status: \(fix.status) · reviewed \(fix.reviewed)").font(.pa(11)).foregroundStyle(Theme.secondary)
+                            }
+                        }
+                        .font(.pa(13, .semibold)).foregroundStyle(Theme.text)
+                    }
                     if let printed = ImageResolver.printedName(key: ref.key), printed != ref.name {
                         Text("Printed name: \(printed)")
                             .font(.pa(13, .semibold)).foregroundStyle(Theme.secondary)
@@ -89,6 +114,25 @@ struct CardDetailContent: View {
                 }
 
                 addToListMenu
+                HStack(spacing: 8) {
+                    Button { showCompare = true } label: { Label("Compare printings", systemImage: "rectangle.split.2x1") }
+                        .buttonStyle(SecondaryButtonStyle())
+                        .accessibilityIdentifier("compare-printings")
+                    if !ConnectingArt.groups(containing: ref.key).isEmpty {
+                        NavigationLink(value: Route.connectingGroup(ConnectingArt.groups(containing: ref.key)[0].id)) {
+                            Label("Connecting art", systemImage: "square.grid.2x2")
+                        }
+                        .buttonStyle(SecondaryButtonStyle())
+                    }
+                }
+                if !Cameos.forCard(ref.key).isEmpty {
+                    ForEach(Cameos.forCard(ref.key)) { c in
+                        NavigationLink(value: Route.cameos(c.dex)) {
+                            Label("Cameo: \(c.species) appears in this artwork", systemImage: "eye")
+                                .font(.pa(13, .semibold))
+                        }
+                    }
+                }
 
                 switch state {
                 case .loading:
@@ -123,6 +167,8 @@ struct CardDetailContent: View {
         .screenBackground()
         .navigationBarTitleDisplayMode(.inline)
         .task { if case .loading = state { await load() } }
+        .sheet(isPresented: $showCompare) { CompareSheet(ref: ref) }
+        .sheet(item: $wishEditing) { WishEditor(entry: $0) }
         .fullScreenCover(isPresented: $zoom) { ZoomView(ref: ref) }
         .sheet(item: Binding(get: { addForm.map { IdentifiedString(value: $0) } }, set: { addForm = $0?.value })) { v in
             HoldingForm(ref: ref, detail: stateDetail, variantKey: v.value, holding: nil)
@@ -204,6 +250,14 @@ struct CardDetailContent: View {
             Button { CollectionOps.toggleWishlist(ref, in: ctx); flash("Wishlist updated") } label: {
                 Label("Wishlist (toggle)", systemImage: "heart")
             }
+            Button {
+                let w = CollectionOps.wishlist(in: ctx)
+                let id = w.uid, key = ref.key
+                let existing = (try? ctx.fetch(FetchDescriptor<ListEntry>(predicate: #Predicate { $0.listId == id && $0.cardKey == key })))?.first
+                let e = existing ?? ListEntry(listId: id, ref: ref)
+                if existing == nil { e.log("Added from card page"); ctx.insert(e); try? ctx.save() }
+                wishEditing = e
+            } label: { Label("Wishlist target (variant, artwork, price)…", systemImage: "heart.text.square") }
             ForEach(lists.filter { $0.kind == .manual }) { list in
                 Button(list.name) { CollectionOps.add(ref, to: list, in: ctx); flash("Added to \(list.name)") }
             }
@@ -225,7 +279,7 @@ struct CardDetailContent: View {
     @ViewBuilder
     private func marketRow(detail d: CardDetail?) -> some View {
         let official = d?.set?.cardCount?.official
-        let q = MarketLinks.englishQuery(name: ref.name, localId: ref.localId, official: official, setName: ref.setName)
+        let q = MarketLinks.englishQuery(name: CardNames.display(ref).primary, localId: ref.localId, official: official, setName: ref.setName)
         let tcg = MarketLinks.tcgplayer(productId: d?.thirdParty?.tcgplayer, query: q, japanese: ref.lang == .ja)
         HStack(spacing: 10) {
             if let url = tcg.0 {

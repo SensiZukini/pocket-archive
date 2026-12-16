@@ -1,30 +1,32 @@
 {
- "generated": "2026-12-16T02:41:27Z",
+ "generated": "2026-12-16T04:08:03Z",
  "langs": {
   "en": {
    "eligible_cards": 21439,
-   "validated": 21433,
+   "validated": 21437,
    "unresolved": 1,
    "suspect": 0,
-   "awaiting_review": 5,
-   "coverage_pct": 99.97,
+   "awaiting_review": 1,
+   "coverage_pct": 99.99,
    "by_source": {
     "pokemontcg": 808,
     "cardcorpus": 753,
     "tcgdex": 19806,
+    "manual": 4,
     "tcgdex-cdn": 66
    },
    "repairs_by_category": {
     "C": 753,
+    "manual": 4,
     "A": 68
    },
    "unresolved_by_issue": {
-    "identity_review": 5,
+    "identity_review": 1,
     "no_source": 1
    },
    "variants": {
-    "total": 35803,
-    "exact_image": 9851,
+    "total": 35807,
+    "exact_image": 9855,
     "base_reference": 25952
    },
    "edition_stamp": {
@@ -36,8 +38,8 @@
    },
    "excluded_non_physical_cards": 2480,
    "dashboard": {
-    "exact_verified": 21433,
-    "awaiting_identity_review": 5,
+    "exact_verified": 21437,
+    "awaiting_identity_review": 1,
     "reference_page_only": 0,
     "permission_unresolved": 0,
     "deferred_rate_limited": 0,
@@ -903,8 +905,8 @@
      "exact_verified": 166
     },
     "me": {
-     "exact_verified": 1442,
-     "awaiting_identity_review": 3,
+     "exact_verified": 1444,
+     "awaiting_identity_review": 1,
      "no_source": 1
     },
     "misc": {
@@ -923,8 +925,7 @@
      "exact_verified": 2918
     },
     "sv": {
-     "exact_verified": 3696,
-     "awaiting_identity_review": 2
+     "exact_verified": 3698
     },
     "swsh": {
      "exact_verified": 3675
@@ -951,19 +952,9 @@
      "serie": "me",
      "cards": 30,
      "tcgdex": 0,
-     "repaired": 0,
+     "repaired": 2,
      "fallback": 27,
-     "unresolved": 3
-    },
-    {
-     "id": "mfb",
-     "name": "My First Battle",
-     "serie": "sv",
-     "cards": 34,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 32,
-     "unresolved": 2
+     "unresolved": 1
     },
     {
      "id": "mep",
@@ -1213,6 +1204,16 @@
      "tcgdex": 0,
      "repaired": 0,
      "fallback": 16,
+     "unresolved": 0
+    },
+    {
+     "id": "mfb",
+     "name": "My First Battle",
+     "serie": "sv",
+     "cards": 34,
+     "tcgdex": 0,
+     "repaired": 2,
+     "fallback": 32,
      "unresolved": 0
     },
     {
@@ -1629,28 +1630,30 @@
   },
   "ja": {
    "eligible_cards": 13361,
-   "validated": 13208,
+   "validated": 13215,
    "unresolved": 1,
    "suspect": 0,
-   "awaiting_review": 152,
-   "coverage_pct": 98.85,
+   "awaiting_review": 145,
+   "coverage_pct": 98.91,
    "by_source": {
     "cardcorpus": 5625,
-    "tcgdex-cdn": 3573,
+    "manual": 9,
+    "tcgdex-cdn": 3571,
     "tcgdex": 4010
    },
    "repairs_by_category": {
     "C": 5625,
-    "A": 3577
+    "manual": 9,
+    "A": 3575
    },
    "unresolved_by_issue": {
-    "identity_review": 152,
+    "identity_review": 145,
     "ja_no_license": 1
    },
    "variants": {
-    "total": 16252,
-    "exact_image": 10682,
-    "base_reference": 5570
+    "total": 16260,
+    "exact_image": 10688,
+    "base_reference": 5572
    },
    "edition_stamp": {
     "images": {
@@ -1661,8 +1664,8 @@
    },
    "excluded_non_physical_cards": 0,
    "dashboard": {
-    "exact_verified": 13208,
-    "awaiting_identity_review": 152,
+    "exact_verified": 13215,
+    "awaiting_identity_review": 145,
     "reference_page_only": 0,
     "permission_unresolved": 0,
     "deferred_rate_limited": 0,
@@ -2507,16 +2510,13 @@
      "awaiting_identity_review": 47
     },
     "S": {
-     "exact_verified": 1971,
-     "awaiting_identity_review": 4
+     "exact_verified": 1975
     },
     "SM": {
-     "exact_verified": 3138,
-     "awaiting_identity_review": 1
+     "exact_verified": 3139
     },
     "SV": {
-     "exact_verified": 3717,
-     "awaiting_identity_review": 1
+     "exact_verified": 3718
     },
     "VS": {
      "exact_verified": 141,
@@ -2526,8 +2526,8 @@
      "exact_verified": 61
     },
     "e": {
-     "exact_verified": 482,
-     "awaiting_identity_review": 10
+     "exact_verified": 483,
+     "awaiting_identity_review": 9
     },
     "neo": {
      "exact_verified": 253,
@@ -2637,16 +2637,6 @@
      "unresolved": 4
     },
     {
-     "id": "S8",
-     "name": "フュージョンアーツ",
-     "serie": "S",
-     "cards": 129,
-     "tcgdex": 0,
-     "repaired": 115,
-     "fallback": 10,
-     "unresolved": 4
-    },
-    {
      "id": "E2",
      "name": "地図にない町",
      "serie": "e",
@@ -2727,16 +2717,6 @@
      "unresolved": 2
     },
     {
-     "id": "E4",
-     "name": "裂けた大地",
-     "serie": "e",
-     "cards": 91,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 90,
-     "unresolved": 1
-    },
-    {
      "id": "PCG5",
      "name": "まぼろしの森",
      "serie": "PCG",
@@ -2764,26 +2744,6 @@
      "tcgdex": 0,
      "repaired": 0,
      "fallback": 47,
-     "unresolved": 1
-    },
-    {
-     "id": "SM12a",
-     "name": "TAG TEAM GX タッグオールスターズ",
-     "serie": "SM",
-     "cards": 226,
-     "tcgdex": 0,
-     "repaired": 210,
-     "fallback": 15,
-     "unresolved": 1
-    },
-    {
-     "id": "SV-P",
-     "name": "スカーレット&バイオレット プロモカード",
-     "serie": "SV",
-     "cards": 288,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 287,
      "unresolved": 1
     },
     {
@@ -2834,6 +2794,16 @@
      "tcgdex": 0,
      "repaired": 0,
      "fallback": 128,
+     "unresolved": 0
+    },
+    {
+     "id": "E4",
+     "name": "裂けた大地",
+     "serie": "e",
+     "cards": 91,
+     "tcgdex": 0,
+     "repaired": 1,
+     "fallback": 90,
      "unresolved": 0
     },
     {
@@ -3057,6 +3027,16 @@
      "unresolved": 0
     },
     {
+     "id": "S8",
+     "name": "フュージョンアーツ",
+     "serie": "S",
+     "cards": 129,
+     "tcgdex": 0,
+     "repaired": 119,
+     "fallback": 10,
+     "unresolved": 0
+    },
+    {
      "id": "S8b",
      "name": "VMAXクライマックス",
      "serie": "S",
@@ -3134,6 +3114,16 @@
      "tcgdex": 0,
      "repaired": 108,
      "fallback": 9,
+     "unresolved": 0
+    },
+    {
+     "id": "SM12a",
+     "name": "TAG TEAM GX タッグオールスターズ",
+     "serie": "SM",
+     "cards": 226,
+     "tcgdex": 0,
+     "repaired": 211,
+     "fallback": 15,
      "unresolved": 0
     },
     {
@@ -3404,6 +3394,16 @@
      "tcgdex": 0,
      "repaired": 62,
      "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SV-P",
+     "name": "スカーレット&バイオレット プロモカード",
+     "serie": "SV",
+     "cards": 288,
+     "tcgdex": 0,
+     "repaired": 1,
+     "fallback": 287,
      "unresolved": 0
     },
     {

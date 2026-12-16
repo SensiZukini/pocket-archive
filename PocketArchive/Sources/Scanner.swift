@@ -82,101 +82,78 @@ struct ScanHomeView: View {
     }
 }
 
-// MARK: - Camera
+// MARK: - Camera (manual capture only)
 
-final class CameraModel: NSObject, ObservableObject, AVCapturePhotoCaptureDelegate, AVCaptureVideoDataOutputSampleBufferDelegate {
+/// One tap of the shutter takes exactly one photo. There is no automatic capture: nothing is taken
+/// until the shutter is tapped, and a tap while a capture is in flight is ignored.
+final class CameraModel: NSObject, ObservableObject, AVCapturePhotoCaptureDelegate {
     let session = AVCaptureSession()
     private let photo = AVCapturePhotoOutput()
-    private let video = AVCaptureVideoDataOutput()
     private let queue = DispatchQueue(label: "scanner.camera")
+    private var configured = false
     @Published var available = false
     @Published var denied = false
-    @Published var steady = false
+    @Published var capturing = false
     var onPhoto: ((UIImage) -> Void)?
-    var autoCapture = true
-    var onAutoTrigger: (() -> Void)?
-
-    private var lastSig: [UInt8] = []
-    private var steadySince: Date?
-    private var lastCaptureSig: [UInt8] = []
-    private var lastCaptureAt = Date.distantPast
+    /// Front cameras are mirrored in the preview; the back camera used here is not.
+    var mirrored = false
 
     func start() {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
-        case .authorized: configure()
+        case .authorized: configureAndRun()
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .video) { ok in
-                if ok { self.configure() } else { DispatchQueue.main.async { self.denied = true } }
+                if ok { self.configureAndRun() } else { DispatchQueue.main.async { self.denied = true } }
             }
         default: DispatchQueue.main.async { self.denied = true }
         }
     }
 
-    func stop() { queue.async { self.session.stopRunning() } }
+    func stop() { queue.async { if self.session.isRunning { self.session.stopRunning() } } }
 
-    private func configure() {
+    /// Back button / leaving the scanner: no further photo is delivered and the camera is released.
+    func shutdown() {
+        onPhoto = nil
+        stop()
+        DispatchQueue.main.async { self.capturing = false }
+    }
+
+    private func configureAndRun() {
         queue.async {
-            guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
-                  let input = try? AVCaptureDeviceInput(device: device) else { return }
-            self.session.beginConfiguration()
-            self.session.sessionPreset = .photo
-            if self.session.canAddInput(input) { self.session.addInput(input) }
-            if self.session.canAddOutput(self.photo) { self.session.addOutput(self.photo) }
-            self.video.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange]
-            self.video.alwaysDiscardsLateVideoFrames = true
-            self.video.setSampleBufferDelegate(self, queue: DispatchQueue(label: "scanner.frames"))
-            if self.session.canAddOutput(self.video) { self.session.addOutput(self.video) }
-            self.session.commitConfiguration()
-            self.session.startRunning()
+            if !self.configured {
+                guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
+                      let input = try? AVCaptureDeviceInput(device: device) else { return }
+                self.session.beginConfiguration()
+                self.session.sessionPreset = .photo
+                if self.session.canAddInput(input) { self.session.addInput(input) }
+                if self.session.canAddOutput(self.photo) { self.session.addOutput(self.photo) }
+                self.session.commitConfiguration()
+                self.configured = true
+            }
+            if !self.session.isRunning { self.session.startRunning() }
             DispatchQueue.main.async { self.available = true }
         }
     }
 
-    func capture() {
+    @discardableResult
+    func capture() -> Bool {
+        guard available, !capturing else { return false }
+        capturing = true
         queue.async {
-            guard self.session.isRunning else { return }
+            guard self.session.isRunning else { DispatchQueue.main.async { self.capturing = false }; return }
+            // Portrait, matching the preview, so the outline maps onto the photo without guessing.
+            if let c = self.photo.connection(with: .video), c.isVideoRotationAngleSupported(90) { c.videoRotationAngle = 90 }
             self.photo.capturePhoto(with: AVCapturePhotoSettings(), delegate: self)
         }
+        return true
     }
 
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
-        guard let data = photo.fileDataRepresentation(), let img = UIImage(data: data) else { return }
-        DispatchQueue.main.async { self.onPhoto?(img) }
-    }
-
-    /// Steadiness detector for auto-capture: a coarse luma signature per frame. A capture fires
-    /// when the view has been steady for 0.8 s and differs from the last captured card.
-    func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-        guard let pb = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
-        CVPixelBufferLockBaseAddress(pb, .readOnly)
-        defer { CVPixelBufferUnlockBaseAddress(pb, .readOnly) }
-        guard let base = CVPixelBufferGetBaseAddressOfPlane(pb, 0) else { return }
-        let w = CVPixelBufferGetWidthOfPlane(pb, 0), h = CVPixelBufferGetHeightOfPlane(pb, 0), row = CVPixelBufferGetBytesPerRowOfPlane(pb, 0)
-        let ptr = base.assumingMemoryBound(to: UInt8.self)
-        var sig = [UInt8](repeating: 0, count: 256)
-        for gy in 0..<16 { for gx in 0..<16 { sig[gy * 16 + gx] = ptr[(gy * h / 16 + h / 32) * row + (gx * w / 16 + w / 32)] } }
-        let diff = Self.distance(sig, lastSig)
-        lastSig = sig
-        let now = Date()
-        if diff < 6 {
-            if steadySince == nil { steadySince = now }
-        } else {
-            steadySince = nil
+        let img = photo.fileDataRepresentation().flatMap { UIImage(data: $0) }
+        DispatchQueue.main.async {
+            self.capturing = false
+            if let img { self.onPhoto?(img) }
         }
-        let isSteady = steadySince.map { now.timeIntervalSince($0) > 0.8 } ?? false
-        DispatchQueue.main.async { if self.steady != isSteady { self.steady = isSteady } }
-        if autoCapture, isSteady, now.timeIntervalSince(lastCaptureAt) > 1.5, Self.distance(sig, lastCaptureSig) > 14 {
-            lastCaptureSig = sig
-            lastCaptureAt = now
-            DispatchQueue.main.async { self.onAutoTrigger?() }
-        }
-    }
-
-    static func distance(_ a: [UInt8], _ b: [UInt8]) -> Int {
-        guard a.count == b.count, !a.isEmpty else { return 255 }
-        var t = 0
-        for i in 0..<a.count { t += abs(Int(a[i]) - Int(b[i])) }
-        return t / a.count
     }
 }
 
@@ -192,6 +169,10 @@ struct CameraPreview: UIViewRepresentable {
     final class PreviewView: UIView {
         override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
         var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            if let c = previewLayer.connection, c.isVideoRotationAngleSupported(90) { c.videoRotationAngle = 90 }
+        }
     }
 }
 
@@ -201,6 +182,7 @@ struct ContinuousScannerView: View {
     let session: ScanSessionRecord
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(AppState.self) private var app
     @Query(sort: \ScanItemRecord.capturedAt) private var allItems: [ScanItemRecord]
     @StateObject private var camera = CameraModel()
@@ -208,7 +190,14 @@ struct ContinuousScannerView: View {
     @State private var reviewing = false
     @State private var flash = false
     @State private var photoItem: PhotosPickerItem?
-    @State private var processing: Set<UUID> = []
+    @State private var cropSource: IdentifiedImage?
+    @State private var previewFrame: CGRect = .zero
+    @State private var guideFrame: CGRect = .zero
+    @State private var queue: [UUID] = []
+    @State private var worker: Task<Void, Never>?
+    @State private var generation = UUID()
+    @State private var processingId: UUID?
+    @State private var notice: String?
 
     private var items: [ScanItemRecord] { allItems.filter { $0.sessionId == session.uid && $0.state != .discarded } }
 
@@ -216,67 +205,115 @@ struct ContinuousScannerView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             if camera.available {
-                CameraPreview(session: camera.session).ignoresSafeArea()
-                RoundedRectangle(cornerRadius: 18).stroke(camera.steady ? Theme.green : .white.opacity(0.7), lineWidth: 3)
-                    .aspectRatio(63.0 / 88.0, contentMode: .fit).padding(.horizontal, 56).padding(.vertical, 140)
-                    .allowsHitTesting(false)
-            } else {
-                VStack(spacing: 12) {
-                    Image(systemName: camera.denied ? "video.slash" : "camera").font(.pa(40)).foregroundStyle(.white.opacity(0.7))
-                    Text(camera.denied ? "Camera access is off. Allow it in Settings, or add photos from your library." : "Camera unavailable on this device. Add photos from your library instead.")
-                        .multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.85)).padding(.horizontal, 40)
-                }
+                CameraPreview(session: camera.session)
+                    .ignoresSafeArea()
+                    .background(GeometryReader { g in
+                        Color.clear
+                            .onAppear { previewFrame = g.frame(in: .global) }
+                            .onChange(of: g.size) { _, _ in previewFrame = g.frame(in: .global) }
+                    })
+                    .accessibilityHidden(true)
             }
-            if flash { Color.white.opacity(0.6).ignoresSafeArea().allowsHitTesting(false) }
-            VStack {
+            // Separate rows: top bar, outline area, tray and controls never overlap.
+            VStack(spacing: 0) {
                 topBar
-                Spacer()
+                GeometryReader { g in
+                    let guide = ScanGeometry.guideRect(in: CGRect(origin: .zero, size: g.size))
+                    ZStack(alignment: .topLeading) {
+                        if camera.available {
+                            RoundedRectangle(cornerRadius: 16).stroke(.white.opacity(0.9), lineWidth: 3)
+                                .frame(width: guide.width, height: guide.height)
+                                .offset(x: guide.minX, y: guide.minY)
+                            Text("Only the card inside the outline is read")
+                                .font(.pa(12, .semibold)).foregroundStyle(.white)
+                                .padding(.horizontal, 10).padding(.vertical, 5).background(.black.opacity(0.5), in: Capsule())
+                                .frame(width: g.size.width)
+                                .offset(y: max(0, guide.minY - 30))
+                        } else {
+                            unavailable.frame(width: g.size.width, height: g.size.height)
+                        }
+                    }
+                    .onAppear { guideFrame = guide.offsetBy(dx: g.frame(in: .global).minX, dy: g.frame(in: .global).minY) }
+                    .onChange(of: g.size) { _, _ in
+                        let gd = ScanGeometry.guideRect(in: CGRect(origin: .zero, size: g.size))
+                        guideFrame = gd.offsetBy(dx: g.frame(in: .global).minX, dy: g.frame(in: .global).minY)
+                    }
+                }
+                .allowsHitTesting(false)
+                if let notice {
+                    Text(notice).font(.pa(12, .semibold)).foregroundStyle(.white)
+                        .padding(8).background(.black.opacity(0.6), in: RoundedRectangle(cornerRadius: 8))
+                        .padding(.bottom, 4)
+                }
                 tray
                 controls
             }
+            if flash { Color.white.opacity(0.5).ignoresSafeArea().allowsHitTesting(false) }
         }
         .onAppear {
-            camera.autoCapture = app.settings.scanAutoCapture
-            camera.onPhoto = { img in add(img) }
-            camera.onAutoTrigger = { shutter() }
+            camera.onPhoto = { img in handleCapture(img) }
             camera.start()
             resumePending()
         }
-        .onDisappear { camera.stop() }
+        .onDisappear { stopEverything() }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background: camera.stop(); worker?.cancel(); worker = nil
+            case .active: if !camera.denied { camera.start() }; resumePending()
+            default: break
+            }
+        }
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
             Task {
-                if let data = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: data) { add(img) }
+                if let data = try? await item.loadTransferable(type: Data.self), let img = UIImage(data: data) { cropSource = IdentifiedImage(image: img) }
                 photoItem = nil
             }
         }
-        .sheet(item: $correcting) { item in CorrectionSheet(item: item) }
+        .sheet(item: $cropSource) { src in
+            PhotoCropSheet(image: src.image) { crop in addCrop(crop) }
+        }
+        .sheet(item: $correcting) { item in
+            CorrectionSheet(item: item, onRetake: { notice = "Removed. Line up the card inside the outline and tap the shutter to retake." })
+        }
         .fullScreenCover(isPresented: $reviewing) {
-            ScanReviewView(session: session) { dismiss() }
+            ScanReviewView(session: session) { stopEverything(); dismiss() }
+        }
+    }
+
+    private var unavailable: some View {
+        VStack(spacing: 12) {
+            Image(systemName: camera.denied ? "video.slash" : "camera").font(.pa(40)).foregroundStyle(.white.opacity(0.7))
+            Text(camera.denied ? "Camera access is off. Allow it in Settings, or add a photo from your library and choose the card area." : "Camera unavailable. Add a photo from your library and choose the card area.")
+                .multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.85)).padding(.horizontal, 40)
+            if camera.denied, let url = URL(string: UIApplication.openSettingsURLString) {
+                Link("Open Settings", destination: url).font(.pa(15, .semibold)).foregroundStyle(Theme.accent)
+            }
         }
     }
 
     private var topBar: some View {
         HStack {
-            Button { dismiss() } label: {
-                Label("Pause", systemImage: "pause.fill").font(.pa(15, .semibold)).foregroundStyle(.white)
-                    .padding(.horizontal, 12).padding(.vertical, 8).background(.black.opacity(0.45), in: Capsule())
+            Button { stopEverything(); dismiss() } label: {
+                Label("Back", systemImage: "chevron.left").font(.pa(15, .semibold)).foregroundStyle(.white)
+                    .padding(.horizontal, 12).frame(minHeight: 44).background(.black.opacity(0.45), in: Capsule())
             }
-            .accessibilityHint("Keeps this scan so you can resume it later")
+            .accessibilityHint("Stops the camera. Captured cards stay in this scan as drafts.")
+            .accessibilityIdentifier("scan-back")
             Spacer()
-            let pending = items.filter { $0.state == .pending }.count
-            Text(pending > 0 ? "Matching \(pending)…" : "\(items.count) captured")
+            let waiting = items.filter { $0.state == .pending }.count
+            Text(waiting > 0 ? "Processing \(min(1, waiting))\(waiting > 1 ? " · \(waiting - 1) queued" : "")" : "\(items.count) captured")
                 .font(.pa(14, .semibold)).foregroundStyle(.white)
-                .padding(.horizontal, 12).padding(.vertical, 8).background(.black.opacity(0.45), in: Capsule())
+                .padding(.horizontal, 12).frame(minHeight: 36).background(.black.opacity(0.45), in: Capsule())
             Spacer()
             Button { reviewing = true } label: {
-                Text("Done").font(.pa(15, .bold)).foregroundStyle(Theme.onAccent)
-                    .padding(.horizontal, 16).padding(.vertical, 8).background(Theme.accent, in: Capsule())
+                Text("Review").font(.pa(15, .bold)).foregroundStyle(Theme.onAccent)
+                    .padding(.horizontal, 16).frame(minHeight: 44).background(Theme.accent, in: Capsule())
             }
             .disabled(items.isEmpty)
             .accessibilityIdentifier("scan-done")
         }
-        .padding(.horizontal, 16).padding(.top, 8)
+        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
     }
 
     private var tray: some View {
@@ -284,14 +321,14 @@ struct ContinuousScannerView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     ForEach(items) { item in
-                        Button { correcting = item } label: { TrayThumb(item: item) }
+                        Button { correcting = item } label: { TrayThumb(item: item, processing: processingId == item.uid) }
                             .buttonStyle(.plain)
                             .id(item.uid)
                     }
                 }
                 .padding(.horizontal, 16)
             }
-            .frame(height: items.isEmpty ? 0 : 112)
+            .frame(height: items.isEmpty ? 0 : 118)
             .onChange(of: items.count) { _, _ in
                 if let last = items.last { withAnimation(Theme.anim()) { proxy.scrollTo(last.uid, anchor: .trailing) } }
             }
@@ -305,64 +342,101 @@ struct ContinuousScannerView: View {
                     .frame(width: 54, height: 54).background(.black.opacity(0.45), in: Circle())
             }
             .accessibilityLabel("Add from photo library")
+            .accessibilityHint("You'll choose the card area before anything is analyzed")
             Spacer()
             Button { shutter() } label: {
                 ZStack {
                     Circle().stroke(.white, lineWidth: 4).frame(width: 78, height: 78)
-                    Circle().fill(.white).frame(width: 64, height: 64)
+                    Circle().fill(.white.opacity(camera.capturing ? 0.5 : 1)).frame(width: 64, height: 64)
+                    if camera.capturing { ProgressView().tint(.black) }
                 }
             }
-            .disabled(!camera.available)
+            .disabled(!camera.available || camera.capturing)
             .accessibilityLabel("Capture card")
+            .accessibilityHint("Takes one photo. Only the card inside the outline is analyzed.")
+            .accessibilityIdentifier("scan-shutter")
             Spacer()
-            VStack(spacing: 2) {
-                Image(systemName: camera.autoCapture ? "a.circle.fill" : "a.circle").font(.pa(24))
-                Text(camera.autoCapture ? "Auto" : "Manual").font(.pa(10, .semibold))
-            }
-            .foregroundStyle(.white).frame(width: 54, height: 54)
-            .onTapGesture { camera.autoCapture.toggle() }
-            .accessibilityAddTraits(.isButton)
-            .accessibilityLabel(camera.autoCapture ? "Auto capture on" : "Auto capture off")
+            Color.clear.frame(width: 54, height: 54)
         }
-        .padding(.horizontal, 28).padding(.bottom, 24).padding(.top, 8)
+        .padding(.horizontal, 28).padding(.bottom, 20).padding(.top, 8)
     }
 
     private func shutter() {
-        guard camera.available else { return }
+        guard camera.capture() else { return }
         if app.settings.scanHaptics { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
         withAnimation(.easeOut(duration: 0.08)) { flash = true }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { flash = false }
-        camera.capture()
     }
 
-    /// Never blocks: the item is saved as Pending and matched in the background.
-    private func add(_ img: UIImage) {
+    /// Maps the outline into the photo, keeps only that region and drops the rest of the frame.
+    private func handleCapture(_ img: UIImage) {
+        guard let up = ScanGeometry.upright(img) else { return }
+        let guide = guideFrame.offsetBy(dx: -previewFrame.minX, dy: -previewFrame.minY)
+        let rect = ScanGeometry.imageRect(guide: guide, preview: previewFrame.size, image: CGSize(width: up.width, height: up.height), mirrored: camera.mirrored)
+        guard let crop = ScanGeometry.crop(up, to: rect) else { notice = "Couldn't read the outline area. Try again."; return }
+        addCrop(crop)
+    }
+
+    private func addCrop(_ crop: CGImage) {
         let item = ScanItemRecord(sessionId: session.uid)
-        item.thumbnail = img.normalizedUp().preparingThumbnail(of: CGSize(width: 480, height: 640))?.jpegData(compressionQuality: 0.7)
+        item.thumbnail = UIImage(cgImage: crop).preparingThumbnail(of: fitSize(crop, 900))?.jpegData(compressionQuality: 0.8)
         ctx.insert(item)
         try? ctx.save()
-        process(item, image: img)
+        notice = nil
+        enqueue(item.uid)
+    }
+
+    private func fitSize(_ cg: CGImage, _ maxSide: CGFloat) -> CGSize {
+        let w = CGFloat(cg.width), h = CGFloat(cg.height), k = min(1, maxSide / max(w, h))
+        return CGSize(width: w * k, height: h * k)
     }
 
     private func resumePending() {
-        for item in items where item.state == .pending {
-            if let d = item.thumbnail, let img = UIImage(data: d) { process(item, image: img) }
+        for item in items where item.state == .pending && !queue.contains(item.uid) { queue.append(item.uid) }
+        runQueue()
+    }
+
+    private func enqueue(_ id: UUID) {
+        queue.append(id)
+        runQueue()
+    }
+
+    /// One capture at a time, in order. A generation token makes sure results that arrive after
+    /// Back can't change the session.
+    private func runQueue() {
+        guard worker == nil, !queue.isEmpty else { return }
+        let gen = generation
+        let langs = app.settings.scanDefaultLanguage.langs
+        worker = Task { @MainActor in
+            while !queue.isEmpty, !Task.isCancelled {
+                let id = queue.removeFirst()
+                let fd = FetchDescriptor<ScanItemRecord>(predicate: #Predicate { $0.uid == id })
+                guard let item = try? ctx.fetch(fd).first, item.state == .pending,
+                      let data = item.thumbnail, let img = UIImage(data: data), let cg = ScanGeometry.upright(img) else { continue }
+                processingId = id
+                let detected = await Task.detached(priority: .userInitiated) { ScanGeometry.detectCard(in: cg) }.value
+                let result = await ScanMatcher.match(card: detected.image, langs: langs, quadFound: detected.found)
+                guard !Task.isCancelled, gen == generation else { break }
+                apply(result, analyzed: detected.found ? detected.image : nil, to: item)
+            }
+            processingId = nil
+            worker = nil
         }
     }
 
-    private func process(_ item: ScanItemRecord, image: UIImage) {
-        guard !processing.contains(item.uid) else { return }
-        processing.insert(item.uid)
-        let langs = app.settings.scanDefaultLanguage.langs
-        Task {
-            let result = await ScanMatcher.match(image: image, langs: langs)
-            apply(result, to: item)
-            processing.remove(item.uid)
-        }
+    private func stopEverything() {
+        generation = UUID()
+        worker?.cancel()
+        worker = nil
+        queue.removeAll()
+        processingId = nil
+        camera.shutdown()
     }
 
     @MainActor
-    private func apply(_ r: ScanMatcher.Result, to item: ScanItemRecord) {
+    private func apply(_ r: ScanMatcher.Result, analyzed: CGImage?, to item: ScanItemRecord) {
+        // Keep the stored picture identical to what recognition analysed.
+        if let analyzed { item.thumbnail = UIImage(cgImage: analyzed).preparingThumbnail(of: fitSize(analyzed, 900))?.jpegData(compressionQuality: 0.8) }
         item.ocrText = r.ocr
         item.evidence = r.evidence.joined(separator: "\n")
         if let best = r.best {
@@ -370,40 +444,107 @@ struct ContinuousScannerView: View {
             item.alternatives = r.alternatives.map(\.ref)
             item.variantKey = r.variantKey ?? ""
             item.finishStatus = r.finishStatus
-            item.state = r.confident ? .matched : .needsReview
-        } else {
-            item.state = .failed
-            item.failure = r.failure ?? "No match"
         }
+        item.state = r.state
+        item.failure = r.failure ?? ""
         try? ctx.save()
+    }
+}
+
+struct IdentifiedImage: Identifiable {
+    let id = UUID()
+    let image: UIImage
+}
+
+/// Uploaded photos: choose the card area first; only that area is analyzed.
+struct PhotoCropSheet: View {
+    let image: UIImage
+    let done: (CGImage) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var center = CGPoint(x: 0.5, y: 0.5)   // fraction of the displayed image
+    @State private var widthFraction: CGFloat = 0.7
+    @State private var baseWidth: CGFloat = 0.7
+    @State private var dragStart: CGPoint?
+
+    var body: some View {
+        NavigationStack {
+            GeometryReader { g in
+                let px = CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale)
+                let s = min(g.size.width / px.width, g.size.height / px.height)
+                let shown = CGSize(width: px.width * s, height: px.height * s)
+                let origin = CGPoint(x: (g.size.width - shown.width) / 2, y: (g.size.height - shown.height) / 2)
+                let fw = min(shown.width, shown.width * widthFraction)
+                let fh = min(shown.height, fw / ScanGeometry.cardAspect)
+                let frame = CGRect(x: origin.x + center.x * shown.width - fw / 2, y: origin.y + center.y * shown.height - fh / 2, width: fw, height: fh)
+                ZStack(alignment: .topLeading) {
+                    Image(uiImage: image).resizable().aspectRatio(contentMode: .fit).frame(width: g.size.width, height: g.size.height)
+                    RoundedRectangle(cornerRadius: 10).stroke(Theme.accent, lineWidth: 3)
+                        .frame(width: frame.width, height: frame.height).offset(x: frame.minX, y: frame.minY)
+                }
+                .contentShape(Rectangle())
+                .gesture(SimultaneousGesture(
+                    DragGesture().onChanged { v in
+                        let start = dragStart ?? center
+                        if dragStart == nil { dragStart = center }
+                        center = CGPoint(x: min(1, max(0, start.x + v.translation.width / shown.width)), y: min(1, max(0, start.y + v.translation.height / shown.height)))
+                    }.onEnded { _ in dragStart = nil },
+                    MagnificationGesture().onChanged { widthFraction = min(1, max(0.15, baseWidth * $0)) }.onEnded { _ in baseWidth = widthFraction }
+                ))
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Use this area") {
+                            guard let up = ScanGeometry.upright(image) else { return }
+                            let r = CGRect(x: (frame.minX - origin.x) / s, y: (frame.minY - origin.y) / s, width: frame.width / s, height: frame.height / s)
+                            if let crop = ScanGeometry.crop(up, to: r, margin: 0) { done(crop) }
+                            dismiss()
+                        }
+                    }
+                }
+            }
+            .padding(12)
+            .background(Color.black)
+            .navigationTitle("Choose the card")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            .safeAreaInset(edge: .bottom) {
+                Text("Drag to move the frame and pinch to resize it. Only the framed area is analyzed; the rest of the photo isn't kept.")
+                    .font(.pa(12)).foregroundStyle(.white).padding(10).frame(maxWidth: .infinity).background(.black)
+            }
+        }
     }
 }
 
 struct TrayThumb: View {
     let item: ScanItemRecord
+    var processing = false
     var body: some View {
         VStack(spacing: 4) {
             ZStack(alignment: .topTrailing) {
                 Group {
-                    if let d = item.thumbnail, let img = UIImage(data: d) { Image(uiImage: img).resizable().scaledToFill() }
+                    if let d = item.thumbnail, let img = UIImage(data: d) { Image(uiImage: img).resizable().scaledToFit() }
                     else { Color.gray }
                 }
-                .frame(width: 64, height: 86).clipShape(RoundedRectangle(cornerRadius: 8))
+                .frame(width: 64, height: 89).clipShape(RoundedRectangle(cornerRadius: 6))
                 badge.padding(3)
             }
-            Text(item.ref?.name ?? item.state.label).font(.pa(10, .semibold)).foregroundStyle(.white).lineLimit(1).frame(width: 70)
+            Text(item.ref.map { CardNames.display($0).primary } ?? statusText).font(.pa(10, .semibold)).foregroundStyle(.white).lineLimit(1).frame(width: 72)
+            Text(statusText).font(.pa(9)).foregroundStyle(.white.opacity(0.8)).lineLimit(1).frame(width: 72)
         }
-        .padding(4).background(.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
+        .padding(4).background(.black.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(item.ref?.name ?? "Card"), \(item.state.label)")
+        .accessibilityLabel("\(item.ref.map { CardNames.display($0).primary } ?? "Card"), \(statusText)")
+        .accessibilityHint("Shows the capture, candidates and options")
     }
+
+    private var statusText: String { item.state == .pending ? (processing ? "Processing" : "Queued") : item.state.label }
 
     @ViewBuilder private var badge: some View {
         switch item.state {
         case .pending: ProgressView().tint(.white).scaleEffect(0.7).frame(width: 20, height: 20).background(.black.opacity(0.6), in: Circle())
         case .matched: Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.green).background(Circle().fill(.white))
-        case .needsReview: Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Color.orange).background(Circle().fill(.white))
+        case .needsReview: Image(systemName: "questionmark.circle.fill").foregroundStyle(Color.orange).background(Circle().fill(.white))
         case .failed: Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.coral).background(Circle().fill(.white))
+        case .retake: Image(systemName: "camera.rotate.fill").foregroundStyle(Theme.coral).background(Circle().fill(.white))
         default: EmptyView()
         }
     }
@@ -414,127 +555,133 @@ struct TrayThumb: View {
 enum ScanMatcher {
     struct Candidate {
         var ref: CardRef
-        var score: Int
-        var evidence: [String]
+        var score: ScanScore
+        var artworkStrong = false
     }
     struct Result {
         var ocr = ""
         var best: Candidate?
         var alternatives: [Candidate] = []
-        var confident = false
+        var state: ScanItemState = .failed
         var variantKey: String?
         var finishStatus = ""
         var evidence: [String] = []
         var failure: String?
     }
 
-    static func match(image: UIImage, langs: [CardLang]) async -> Result {
+    /// Recognition on the cropped card only: OCR signals, candidate printings, reranking by agreement
+    /// and conflict, then artwork similarity. The base printing is chosen first; the finish separately.
+    static func match(card cg: CGImage, langs: [CardLang], quadFound: Bool) async -> Result {
         var r = Result()
-        let lines = await recognizeText(image)
+        let lines = await recognizeText(cg)
         r.ocr = lines.joined(separator: "\n")
+        if lines.count < 2 && !quadFound {
+            r.state = .retake
+            r.failure = "No card was readable inside the outline. Fill the outline with the card, avoid glare and retake."
+            return r
+        }
+        let sig = ScanSignals.parse(lines)
         let text = lines.joined(separator: " ")
-        // Collector number + set total ("064/101"), HP ("HP 120" or "120 HP")
-        var number: String?, total: String?
-        if let m = text.range(of: #"(\d{1,3})\s*/\s*(\d{1,3})"#, options: .regularExpression) {
-            let p = text[m].split(separator: "/").map { $0.trimmingCharacters(in: .whitespaces) }
-            if p.count == 2 { number = p[0]; total = p[1] }
-        }
-        var hp: Int?
-        if let m = text.range(of: #"(?:HP\s*(\d{2,3}))|(?:(\d{2,3})\s*HP)"#, options: [.regularExpression, .caseInsensitive]) {
-            hp = Int(text[m].filter(\.isNumber))
-        }
-        let species = SpeciesDB.shared.speciesMentioned(in: text)
-        let hasJA = text.unicodeScalars.contains { (0x3040...0x30FF).contains($0.value) }
-        guard !lines.isEmpty else { r.failure = "No text found. Try more light or less glare."; return r }
 
-        var cands: [Candidate] = []
-        for s in species.prefix(2) {
+        // Candidate printings from the species named on the card and from the name line.
+        var pool: [String: CardRef] = [:]
+        let species = Array(SpeciesDB.shared.speciesMentioned(in: text).prefix(2))
+        for s in species {
             for lang in langs {
                 guard let briefs = try? await CatalogAPI.shared.cards(lang, dexId: s.id) else { continue }
-                for b in briefs {
-                    let ref = CardRef(lang: lang, brief: b)
-                    guard PhysicalPolicy.isPhysical(ref) else { continue }
-                    var score = 20
-                    var ev = ["Name \(lang == .ja ? s.ja : s.en)"]
-                    if let number, Int(b.localId) == Int(number) { score += 40; ev.append("Number \(number) matches") }
-                    if (lang == .ja) == hasJA { score += 6 }
-                    cands.append(Candidate(ref: ref, score: score, evidence: ev))
-                }
+                for b in briefs { let ref = CardRef(lang: lang, brief: b); if PhysicalPolicy.isPhysical(ref) { pool[ref.key] = ref } }
             }
         }
-        if cands.isEmpty, let first = lines.first(where: { $0.count >= 4 && $0.rangeOfCharacter(from: .letters) != nil }) {
-            for lang in langs {
-                if let briefs = try? await CatalogAPI.shared.cards(lang, name: first) {
-                    cands += briefs.map { Candidate(ref: CardRef(lang: lang, brief: $0), score: 15, evidence: ["Name text \"\(first)\""]) }
-                        .filter { PhysicalPolicy.isPhysical($0.ref) }
-                }
+        if species.isEmpty || sig.category == "Trainer", var name = sig.nameLine {
+            if let suf = sig.suffix, name.hasSuffix(suf) { name = String(name.dropLast(suf.count)).trimmingCharacters(in: .whitespaces) }
+            for lang in langs where name.count >= 2 {
+                guard let briefs = try? await CatalogAPI.shared.cards(lang, name: name) else { continue }
+                for b in briefs.prefix(80) { let ref = CardRef(lang: lang, brief: b); if PhysicalPolicy.isPhysical(ref) { pool[ref.key] = ref } }
             }
         }
-        guard !cands.isEmpty else { r.failure = "Couldn't read a Pokémon or card name. Search manually."; return r }
-        cands.sort { $0.score > $1.score }
+        guard !pool.isEmpty else {
+            r.state = quadFound ? .failed : .retake
+            r.failure = "Couldn't read a Pokémon or card name. Search manually, or retake with less glare."
+            return r
+        }
 
-        // Detail checks (set total, HP) and artwork similarity on the top few only.
-        let capturePrint = featurePrint(image)
-        var top = Array(cands.prefix(6))
+        // Quick pass on catalog briefs (name, number, language), then full facts for the best ten.
+        let quick = pool.values.map { ref -> (CardRef, Int) in
+            let f = CardFacts(key: ref.key, lang: ref.lang, name: ref.name, localId: ref.localId, setId: ref.setId)
+            return (ref, ScanScorer.score(f, sig).score)
+        }.sorted { $0.1 > $1.1 }
+        var cands: [Candidate] = []
         var details: [String: CardDetail] = [:]
-        for i in top.indices {
-            let ref = top[i].ref
+        for (ref, _) in quick.prefix(10) {
+            var ref = ref
+            var facts = CardFacts(key: ref.key, lang: ref.lang, name: ref.name, localId: ref.localId, setId: ref.setId)
             if let d = try? await CatalogAPI.shared.card(ref.lang, ref.cardId) {
                 details[ref.key] = d
-                if let total, let official = d.set?.cardCount?.official, Int(total) == official { top[i].score += 20; top[i].evidence.append("Set total /\(official) matches") }
-                if let hp, d.hp == hp { top[i].score += 12; top[i].evidence.append("HP \(hp) matches") }
-                if let note = d.set?.name { top[i].ref.setName = note }
+                facts.official = d.set?.cardCount?.official
+                facts.hp = d.hp
+                facts.illustrator = d.illustrator
+                facts.category = d.category
+                if let n = d.set?.name { ref.setName = n }
             }
-            if let capturePrint, let url = ImageResolver.url(key: ref.key, base: ref.image, quality: .low),
-               let fetched = try? await URLSession.shared.data(from: url), let img = UIImage(data: fetched.0), let fp = featurePrint(img) {
+            cands.append(Candidate(ref: ref, score: ScanScorer.score(facts, sig)))
+        }
+        cands.sort { $0.score.score > $1.score.score }
+
+        // Artwork similarity for the leading candidates (a tie-breaker, never the only signal).
+        if let capture = featurePrint(cg) {
+            for i in cands.indices.prefix(6) {
+                let ref = cands[i].ref
+                guard let url = ImageResolver.url(key: ref.key, base: ref.image, quality: .low),
+                      let fetched = try? await URLSession.shared.data(from: url), let img = UIImage(data: fetched.0),
+                      let up = ScanGeometry.upright(img, maxSide: 600), let fp = featurePrint(up) else { continue }
                 var dist: Float = 0
-                if (try? capturePrint.computeDistance(&dist, to: fp)) != nil {
-                    // Typical distances: ~0.4–0.7 same art, >0.9 different art.
+                if (try? capture.computeDistance(&dist, to: fp)) != nil {
                     let bonus = max(0, min(25, Int((1.0 - Double(dist)) * 40)))
-                    if bonus > 0 { top[i].score += bonus; top[i].evidence.append("Artwork similarity \(bonus >= 15 ? "strong" : "weak")") }
+                    if bonus > 0 {
+                        cands[i].score.score += bonus
+                        cands[i].score.agreements.append("Artwork similarity \(bonus >= 15 ? "strong" : "weak")")
+                        cands[i].artworkStrong = bonus >= 15
+                    }
                 }
             }
+            cands.sort { $0.score.score > $1.score.score }
         }
-        top.sort { $0.score > $1.score }
-        let best = top[0]
+
+        let best = cands[0]
         r.best = best
-        r.alternatives = Array(top.dropFirst().prefix(2))
-        let margin = best.score - (top.count > 1 ? top[1].score : 0)
-        r.confident = best.score >= 75 && margin >= 15
-        r.evidence = best.evidence
+        r.alternatives = Array(cands.dropFirst().prefix(2))
+        r.state = ScanScorer.status(best: best.score, runnerUp: cands.count > 1 ? cands[1].score : nil, artworkStrong: best.artworkStrong)
+        r.evidence = best.score.agreements + best.score.conflicts.map { "⚠︎ " + $0 }
+        if r.state == .failed { r.failure = "No reliable match. Check the candidates or search manually." }
         if let d = details[best.ref.key] {
             let vs = d.cardVariants
             if vs.count == 1 {
                 r.variantKey = vs[0].key
-                r.finishStatus = "Verified: the catalog lists only one variant (\(vs[0].summary))"
+                r.finishStatus = "Only one variant is catalogued (\(vs[0].summary))."
             } else {
-                r.variantKey = nil
-                r.finishStatus = "Unresolved: \(vs.count) variants exist. Tilt the card under light to check for foil, then choose."
+                r.finishStatus = "\(vs.count) variants exist. A photo can't confirm foil: tilt the card under light, then choose the finish in review."
             }
         } else {
-            r.finishStatus = "Unresolved: card details didn't load."
+            r.finishStatus = "Card details didn't load; choose the finish in review."
         }
         return r
     }
 
-    static func featurePrint(_ img: UIImage) -> VNFeaturePrintObservation? {
-        guard let cg = img.cgImage else { return nil }
+    static func featurePrint(_ cg: CGImage) -> VNFeaturePrintObservation? {
         let req = VNGenerateImageFeaturePrintRequest()
-        try? VNImageRequestHandler(cgImage: cg, orientation: CGImagePropertyOrientation(img.imageOrientation)).perform([req])
+        try? VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
         return req.results?.first
     }
 
-    static func recognizeText(_ img: UIImage) async -> [String] {
-        guard let cg = img.cgImage else { return [] }
-        let orientation = CGImagePropertyOrientation(img.imageOrientation)
-        return await withCheckedContinuation { cont in
+    static func recognizeText(_ cg: CGImage) async -> [String] {
+        await withCheckedContinuation { cont in
             DispatchQueue.global(qos: .userInitiated).async {
                 let req = VNRecognizeTextRequest()
                 req.recognitionLevel = .accurate
                 req.usesLanguageCorrection = false
                 req.recognitionLanguages = ["ja-JP", "en-US"]
                 do {
-                    try VNImageRequestHandler(cgImage: cg, orientation: orientation).perform([req])
+                    try VNImageRequestHandler(cgImage: cg, orientation: .up).perform([req])
                     cont.resume(returning: (req.results ?? []).compactMap { $0.topCandidates(1).first?.string })
                 } catch {
                     cont.resume(returning: [])
@@ -548,27 +695,46 @@ enum ScanMatcher {
 
 struct CorrectionSheet: View {
     @Bindable var item: ScanItemRecord
+    /// Called after the capture is removed so the scanner can prompt a retake.
+    var onRetake: (() -> Void)? = nil
     @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var results: [CardRef] = []
     @State private var searching = false
 
+    private var evidence: [String] { item.evidence.split(separator: "\n").map(String.init) }
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    HStack(alignment: .top, spacing: 12) {
-                        if let d = item.thumbnail, let img = UIImage(data: d) {
-                            Image(uiImage: img).resizable().scaledToFit().frame(width: 110).clipShape(RoundedRectangle(cornerRadius: 10))
+                    if let d = item.thumbnail, let img = UIImage(data: d) {
+                        Image(uiImage: img).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: 320)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .accessibilityLabel("The analyzed capture (only the area inside the outline)")
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label(item.state.label, systemImage: icon).font(.pa(15, .bold)).foregroundStyle(item.state == .matched ? Theme.green : Theme.coral)
+                        if !item.failure.isEmpty { Text(item.failure).font(.pa(13)).foregroundStyle(Theme.secondary) }
+                        ForEach(evidence, id: \.self) { e in
+                            let conflict = e.hasPrefix("⚠︎")
+                            Label(conflict ? String(e.dropFirst(2)) : e, systemImage: conflict ? "exclamationmark.triangle" : "checkmark")
+                                .font(.pa(12)).foregroundStyle(conflict ? Theme.coral : Theme.secondary)
+                                .accessibilityLabel((conflict ? "Conflict: " : "Agrees: ") + e)
                         }
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(item.state.label).font(.pa(13, .bold)).foregroundStyle(item.state == .matched ? Theme.green : Theme.coral)
-                            if !item.failure.isEmpty { Text(item.failure).font(.pa(13)).foregroundStyle(Theme.secondary) }
-                            ForEach(item.evidence.split(separator: "\n").map(String.init), id: \.self) { e in
-                                Label(e, systemImage: "checkmark").font(.pa(12)).foregroundStyle(Theme.secondary)
-                            }
+                        Text("Status comes from which printed details agree or conflict, not from a calibrated probability.")
+                            .font(.pa(11)).foregroundStyle(Theme.secondary)
+                    }
+                    HStack(spacing: 10) {
+                        Button { item.state = .discarded; try? ctx.save(); dismiss(); onRetake?() } label: {
+                            Label("Retake", systemImage: "camera.rotate").frame(maxWidth: .infinity, minHeight: 44)
                         }
+                        .buttonStyle(.bordered)
+                        Button(role: .destructive) { item.state = .discarded; try? ctx.save(); dismiss() } label: {
+                            Label("Remove", systemImage: "trash").frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(.bordered)
                     }
                     if let best = item.ref {
                         Text("Current match").font(.pa(15, .bold)).foregroundStyle(Theme.text)
@@ -586,17 +752,23 @@ struct CorrectionSheet: View {
                     }
                     if searching { ProgressView().frame(maxWidth: .infinity) }
                     ForEach(results.prefix(40)) { r in choice(r, selected: false) }
-                    Button("Remove this capture", role: .destructive) {
-                        item.state = .discarded; try? ctx.save(); dismiss()
-                    }
-                    .padding(.top, 8)
                 }
                 .padding(16)
             }
             .screenBackground()
-            .navigationTitle("Fix match")
+            .navigationTitle("Capture details")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+
+    private var icon: String {
+        switch item.state {
+        case .matched: return "checkmark.circle.fill"
+        case .needsReview: return "questionmark.circle.fill"
+        case .retake: return "camera.rotate.fill"
+        case .pending: return "hourglass"
+        default: return "xmark.circle.fill"
         }
     }
 
@@ -617,7 +789,9 @@ struct CorrectionSheet: View {
             HStack(spacing: 12) {
                 CardImage(ref: r).frame(width: 56)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(r.name).font(.pa(15, .bold)).foregroundStyle(Theme.text)
+                    let dn = CardNames.display(r)
+                    Text(dn.primary).font(.pa(15, .bold)).foregroundStyle(Theme.text)
+                    if let j = dn.secondary { Text(j).font(.pa(12)).foregroundStyle(Theme.secondary) }
                     Text("\(r.lang.label) · \(r.setName ?? r.setId) · No. \(r.localId)").font(.pa(12)).foregroundStyle(Theme.secondary)
                 }
                 Spacer()
@@ -713,7 +887,7 @@ struct ScanReviewView: View {
                 if let r = item.ref { CardImage(ref: r).frame(width: 48) }
                 else if let d = item.thumbnail, let img = UIImage(data: d) { Image(uiImage: img).resizable().scaledToFit().frame(width: 48) }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(item.ref?.name ?? "No match").font(.headline)
+                    Text(item.ref.map { CardNames.display($0).primary } ?? "No match").font(.headline)
                     if let r = item.ref { Text("\(r.lang.short) · \(r.setName ?? r.setId) · \(r.localId)").font(.caption).foregroundStyle(.secondary) }
                     Text(item.state.label).font(.caption2).foregroundStyle(item.state == .matched ? .green : .orange)
                 }
@@ -768,7 +942,7 @@ struct ScanReviewView: View {
             lines.append(.init(cardKey: r.key, name: r.name, variant: VariantLabel.describe(item.variantKey), condition: item.conditionRaw,
                                quantity: item.quantity, holdingId: item.committedHoldingId!))
         }
-        let remaining = allItems.filter { $0.sessionId == session.uid && ($0.state == .pending || $0.state == .matched || $0.state == .needsReview || $0.state == .failed) }
+        let remaining = allItems.filter { $0.sessionId == session.uid && ($0.state == .pending || $0.state == .matched || $0.state == .needsReview || $0.state == .failed || $0.state == .retake) }
         let prior = ScanReceipt.decode(session.receiptJSON)?.lines ?? []
         session.receiptJSON = ScanReceipt(lines: prior + lines, committedAt: Date()).encoded()
         session.committedAt = Date()

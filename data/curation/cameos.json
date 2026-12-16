@@ -1,0 +1,158 @@
+{
+ "_doc": "Verified cameo records: a Pokémon that is identifiable in another card's illustration and is not the card's named subject. Each record was reviewed by looking at the full card image; the highlight box is [x, y, width, height] as fractions of the full card image. Prints that CardCorpus lists as the same painting share the record. Coverage is a small researched start, not a complete catalog.",
+ "records": [
+  {
+   "id": "cameo-en-sv01-239-133",
+   "card": "en/sv01-239",
+   "artwork": "penny-8hmv",
+   "dex": 133,
+   "species": "Eevee",
+   "box": [
+    0.45,
+    0.15,
+    0.52,
+    0.75
+   ],
+   "evidence": "Eevee stands behind Penny (ears, face and ruff visible). Reviewed from the full card image.",
+   "status": "verified",
+   "reviewed": "2026-12-16",
+   "method": "visual review"
+  },
+  {
+   "id": "cameo-en-sv01-251-25",
+   "card": "en/sv01-251",
+   "artwork": "miriam-odkj",
+   "dex": 25,
+   "species": "Pikachu",
+   "box": [
+    0.74,
+    0.17,
+    0.2,
+    0.17
+   ],
+   "evidence": "Pikachu in the upper-right window. Reviewed from the full card image.",
+   "status": "verified",
+   "reviewed": "2026-12-16",
+   "method": "visual review"
+  },
+  {
+   "id": "cameo-en-sv02-269-25",
+   "card": "en/sv02-269",
+   "artwork": "iono-ajbs",
+   "dex": 25,
+   "species": "Pikachu",
+   "box": [
+    0.04,
+    0.28,
+    0.24,
+    0.19
+   ],
+   "evidence": "Pikachu on the left beside the desserts. Reviewed from the full card image.",
+   "status": "verified",
+   "reviewed": "2026-12-16",
+   "method": "visual review"
+  },
+  {
+   "id": "cameo-en-sv02-269-133",
+   "card": "en/sv02-269",
+   "artwork": "iono-ajbs",
+   "dex": 133,
+   "species": "Eevee",
+   "box": [
+    0.52,
+    0.69,
+    0.21,
+    0.17
+   ],
+   "evidence": "Eevee at the bottom, in front of the fruit. Reviewed from the full card image.",
+   "status": "verified",
+   "reviewed": "2026-12-16",
+   "method": "visual review"
+  },
+  {
+   "id": "cameo-en-sv02-270-39",
+   "card": "en/sv02-270",
+   "artwork": "saguaro-i38m",
+   "dex": 39,
+   "species": "Jigglypuff",
+   "box": [
+    0.65,
+    0.41,
+    0.31,
+    0.26
+   ],
+   "evidence": "Jigglypuff at the sink on the right. Reviewed from the full card image.",
+   "status": "verified",
+   "reviewed": "2026-12-16",
+   "method": "visual review"
+  },
+  {
+   "id": "cameo-en-sv05-211-94",
+   "card": "en/sv05-211",
+   "artwork": "morty-s-conviction-8ldr",
+   "dex": 94,
+   "species": "Gengar",
+   "box": [
+    0.3,
+    0.67,
+    0.66,
+    0.28
+   ],
+   "evidence": "Gengar grinning at the bottom of the scene. Reviewed from the full card image.",
+   "status": "verified",
+   "reviewed": "2026-12-16",
+   "method": "visual review"
+  },
+  {
+   "id": "cameo-en-sv06-219-129",
+   "card": "en/sv06-219",
+   "artwork": "lana-s-aid-njfb",
+   "dex": 129,
+   "species": "Magikarp",
+   "box": [
+    0.1,
+    0.59,
+    0.18,
+    0.15
+   ],
+   "evidence": "Magikarp in the river on the left. Reviewed from the full card image.",
+   "status": "verified",
+   "reviewed": "2026-12-16",
+   "method": "visual review"
+  },
+  {
+   "id": "cameo-en-sv06-218-25",
+   "card": "en/sv06-218",
+   "artwork": "kieran-7t96",
+   "dex": 25,
+   "species": "Pikachu",
+   "box": [
+    0.01,
+    0.39,
+    0.18,
+    0.18
+   ],
+   "evidence": "Pikachu at the left edge of the festival. Reviewed from the full card image.",
+   "status": "verified",
+   "reviewed": "2026-12-16",
+   "method": "visual review"
+  },
+  {
+   "id": "cameo-en-sv08-246-334",
+   "card": "en/sv08-246",
+   "artwork": "lisia-s-appeal-3ajc",
+   "dex": 334,
+   "species": "Altaria",
+   "box": [
+    0.04,
+    0.04,
+    0.32,
+    0.24
+   ],
+   "evidence": "Altaria (blue head, cotton wings) in the upper left. Reviewed from the full card image.",
+   "status": "verified",
+   "reviewed": "2026-12-16",
+   "method": "visual review"
+  }
+ ]
+}

@@ -10,16 +10,10 @@ struct ExploreView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                ZStack(alignment: .bottomLeading) {
-                    Theme.hero.frame(height: 200).clipShape(RoundedRectangle(cornerRadius: 26))
-                    VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 6) {
-                            Image(systemName: "moon.stars.fill").foregroundStyle(Theme.accent)
-                            Text("POCKET ARCHIVE").font(.pa(12, .heavy)).tracking(2).foregroundStyle(Theme.secondary)
-                        }
-                        Text("Every physical card,\nEnglish and Japanese.").font(.pa(28, .heavy)).foregroundStyle(Theme.text)
-                    }
-                    .padding(18)
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Explore").font(.pa(30, .heavy)).foregroundStyle(Theme.text)
+                    Spacer()
+                    ScopeBadge()
                 }
                 NavigationLink(value: Route.search) {
                     HStack(spacing: 10) {
@@ -50,10 +44,9 @@ struct ExploreView: View {
                     tile("square.stack.3d.down.right", "Printing explorer", "Editions & finishes", Theme.accent2, .printingExplorer)
                     tile("sparkles.rectangle.stack", "Finish guide", "Holo, reverse, stamps", Theme.blue, .finishGuide)
                     tile("theatermasks", "Card-show mode", "Wants at a glance", Theme.green, .cardShow)
+                    tile("square.grid.2x2", "Connecting art", "\(ConnectingArt.groups.count) verified groups", Theme.coral, .connectingArt)
+                    tile("heart.text.square", "Wishlist", "Targets & marketplace links", Theme.accent, .wishlist)
                 }
-
-                Text("Physical cards only. TCGdex is the catalog source; Pokémon TCG Pocket (a digital game) is excluded by catalog series.")
-                    .font(.pa(12)).foregroundStyle(Theme.secondary)
             }
             .padding(16)
         }
@@ -64,8 +57,8 @@ struct ExploreView: View {
 
     private func catalogCard(_ lang: CardLang) -> some View {
         HStack(spacing: 14) {
-            Text(lang.short).font(.pa(20, .heavy)).foregroundStyle(Theme.onAccent)
-                .frame(width: 54, height: 54)
+            Text(lang.short).font(.pa(17, .heavy)).foregroundStyle(Theme.onAccent)
+                .frame(width: 44, height: 44)
                 .background(LinearGradient(colors: lang == .en ? [Theme.accent, Theme.blue] : [Theme.accent2, Theme.coral], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 16))
             VStack(alignment: .leading, spacing: 3) {
                 Text("\(lang.label) Pokémon TCG").font(.pa(17, .bold)).foregroundStyle(Theme.text)
@@ -221,8 +214,10 @@ struct ArtistsView: View {
                     ForEach(groups[letter] ?? []) { a in
                         NavigationLink(value: Route.artist(a.name, a.credits)) {
                             HStack(spacing: 12) {
-                                Text(String(a.key.prefix(1)).uppercased()).font(.pa(16, .heavy)).foregroundStyle(Theme.onAccent)
-                                    .frame(width: 38, height: 38).background(Theme.accent.opacity(0.85), in: Circle())
+                                // Deterministic crop of one credited card's illustration (CardCorpus record), or initials.
+                                ArtworkCropThumb(picture: a.credits.lazy.compactMap { ArtistReps.match($0)?.rep.picture }.first,
+                                                 fallback: String(a.key.prefix(1)).uppercased(), size: 44)
+                                    .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(a.name).font(.pa(15, .semibold)).foregroundStyle(Theme.text)
                                     Text(a.langs.sorted { $0.rawValue < $1.rawValue }.map(\.label).joined(separator: " · ")).font(.pa(11)).foregroundStyle(Theme.secondary)
@@ -268,14 +263,23 @@ struct ArtistDetailView: View {
     @State private var loading = true
     @State private var errors: [String] = []
     @State private var gallery = true
+    @State private var showBinder = false
 
     var body: some View {
         let own = Ownership(holdings)
         let shown = cards.filter { app.scope.langs.contains($0.lang) }
+        let rep = credits.lazy.compactMap { ArtistReps.match($0) }.first
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(name).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
+                    HStack(spacing: 12) {
+                        ArtworkCropThumb(picture: rep?.rep.picture, fallback: String(name.prefix(1)).uppercased(), size: 64)
+                            .accessibilityHidden(true)
+                        Text(name).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
+                    }
+                    if rep != nil {
+                        Text("Thumbnail: a crop of one card credited to \(name), not a card scan.").font(.pa(11)).foregroundStyle(Theme.secondary)
+                    }
                     if credits.count > 1 { Text("Also credited as: \(credits.filter { $0 != name }.joined(separator: ", "))").font(.pa(12)).foregroundStyle(Theme.secondary) }
                     HStack(spacing: 16) {
                         stat("\(shown.count)", "printings")
@@ -284,6 +288,10 @@ struct ArtistDetailView: View {
                     }
                 }
                 ScopePicker()
+                Button { showBinder = true } label: { Label("Create artist binder", systemImage: "book.closed") }
+                    .buttonStyle(SecondaryButtonStyle())
+                    .disabled(loading)
+                    .accessibilityIdentifier("artist-binder")
                 Segmented(items: [(true, "Gallery"), (false, "Checklist")], selection: $gallery, compact: true)
                 ForEach(errors, id: \.self) { Text($0).font(.pa(12)).foregroundStyle(Theme.coral) }
                 if loading { ProgressView().frame(maxWidth: .infinity).padding() }
@@ -304,6 +312,10 @@ struct ArtistDetailView: View {
         .screenBackground()
         .navigationTitle("Artist")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showBinder) {
+            BinderStartSheet(preset: BinderRule(kind: .artist, credits: credits, artistId: rep?.id),
+                             presetName: "\(name) binder", presetRefs: cards, presetMode: .artwork)
+        }
         .task {
             guard cards.isEmpty else { return }
             var out: [CardRef] = []

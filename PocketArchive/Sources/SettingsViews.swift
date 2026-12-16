@@ -59,12 +59,11 @@ struct SettingsView: View {
                 Toggle("Confirm before removing copies", isOn: $app.settings.confirmRemovals)
             }
             Section {
-                Toggle("Capture automatically when a card is steady", isOn: $app.settings.scanAutoCapture)
                 Toggle("Haptics on capture", isOn: $app.settings.scanHaptics)
                 Picker("Match languages", selection: $app.settings.scanDefaultLanguage) { ForEach(LangScope.allCases) { Text($0.label).tag($0) } }
                 Toggle("Review before adding", isOn: $app.settings.scanReviewBeforeCommit)
             } header: { Text("Scanner") } footer: {
-                Text("Scans are drafts until you finish the review. Photos stay on this device.")
+                Text("The scanner captures only when you tap the shutter. Only the card inside the outline is analyzed. Scans are drafts until you finish the review; photos stay on this device.")
             }
             Section("Binder & printing") {
                 Picker("Paper", selection: $app.settings.paper) { ForEach(PaperPref.allCases) { Text($0.label).tag($0) } }
@@ -110,6 +109,7 @@ struct SettingsView: View {
             Section("About") {
                 Text("Card data & prices: TCGdex (tcgdex.dev). Extra English images: Pokémon TCG API image host, matched by set, number and name. Card data and pictures for cards TCGdex lacks: CardCorpus (cardcorpus.com, CC BY 4.0), each checked against the printed set, number and name. Pokédex data: PokéAPI. Pokémon and card images are © their owners; this is an unofficial fan app.")
                     .font(.footnote).foregroundStyle(.secondary)
+                NavigationLink("About the catalog & sources", value: Route.about)
                 NavigationLink("Data status", value: Route.dataStatus)
                 NavigationLink("Image health", value: Route.imageHealth)
                 NavigationLink("Image review (internal)", value: Route.imageReview)

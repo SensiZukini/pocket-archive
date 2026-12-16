@@ -68,6 +68,8 @@ final class AppState {
     var tab: AppTab = .explore
     var presentedCard: CardRef?
     var explorePath = NavigationPath()
+    /// Wishlist matches waiting to be offered (never applied automatically).
+    var fulfillmentOffers: [FulfillmentOffer] = []
     var settings: SettingsData {
         didSet {
             SettingsStore.save(settings, account: account)
@@ -117,9 +119,18 @@ final class AppState {
             explorePath.append(Route.set(lang, id))
         }
         if let c = value("-openCard") { open(key: c) }
-        if value("-openRoute") == "imageReview" {
-            tab = .explore
-            explorePath.append(Route.imageReview)
+        switch value("-openRoute") ?? "" {
+        case "imageReview": tab = .explore; explorePath.append(Route.imageReview)
+        case "binders": tab = .explore; explorePath.append(Route.binders)
+        case "wishlist": tab = .explore; explorePath.append(Route.wishlist)
+        case "connectingArt": tab = .explore; explorePath.append(Route.connectingArt)
+        case "settings": tab = .explore; explorePath.append(Route.settings)
+        case "about": tab = .explore; explorePath.append(Route.about)
+        case let r where r.hasPrefix("connecting:"): tab = .explore; explorePath.append(Route.connectingGroup(String(r.dropFirst(11))))
+        case let r where r.hasPrefix("cameos:"): if let d = Int(r.dropFirst(7)) { tab = .explore; explorePath.append(Route.cameos(d)) }
+        case let r where r.hasPrefix("species:"): if let d = Int(r.dropFirst(8)) { tab = .explore; explorePath.append(Route.species(d)) }
+        case let r where r.hasPrefix("artist:"): tab = .explore; let n = String(r.dropFirst(7)); explorePath.append(Route.artist(n, [n]))
+        default: break
         }
     }
 }
@@ -131,10 +142,16 @@ struct RootView: View {
     @Query private var holdings: [Holding]
     @Query private var profiles: [ProfileRecord]
     @State private var importMessage: String?
+    @State private var keyboardVisible = false
 
     var body: some View {
         @Bindable var app = app
-        ZStack(alignment: .bottom) {
+        // Shared shell: the tab content and the bar are laid out one above the other, so a scroll view
+        // ends exactly at the top of the bar (its raised Scan button included) on every screen and in
+        // every orientation. Earlier the bar floated over the content with a fixed 62 pt inset that did
+        // not count the raised button or the home-indicator area, so the last rows could only be seen
+        // while holding an over-scroll. The bar hides while the keyboard is up.
+        VStack(spacing: 0) {
             ZStack {
                 ForEach(AppTab.allCases) { tab in
                     Group {
@@ -149,11 +166,24 @@ struct RootView: View {
                         .accessibilityHidden(app.tab != tab)
                 }
             }
-            .safeAreaInset(edge: .bottom) { Color.clear.frame(height: 62) }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            BottomBar(selection: $app.tab, ownership: Ownership(holdings), avatar: profiles.first.flatMap { ProfileImages.avatar($0, account: app.account) })
+            if !keyboardVisible {
+                BottomBar(selection: $app.tab, ownership: Ownership(holdings), avatar: profiles.first.flatMap { ProfileImages.avatar($0, account: app.account) })
+                    .transition(.opacity)
+            }
         }
-        .ignoresSafeArea(.keyboard, edges: .bottom)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardVisible = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardVisible = false }
+        .onReceive(NotificationCenter.default.publisher(for: .holdingAdded)) { n in
+            guard let info = n.userInfo, let hid = info["holding"] as? UUID, let key = info["key"] as? String,
+                  let variant = info["variant"] as? String, let cond = (info["condition"] as? String).flatMap(Condition.init(rawValue:)) else { return }
+            guard !WishMatcher.candidates(cardKey: key, variantKey: variant, condition: cond, in: ctx).isEmpty else { return }
+            app.fulfillmentOffers.append(FulfillmentOffer(holdingId: hid, cardKey: key, variantKey: variant, condition: cond, cardName: info["name"] as? String ?? key))
+        }
+        .sheet(isPresented: Binding(get: { !app.fulfillmentOffers.isEmpty && app.presentedCard == nil }, set: { if !$0 { app.fulfillmentOffers.removeAll() } })) {
+            FulfillmentSheet(offers: app.fulfillmentOffers) { app.fulfillmentOffers.removeAll() }
+        }
         .onOpenURL { url in
             // pocketarchive://card/en/base1-4 opens that printing (shareable links, UI tests).
             guard url.scheme == "pocketarchive", url.host == "card" else { return }
@@ -239,6 +269,7 @@ struct BottomBar: View {
                         }
                         .foregroundStyle(selection == tab ? Theme.text : Theme.secondary)
                         .frame(maxWidth: .infinity, minHeight: 54)
+                        .padding(.top, 10)
                         .contentShape(Rectangle())
                     }
                 }
@@ -251,10 +282,14 @@ struct BottomBar: View {
         .padding(.horizontal, 4)
         .padding(.bottom, 2)
         .background(
+            // The panel starts 10 pt below the bar's top so the Scan button looks raised while staying
+            // inside the bar's own layout frame (it never overlaps scroll content).
             Theme.panel
                 .overlay(Rectangle().fill(Theme.border).frame(height: 1), alignment: .top)
+                .padding(.top, 10)
                 .ignoresSafeArea(edges: .bottom)
         )
+        .accessibilityIdentifier("bottom-bar")
     }
 
     private var scanButton: some View {
@@ -267,7 +302,6 @@ struct BottomBar: View {
             }
             Text("Scan").font(.pa(10, .semibold)).foregroundStyle(selection == .scan ? Theme.text : Theme.secondary)
         }
-        .offset(y: -8)
         .frame(maxWidth: .infinity)
     }
 
@@ -293,6 +327,7 @@ struct BottomBar: View {
                 .foregroundStyle(selection == .profile ? Theme.text : Theme.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: 54)
+        .padding(.top, 10)
         .accessibilityValue("Level \(ownership.level)")
     }
 }

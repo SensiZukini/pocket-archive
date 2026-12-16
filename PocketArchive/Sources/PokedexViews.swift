@@ -165,6 +165,7 @@ struct SpeciesDetailView: View {
     @State private var loading = true
     @State private var errors: [String] = []
     @State private var message: String?
+    @State private var binderMode: BinderMode?
 
     var body: some View {
         let s = SpeciesDB.shared.species(dexId)
@@ -214,8 +215,23 @@ struct SpeciesDetailView: View {
                     HStack(spacing: 10) {
                         Button { createMasterSet(s) } label: { Label("Master Set list", systemImage: "list.star") }
                             .buttonStyle(SecondaryButtonStyle())
-                        Button { createBinder(s, scoped) } label: { Label("Open in Binder", systemImage: "book.closed") }
-                            .buttonStyle(SecondaryButtonStyle())
+                        Menu {
+                            Button("Unique Artwork binder") { binderMode = .artwork }
+                            Button("Every Printing (master set) binder") { binderMode = .printing }
+                        } label: {
+                            Label("Create binder", systemImage: "book.closed")
+                                .font(.pa(15, .semibold)).foregroundStyle(Theme.text)
+                                .frame(maxWidth: .infinity, minHeight: 48)
+                                .background(Theme.deep, in: RoundedRectangle(cornerRadius: 14))
+                                .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.border))
+                        }
+                    }
+                    if Cameos.hasCameo(s.id, langs: app.scope.langs) {
+                        NavigationLink(value: Route.cameos(s.id)) {
+                            Label("Cameo cards (\(Cameos.forSpecies(s.id).count) verified)", systemImage: "eye")
+                        }
+                        .buttonStyle(SecondaryButtonStyle())
+                        .accessibilityIdentifier("cameo-cards")
                     }
                     if let message { Text(message).font(.pa(13)).foregroundStyle(Theme.green) }
                     ForEach(errors, id: \.self) { e in Text(e).font(.pa(12)).foregroundStyle(Theme.coral) }
@@ -231,7 +247,16 @@ struct SpeciesDetailView: View {
         .navigationTitle(s?.en ?? "Species")
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
+        .sheet(item: Binding(get: { binderMode.map { ModeBox(mode: $0) } }, set: { binderMode = $0?.mode })) { box in
+            if let s {
+                BinderStartSheet(preset: BinderRule(kind: .species, dexIds: [s.id]),
+                                 presetName: "\(s.en) \(box.mode == .artwork ? "artwork" : "master set")",
+                                 presetRefs: cards.filter { PhysicalPolicy.isPhysical($0) }, presetMode: box.mode)
+            }
+        }
     }
+
+    private struct ModeBox: Identifiable { let mode: BinderMode; var id: String { mode.rawValue } }
 
     private func evolutions(_ s: Species) -> some View {
         let prev = s.from.flatMap { SpeciesDB.shared.species($0) }

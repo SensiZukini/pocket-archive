@@ -180,6 +180,16 @@ final class ListEntry {
     var priority: Int = 2
     var notes: String = ""
     var addedAt: Date = Date()
+    /// Wishlist target (see Wishlist.swift). All defaulted for lightweight migration.
+    var targetKindRaw: String = "printing"
+    var variantKey: String = ""
+    var artworkId: String = ""
+    var languagesCSV: String = ""
+    var conditionMin: String = ""
+    var fulfilledQty: Int = 0
+    var stateRaw: String = "open"
+    var historyJSON: String = "[]"
+    var updatedAt: Date = Date()
 
     init(listId: UUID, ref: CardRef) {
         self.uid = UUID()
@@ -191,10 +201,20 @@ final class ListEntry {
     var ref: CardRef? { try? JSONDecoder().decode(CardRef.self, from: Data(refJSON.utf8)) }
 }
 
-/// One binder pocket. An empty `cardKey` is an intentional blank pocket.
+/// One binder pocket. A nil `ref` is an intentional blank pocket. A pocket only references a card
+/// (an exact printing, optionally an exact variant, or an artwork target); it never creates inventory.
 struct BinderSlot: Codable, Hashable, Identifiable {
     var id = UUID()
     var ref: CardRef?
+    /// Unique Artwork mode: verified shared-artwork id; `alts` are the other printings of it in scope.
+    var artwork: String? = nil
+    var alts: [CardRef]? = nil
+    /// Every Printing mode: the catalog variant key this pocket is for (finish/stamp/edition).
+    var variantKey: String? = nil
+    /// Locked pockets keep their position through sorting, mode changes and updates.
+    var locked: Bool? = nil
+
+    var isLocked: Bool { locked == true }
 }
 
 @Model
@@ -208,6 +228,13 @@ final class Binder {
     var slotsJSON: String = "[]"
     var createdAt: Date = Date()
     var updatedAt: Date = Date()
+    /// Binder Studio (all defaulted for lightweight migration; see BinderModel.swift).
+    var modeRaw: String = "custom"
+    var pagesJSON: String = ""
+    var unplacedJSON: String = "[]"
+    var representativeRaw: String = "owned"
+    var optionsJSON: String = ""
+    var ruleJSON: String = ""
 
     init(name: String, source: String, scope: LangScope, columns: Int = 3, rows: Int = 3, refs: [CardRef]) {
         self.uid = UUID()
@@ -294,6 +321,7 @@ enum CollectionOps {
             lot.updatedAt = Date()
             log("Added \(variant.label)", ref: ref, in: ctx)
             try? ctx.save()
+            notifyAdded(lot, ref: ref)
             return lot
         }
         let h = Holding(cardKey: key, variant: variant, quantity: quantity, condition: condition)
@@ -308,6 +336,7 @@ enum CollectionOps {
         ctx.insert(h)
         log(graded ? "Added graded \(company) \(grade)" : "Added \(variant.label)", ref: ref, in: ctx)
         try? ctx.save()
+        notifyAdded(h, ref: ref)
         return h
     }
 
@@ -328,6 +357,7 @@ enum CollectionOps {
             lot.updatedAt = Date()
             log("Added \(VariantLabel.describe(vk))", ref: ref, in: ctx)
             try? ctx.save()
+            notifyAdded(lot, ref: ref)
             return lot
         }
         let h = Holding(cardKey: key, variantKey: vk, quantity: quantity, condition: condition)
@@ -335,7 +365,15 @@ enum CollectionOps {
         ctx.insert(h)
         log(scanSession == nil ? "Added \(VariantLabel.describe(vk))" : "Added from scan", ref: ref, in: ctx)
         try? ctx.save()
+        notifyAdded(h, ref: ref)
         return h
+    }
+
+    /// Lets the shell offer wishlist fulfillment for a matching copy (never applied automatically).
+    static func notifyAdded(_ h: Holding, ref: CardRef) {
+        NotificationCenter.default.post(name: .holdingAdded, object: nil, userInfo: [
+            "holding": h.uid, "key": h.cardKey, "variant": h.variantRaw, "condition": h.conditionRaw, "name": CardNames.display(ref).primary
+        ])
     }
 
     static func decrement(_ h: Holding, ref: CardRef?, in ctx: ModelContext) {
@@ -492,11 +530,12 @@ final class ProfileRecord {
 }
 
 enum ScanItemState: String, Codable {
-    case pending, matched, needsReview, failed, committed, discarded
+    case pending, matched, needsReview, failed, retake, committed, discarded
     var label: String {
         switch self {
-        case .pending: return "Pending"; case .matched: return "Matched"; case .needsReview: return "Needs review"
-        case .failed: return "Failed"; case .committed: return "Added"; case .discarded: return "Removed"
+        case .pending: return "Processing"; case .matched: return "Strong match"; case .needsReview: return "Needs confirmation"
+        case .failed: return "No reliable match"; case .retake: return "Retake recommended"
+        case .committed: return "Added"; case .discarded: return "Removed"
         }
     }
 }

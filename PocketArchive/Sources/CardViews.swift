@@ -114,14 +114,14 @@ struct CardTile: View {
                     }
                 }
             HStack(alignment: .firstTextBaseline) {
-                Text(ref.name).font(.pa(14, .bold)).foregroundStyle(Theme.text).lineLimit(1)
+                CardTitle(ref: ref, size: 14)
                 Spacer(minLength: 4)
                 if let price {
                     Text(price).font(.pa(13, .semibold)).monospacedDigit().foregroundStyle(Theme.green)
                 }
             }
             HStack(spacing: 6) {
-                Text(ref.localId).font(.pa(12, .medium)).monospacedDigit()
+                Text(CatalogCorrections.printedNumber(ref.key) ?? ref.localId).font(.pa(12, .medium)).monospacedDigit()
                 Text(ref.lang.short)
                     .font(.pa(10, .heavy))
                     .padding(.horizontal, 5).padding(.vertical, 1)
@@ -229,7 +229,7 @@ struct CardGridSection: View {
     private func sorted(_ list: [CardRef]) -> [CardRef] {
         switch sort {
         case .number: return list.sorted { $0.setId == $1.setId ? naturalLess($0.localId, $1.localId) : naturalLess($0.setId, $1.setId) }
-        case .name: return list.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        case .name: return list.sorted { CardNames.display($0).primary.localizedStandardCompare(CardNames.display($1).primary) == .orderedAscending }
         case .set: return list.sorted { ($0.setName ?? $0.setId).localizedStandardCompare($1.setName ?? $1.setId) == .orderedAscending }
         }
     }
@@ -242,8 +242,8 @@ struct CardRow: View {
         HStack(spacing: 12) {
             CardImage(ref: ref).frame(width: 52)
             VStack(alignment: .leading, spacing: 4) {
-                Text(ref.name).font(.pa(15, .bold)).foregroundStyle(Theme.text).lineLimit(1)
-                Text("\(ref.lang.short) · \(ref.setName ?? ref.setId) · \(ref.localId)")
+                CardTitle(ref: ref, size: 15)
+                Text("\(ref.lang.short) · \(ref.setName ?? ref.setId) · \(CatalogCorrections.printedNumber(ref.key) ?? ref.localId)")
                     .font(.pa(13)).foregroundStyle(Theme.secondary).lineLimit(1)
             }
             Spacer()

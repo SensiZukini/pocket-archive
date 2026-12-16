@@ -19,7 +19,7 @@ struct SearchView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                SearchField(placeholder: "Card name, 日本語名, number…", text: $query)
+                SearchField(placeholder: "Card name in English or 日本語", text: $query)
                     .onSubmit { run(query, remember: true) }
                     .submitLabel(.search)
                 ScopePicker()
@@ -123,6 +123,12 @@ struct SearchView: View {
             } catch {
                 failures.append("\(lang.label): \(error.localizedDescription)")
             }
+        }
+        // Japanese cards also match their reviewed English name (e.g. a Trainer's English title).
+        if app.scope.langs.contains(.ja) {
+            let known = Set(out.map(\.key))
+            let extra = CardNames.keys(matchingEnglish: trimmed, limit: 24).filter { !known.contains($0) }
+            if !extra.isEmpty { out += await BinderSourceLoader.fetch(keys: extra, langs: [.ja]).0.physicalOnly() }
         }
         if Task.isCancelled { return }
         results = out

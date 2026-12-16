@@ -138,8 +138,9 @@ enum ImageResolver {
         case .tcgdex: return "Image: TCGdex"
         case .repaired: return "Image: TCGdex file for this set and number (not listed by the API; validated)"
         case .fallback(let u):
-            return u.host?.contains("pokemontcg") == true
-                ? "Image: Pokémon TCG API (matched by set, number and name)" : "Image: manual correction (validated)"
+            if u.host?.contains("pokemontcg") == true { return "Image: Pokémon TCG API (matched by set, number and name)" }
+            if u.host == "img.cardcorpus.com" { return "Image: CardCorpus, chosen in a reviewed correction (exact printing, checked by eye)" }
+            return "Image: manual correction (validated)"
         case .cardcorpus: return "Image: CardCorpus (identity checked against set, number and name; validated)"
         case .none(let r): return r
         }

@@ -1,15 +1,15 @@
 # Image coverage report
 
-Generated 2026-12-16T02:41:27Z by `python -m pa_sync image-repair`. Every number below comes from fetching the exact URL the app loads and validating its bytes.
+Generated 2026-12-16T04:08:03Z by `python -m pa_sync image-repair`. Every number below comes from fetching the exact URL the app loads and validating its bytes.
 
 ## English
 
 | | count |
 |---|---:|
 | Eligible physical cards | 21439 |
-| Validated image | 21433 (99.97%) |
+| Validated image | 21437 (99.99%) |
 | Unresolved | 1 |
-| Candidate awaiting identity review | 5 |
+| Candidate awaiting identity review | 1 |
 | Suspected placeholder / wrong art | 0 |
 | Excluded non-physical (TCG Pocket) | 2480 |
 
@@ -17,8 +17,8 @@ Coverage dashboard (separate states; never summed into one "complete" figure):
 
 | state | cards |
 |---|---:|
-| exact verified | 21433 |
-| awaiting identity review | 5 |
+| exact verified | 21437 |
+| awaiting identity review | 1 |
 | reference page only | 0 |
 | permission unresolved | 0 |
 | deferred rate limited | 0 |
@@ -26,7 +26,7 @@ Coverage dashboard (separate states; never summed into one "complete" figure):
 | rejected candidate | 0 |
 | no source | 1 |
 
-Variant level (on cards with a verified image): 9851 variants are the printing's only listed variant, so the image is that exact variant; 25952 variants share their printing's base image and are labelled "Base-printing image; finish not shown" (not counted as exact variant scans).
+Variant level (on cards with a verified image): 9855 variants are the printing's only listed variant, so the image is that exact variant; 25952 variants share their printing's base image and are labelled "Base-printing image; finish not shown" (not counted as exact variant scans).
 
 By era: | era | exact verified | awaiting identity review | reference page only | permission unresolved | deferred rate limited | broken url | rejected candidate | no source |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -40,26 +40,26 @@ By era: | era | exact verified | awaiting identity review | reference page only 
 | hgss | 439 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | lc | 110 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mc | 166 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| me | 1442 | 3 | 0 | 0 | 0 | 0 | 0 | 1 |
+| me | 1444 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | misc | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | neo | 383 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pl | 533 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | pop | 193 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | sm | 2918 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| sv | 3696 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| sv | 3698 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | swsh | 3675 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | tk | 475 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | xy | 1932 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-Before this repair: 20619 of 21439 cards had an image URL (19810 listed by TCGdex, 809 English fallbacks), 820 had none; the listed URLs were not byte-validated before this repair. After: 21433 validated (+814), 1 unresolved.
+Before this repair: 20619 of 21439 cards had an image URL (19810 listed by TCGdex, 809 English fallbacks), 820 had none; the listed URLs were not byte-validated before this repair. After: 21437 validated (+818), 1 unresolved.
 
-By source: cardcorpus 753, pokemontcg 808, tcgdex 19806, tcgdex-cdn 66
+By source: cardcorpus 753, manual 4, pokemontcg 808, tcgdex 19806, tcgdex-cdn 66
 
-Repairs by category: A 68, C 753
+Repairs by category: A 68, C 753, manual 4
 
-Unresolved by issue: identity_review 5, no_source 1
+Unresolved by issue: identity_review 1, no_source 1
 
-Variants: 35803 on cards with a validated image; 9851 are the card's only listed variant (the image is that printing); 25952 share one image across editions/finishes and are labelled "Base-printing image; finish not shown".
+Variants: 35807 on cards with a validated image; 9855 are the card's only listed variant (the image is that printing); 25952 share one image across editions/finishes and are labelled "Base-printing image; finish not shown".
 
 Edition stamp check (cards that list a 1st Edition variant): {'1st-edition': 937, 'no-1st-edition-stamp': 2}. 1239 Unlimited/other variants share a 1st Edition image; the app says so on those cards.
 
@@ -67,8 +67,7 @@ Sets with gaps (top 40 of 68; full list in `image_coverage.json`, every card in 
 
 | set | serie | cards | unresolved | repaired | fallback |
 |---|---|---:|---:|---:|---:|
-| 30th-c 30th Classic Collection | me | 30 | 3 | 0 | 27 |
-| mfb My First Battle | sv | 34 | 2 | 0 | 32 |
+| 30th-c 30th Classic Collection | me | 30 | 1 | 2 | 27 |
 | mep MEP Black Star Promos | me | 119 | 1 | 40 | 78 |
 | 2011bw McDonald's Collection 2011 | mc | 12 | 0 | 0 | 12 |
 | 2012bw McDonald's Collection 2012 | mc | 12 | 0 | 0 | 12 |
@@ -94,6 +93,7 @@ Sets with gaps (top 40 of 68; full list in `image_coverage.json`, every card in 
 | exu Unseen Forces Unown Collection | ex | 28 | 0 | 0 | 28 |
 | hgssp HGSS Black Star Promos | hgss | 25 | 0 | 0 | 9 |
 | mee Mega Evolution Energy | me | 16 | 0 | 0 | 16 |
+| mfb My First Battle | sv | 34 | 0 | 2 | 32 |
 | miscp Miscellaneous Promos | misc | 1 | 0 | 0 | 1 |
 | pl2 Rising Rivals | pl | 120 | 0 | 0 | 1 |
 | pop6 POP Series 6 | pop | 17 | 0 | 0 | 2 |
@@ -113,9 +113,9 @@ Sets with gaps (top 40 of 68; full list in `image_coverage.json`, every card in 
 | | count |
 |---|---:|
 | Eligible physical cards | 13361 |
-| Validated image | 13208 (98.85%) |
+| Validated image | 13215 (98.91%) |
 | Unresolved | 1 |
-| Candidate awaiting identity review | 152 |
+| Candidate awaiting identity review | 145 |
 | Suspected placeholder / wrong art | 0 |
 | Excluded non-physical (TCG Pocket) | 0 |
 
@@ -123,8 +123,8 @@ Coverage dashboard (separate states; never summed into one "complete" figure):
 
 | state | cards |
 |---|---:|
-| exact verified | 13208 |
-| awaiting identity review | 152 |
+| exact verified | 13215 |
+| awaiting identity review | 145 |
 | reference page only | 0 |
 | permission unresolved | 0 |
 | deferred rate limited | 0 |
@@ -132,7 +132,7 @@ Coverage dashboard (separate states; never summed into one "complete" figure):
 | rejected candidate | 0 |
 | no source | 1 |
 
-Variant level (on cards with a verified image): 10682 variants are the printing's only listed variant, so the image is that exact variant; 5570 variants share their printing's base image and are labelled "Base-printing image; finish not shown" (not counted as exact variant scans).
+Variant level (on cards with a verified image): 10688 variants are the printing's only listed variant, so the image is that exact variant; 5572 variants share their printing's base image and are labelled "Base-printing image; finish not shown" (not counted as exact variant scans).
 
 By era: | era | exact verified | awaiting identity review | reference page only | permission unresolved | deferred rate limited | broken url | rejected candidate | no source |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -141,24 +141,24 @@ By era: | era | exact verified | awaiting identity review | reference page only 
 | M | 2171 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PCG | 704 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
 | PMCG | 410 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
-| S | 1971 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SM | 3138 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SV | 3717 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| S | 1975 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SM | 3139 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SV | 3718 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | VS | 141 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | XY | 61 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| e | 482 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| e | 483 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 | neo | 253 | 69 | 0 | 0 | 0 | 0 | 0 | 1 |
 | web | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-Before this repair: 4010 of 13361 cards had an image URL (4010 listed by TCGdex), 9351 had none; the listed URLs were not byte-validated before this repair. After: 13208 validated (+9198), 1 unresolved.
+Before this repair: 4010 of 13361 cards had an image URL (4010 listed by TCGdex), 9351 had none; the listed URLs were not byte-validated before this repair. After: 13215 validated (+9205), 1 unresolved.
 
-By source: cardcorpus 5625, tcgdex 4010, tcgdex-cdn 3573
+By source: cardcorpus 5625, manual 9, tcgdex 4010, tcgdex-cdn 3571
 
-Repairs by category: A 3577, C 5625
+Repairs by category: A 3575, C 5625, manual 9
 
-Unresolved by issue: identity_review 152, ja_no_license 1
+Unresolved by issue: identity_review 145, ja_no_license 1
 
-Variants: 16252 on cards with a validated image; 10682 are the card's only listed variant (the image is that printing); 5570 share one image across editions/finishes and are labelled "Base-printing image; finish not shown".
+Variants: 16260 on cards with a validated image; 10688 are the card's only listed variant (the image is that printing); 5572 share one image across editions/finishes and are labelled "Base-printing image; finish not shown".
 
 Edition stamp check (cards that list a 1st Edition variant): {'1st-edition': 1502, 'no-1st-edition-stamp': 46}. 2602 Unlimited/other variants share a 1st Edition image; the app says so on those cards.
 
@@ -175,7 +175,6 @@ Sets with gaps (top 40 of 93; full list in `image_coverage.json`, every card in 
 | neo3 めざめる伝説 | neo | 57 | 8 | 0 | 49 |
 | PCG2 蒼空の激突 | PCG | 82 | 4 | 0 | 78 |
 | PCG6 ホロンの研究塔 | PCG | 86 | 4 | 0 | 82 |
-| S8 フュージョンアーツ | S | 129 | 4 | 115 | 10 |
 | E2 地図にない町 | e | 92 | 3 | 0 | 89 |
 | E3 海からの風 | e | 90 | 3 | 0 | 87 |
 | E5 神秘なる山 | e | 91 | 3 | 0 | 88 |
@@ -184,17 +183,15 @@ Sets with gaps (top 40 of 93; full list in `image_coverage.json`, every card in 
 | PCG7 ホロンの幻影 | PCG | 52 | 2 | 0 | 50 |
 | PCG9 さいはての攻防 | PCG | 68 | 2 | 0 | 66 |
 | VS1 ポケモンカード★VS | VS | 143 | 2 | 0 | 141 |
-| E4 裂けた大地 | e | 91 | 1 | 0 | 90 |
 | PCG5 まぼろしの森 | PCG | 86 | 1 | 0 | 85 |
 | PCG8 きせきの結晶 | PCG | 75 | 1 | 0 | 74 |
 | PMCG3 化石の秘密 | PMCG | 48 | 1 | 0 | 47 |
-| SM12a TAG TEAM GX タッグオールスターズ | SM | 226 | 1 | 210 | 15 |
-| SV-P スカーレット&バイオレット プロモカード | SV | 288 | 1 | 0 | 287 |
 | ADV1 拡張パック | ADV | 55 | 0 | 0 | 55 |
 | BW8a ラセンフォース | BW | 58 | 0 | 0 | 58 |
 | CP1 マグマ団VSアクア団 ダブルクライシス | XY | 34 | 0 | 0 | 34 |
 | CP2 伝説キラコレクション | XY | 27 | 0 | 0 | 27 |
 | E1 基本拡張パック | e | 128 | 0 | 0 | 128 |
+| E4 裂けた大地 | e | 91 | 0 | 1 | 90 |
 | M-P メガ プロモカード | M | 132 | 0 | 0 | 132 |
 | M1L メガブレイブ | M | 92 | 0 | 0 | 92 |
 | M1S メガシンフォニア | M | 92 | 0 | 92 | 0 |
@@ -206,3 +203,6 @@ Sets with gaps (top 40 of 93; full list in `image_coverage.json`, every card in 
 | M6 ストームエメラルダ | M | 113 | 0 | 0 | 113 |
 | M6a 30th CELEBRATION | M | 176 | 0 | 0 | 176 |
 | MBG スターターセットMEGA メガゲンガーex | M | 22 | 0 | 0 | 22 |
+| MC スタートデッキ100 バトルコレクション | M | 774 | 0 | 0 | 774 |
+| MF 30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー | M | 49 | 0 | 0 | 49 |
+| PCG1 伝説の飛翔 | PCG | 82 | 0 | 0 | 82 |

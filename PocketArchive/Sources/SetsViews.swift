@@ -27,6 +27,11 @@ enum Route: Hashable {
     case imageReview
     case family(name: String, dexIds: [Int])
     case artist(String, [String])
+    case wishlist
+    case connectingArt
+    case connectingGroup(String)
+    case cameos(Int)
+    case about
 }
 
 extension View {
@@ -57,6 +62,11 @@ extension View {
             case .imageReview: ImageReviewView()
             case .family(let n, let d): CardFamilyView(name: n, dexIds: d)
             case .artist(let n, let c): ArtistDetailView(name: n, credits: c)
+            case .wishlist: WishlistView()
+            case .connectingArt: ConnectingArtView()
+            case .connectingGroup(let id): ConnectingGroupView(groupId: id)
+            case .cameos(let d): CameoCardsView(dexId: d)
+            case .about: AboutView()
             }
         }
     }
@@ -97,7 +107,7 @@ struct SeriesListView: View {
                     LazyVStack(spacing: 14) {
                         ForEach(filtered) { s in
                             NavigationLink(value: Route.serie(lang, s.id)) {
-                                BannerPanel(logo: s.logo, title: s.name, subtitle: "Series · \(s.id.uppercased())")
+                                BannerPanel(asset: LogoRegistry.serie(lang, s.id, catalogLogo: s.logo), title: s.name, subtitle: "Series · \(s.id.uppercased())")
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel("\(s.name), \(lang.label) series")
@@ -121,7 +131,7 @@ struct SeriesListView: View {
 }
 
 struct BannerPanel: View {
-    let logo: String?
+    let asset: LogoAsset
     let title: String
     let subtitle: String
     var trailing: String? = nil
@@ -130,26 +140,13 @@ struct BannerPanel: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ZStack {
-                LinearGradient(colors: [Theme.selected, Theme.panel], startPoint: .topLeading, endPoint: .bottom)
-                if let url = logoURL(logo) {
-                    AsyncImage(url: url) { img in
-                        img.resizable().aspectRatio(contentMode: .fit)
-                    } placeholder: { Color.clear }
-                    .padding(18)
-                } else {
-                    Text(title).font(.pa(22, .heavy)).foregroundStyle(Theme.text.opacity(0.85))
-                        .multilineTextAlignment(.center).padding()
-                }
-                if let trailing {
-                    VStack { HStack { Spacer()
+            LogoView(asset: asset, height: 110)
+                .overlay(alignment: .topTrailing) {
+                    if let trailing {
                         Text(trailing).font(.pa(11, .heavy)).foregroundStyle(Theme.deep)
-                            .padding(.horizontal, 8).padding(.vertical, 4).background(Theme.text, in: Capsule())
-                    }; Spacer() }.padding(10)
+                            .padding(.horizontal, 8).padding(.vertical, 4).background(Theme.text, in: Capsule()).padding(10)
+                    }
                 }
-            }
-            .frame(height: 120)
-            .clipped()
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.pa(17, .bold)).foregroundStyle(Theme.text).lineLimit(2)
                 Text(subtitle).font(.pa(13)).foregroundStyle(Theme.secondary)
@@ -195,7 +192,7 @@ struct SerieDetailView: View {
                             let total = set.cardCount?.total ?? 0
                             let have = ownedBySet[set.id]?.count ?? 0
                             NavigationLink(value: Route.set(lang, set.id)) {
-                                BannerPanel(logo: set.logo, title: set.name,
+                                BannerPanel(asset: LogoRegistry.set(lang, set.id, catalogLogo: set.logo), title: set.name,
                                             subtitle: total > 0 ? "\(total) cards (\(set.cardCount?.official ?? total) numbered)" : "Card count unavailable",
                                             trailing: set.id.uppercased(),
                                             progress: total > 0 ? Double(have) / Double(total) : nil,
@@ -239,10 +236,8 @@ struct SetDetailView: View {
                     let own = Ownership(holdings)
                     let have = refs.filter { own.owns($0.key) }.count
                     VStack(spacing: 12) {
-                        if let url = logoURL(set.logo) {
-                            AsyncImage(url: url) { $0.resizable().aspectRatio(contentMode: .fit) } placeholder: { Color.clear }
-                                .frame(height: 90)
-                        }
+                        let asset = LogoRegistry.set(lang, set.id, catalogLogo: set.logo)
+                        if asset != .none { LogoView(asset: asset, height: 96).clipShape(RoundedRectangle(cornerRadius: 14)) }
                         Text(set.name).font(.pa(26, .heavy)).foregroundStyle(Theme.text).multilineTextAlignment(.center)
                         Text([set.serie?.name, set.releaseDate.map { "Released \($0)" }, lang.label].compactMap { $0 }.joined(separator: " · "))
                             .font(.pa(13)).foregroundStyle(Theme.secondary).multilineTextAlignment(.center)

@@ -36,7 +36,7 @@ struct SettingsData: Codable, Equatable {
     var hideValues = false
     var confirmRemovals = true
     // Scanner
-    var scanAutoCapture = true
+    var scanAutoCapture = false   // retired: the scanner is manual-only; kept so older settings files decode
     var scanHaptics = true
     var scanDefaultLanguage: LangScope = .both
     var scanReviewBeforeCommit = true

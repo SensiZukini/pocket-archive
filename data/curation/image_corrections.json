@@ -1,3 +1,107 @@
 {
-  "_doc": "Manual image corrections, keyed by card key (e.g. en/base1-4). They win over every automatic source and are never overwritten. {\"url\": \"<TCGdex base or full URL>\", \"note\": \"why\", \"match\": \"exact_printing\"} uses that image (it is still validated). {\"unresolved\": \"why\"} holds back a wrong image. Only add a URL from a source whose terms permit it (docs/IMAGES.md)."
+ "_doc": "Manual image corrections, keyed by card key (e.g. en/base1-4). They win over every automatic source and are never overwritten. {\"url\": \"<TCGdex base or full URL>\", \"note\": \"why\", \"match\": \"exact_printing\"} uses that image (it is still validated). {\"unresolved\": \"why\"} holds back a wrong image. Only add a URL from a source whose terms permit it (docs/IMAGES.md).",
+ "en/30th-c-019": {
+  "url": "https://img.cardcorpus.com/s1/960/b0d07bbc4c51adcad3f8e92eedcd5997.avif",
+  "source_id": "english/30th-celebration/99",
+  "note": "Top piece of Darkrai & Cresselia LEGEND with the Pikachu 30th stamp, printed 99/102. TCGdex lists no attacks on 30th-c-019 (the top piece) and attacks on 020; CardCorpus pieces position 1 = 99/102; TCGdex TCGplayer product 716199 (TOP). Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "en/30th-c-022": {
+  "url": "https://img.cardcorpus.com/s1/960/88cd1ed153677199ad3c7f4d6790b2f9.avif",
+  "source_id": "english/30th-celebration/106-palkia-lv-x",
+  "note": "Palkia LV.X with the Pikachu 30th stamp, printed 106/106; HP 120 and attack Hydro Reflect match the TCGdex record (whose name drops LV.X). Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "en/mfb-22": {
+  "url": "https://img.cardcorpus.com/s1/960/89dc5eec40807805ef8fe6775a223a3c.avif",
+  "source_id": "english/my-first-battle/electrode",
+  "note": "Electrode, HP 80, Speed Attack / Single Shot Blast as in the TCGdex record; the card prints NO.0101. TCGdex dexId 130 is wrong (catalog correction). Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "en/mfb-31": {
+  "url": "https://img.cardcorpus.com/s1/960/c77924a85d5b015a5c63d6d60a36598b.avif",
+  "source_id": "english/my-first-battle/lapras",
+  "note": "Lapras, HP 110, Surf as in the TCGdex record; the card prints NO.0131. TCGdex dexId 129 is wrong (catalog correction). Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "ja/SM12a-217": {
+  "url": "https://img.cardcorpus.com/s1/960/9f4db6f777576b1e2f378802b0cd8481.avif",
+  "source_id": "japanese/tag-team-gx-all-stars/217",
+  "note": "Printed 217/173 HR メルメタルGX (Melmetal-GX). The catalog name ルカリオ&メルメタルGX is wrong (catalog correction). Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "ja/SV-P-132": {
+  "url": "https://img.cardcorpus.com/s1/960/c50713db3c47f390de91486dde8e73c3.avif",
+  "source_id": "japanese/scarlet-violet-promos/132",
+  "note": "ダストダス (Garbodor) 132/SV-P, prints NO.569; TCGdex dexId 659 is wrong. Official page card/44841. Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "ja/E4-070": {
+  "url": "https://img.cardcorpus.com/s1/960/d90a77153ea4dbb3575e3cbeed0e61e9.avif",
+  "source_id": "japanese/split-earth/070",
+  "note": "ちていのかせき (Buried Fossil) 070/088, HP 30, Colorless, たねポケモン. CardCorpus's trainer type is not used; the catalog name 埋もれた化石 is corrected to the printed name. Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "ja/S8-126": {
+  "url": "https://img.cardcorpus.com/s1/960/7981ff599064beeb2d8f5acc3bfeae41.avif",
+  "source_id": "japanese/fusion-arts/127",
+  "note": "トレーニングコート (Training Court); the card prints 127/100. TCGdex numbers it 126; the key is kept so ownership stays on this card (catalog correction). Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "ja/S8-127": {
+  "url": "https://img.cardcorpus.com/s1/960/2fd536c8d4d808a606b5e03227a06000.avif",
+  "source_id": "japanese/fusion-arts/128",
+  "note": "基本草エネルギー (Grass Energy); the card prints 128/100 (TCGdex 127). Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "ja/S8-128": {
+  "url": "https://img.cardcorpus.com/s1/960/bbf1cfd6523f1f22b2c61fd5f6b31f5c.avif",
+  "source_id": "japanese/fusion-arts/129",
+  "note": "基本炎エネルギー (Fire Energy); the card prints 129/100 (TCGdex 128). Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "ja/S8-129": {
+  "url": "https://img.cardcorpus.com/s1/960/913bb84b2619ae5593e19bdf19adf419.avif",
+  "source_id": "japanese/fusion-arts/126",
+  "note": "パワータブレット (Power Tablet); the card prints 126/100 (TCGdex 129). Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "ja/S8b-056": {
+  "url": "https://img.cardcorpus.com/s1/960/a4bc35902c6d74e7b852604a5433bc28.avif",
+  "source_id": "japanese/vmax-climax/056",
+  "note": "Morpeko V-UNION piece 1 (056/184). The TCGdex CDN file showed the whole assembled V-UNION instead of this piece. Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ },
+ "ja/S8b-226": {
+  "url": "https://img.cardcorpus.com/s1/960/5dada02dada9934e15df646b56ed7ee7.avif",
+  "source_id": "japanese/vmax-climax/226",
+  "note": "Morpeko V-UNION piece 1 (226/184). The TCGdex CDN file showed the whole assembled V-UNION instead of this piece. Picture inspected 2026-12-16.",
+  "match": "exact_printing",
+  "source": "cardcorpus",
+  "reviewed": "2026-12-16"
+ }
 }

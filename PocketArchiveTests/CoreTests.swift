@@ -119,14 +119,16 @@ final class CoreTests: XCTestCase {
     /// The binder PDF downloads through the same resolver and embeds real images (network: live CDN).
     func testBinderPDFEmbedsResolvedImages() async throws {
         var s = PrintSettings(); s.calibration = false
-        let g = Geometry.compute(s, wantCols: 3, wantRows: 3)
         let repairedKey = try XCTUnwrap(ImageResolver.manifest.repair.keys.sorted().first)
         let (rl, rid) = try XCTUnwrap(CardRef.parse(key: repairedKey))
-        let refs: [CardRef?] = [
+        let refs: [CardRef] = [
             CardRef(lang: .en, cardId: "base1-4", name: "Charizard", localId: "4", image: "https://assets.tcgdex.net/en/base/base1/4", setId: "base1", setName: "Base Set"),
             CardRef(lang: rl, cardId: rid, name: "repaired", localId: "", image: nil, setId: "", setName: nil),
         ]
-        var job = PrintJob(title: "Test", settings: s, geometry: g, pages: [refs], owned: [])
+        let binder = Binder(name: "Test", source: "test", scope: .both, columns: 3, rows: 3, refs: refs)
+        var job = PrintJob.make(binder: binder, settings: s, own: Ownership([]))
+        XCTAssertEqual(job.sheets.count, 1, "a 3×3 page fits A4 at actual size on one sheet")
+        XCTAssertTrue(job.sheets[0].isActualSize)
         await job.loadImages { _ in }
         XCTAssertNotNil(job.images["en/base1-4"], "old card image must download for the PDF")
         XCTAssertNotNil(job.images[repairedKey], "repaired card image must download for the PDF")

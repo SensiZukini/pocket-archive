@@ -229,7 +229,7 @@ struct ListDetailView: View {
                     if list.kind != .dynamic && !refs.isEmpty {
                         Text("To remove a card, long-press it below.").font(.pa(12)).foregroundStyle(Theme.secondary)
                         ForEach(refs) { r in
-                            Text("\(r.name) · \(r.lang.short) \(r.localId)").font(.pa(13)).foregroundStyle(Theme.secondary)
+                            Text("\(CardNames.display(r).primary) · \(r.lang.short) \(r.localId)").font(.pa(13)).foregroundStyle(Theme.secondary)
                                 .contextMenu { Button("Remove from list", role: .destructive) { remove(r, from: list) } }
                         }
                     }

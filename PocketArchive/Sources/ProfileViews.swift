@@ -50,8 +50,15 @@ struct BackupFile: Codable {
     struct HoldingDTO: Codable { var uid: UUID; var cardKey, variant, condition: String; var quantity: Int; var graded: Bool; var company, grade, cert: String; var purchaseCents: Int?; var currency: String; var acquiredAt: Date?; var seller, location, notes: String; var disposed: Bool; var createdAt: Date }
     struct SnapshotDTO: Codable { var cardKey, name, localId, setId, setName: String; var image: String?; var dexIds: String }
     struct ListDTO: Codable { var uid: UUID; var name, kind: String; var favorite: Bool; var notes: String; var ruleDexId: Int?; var ruleLangs, excluded: String; var cover: String?; var createdAt: Date }
-    struct EntryDTO: Codable { var listId: UUID; var cardKey, ref: String; var desired: Int; var targetCents: Int?; var notes: String }
-    struct BinderDTO: Codable { var uid: UUID; var name, source, scope: String; var columns, rows: Int; var slots: String }
+    struct EntryDTO: Codable {
+        var listId: UUID; var cardKey, ref: String; var desired: Int; var targetCents: Int?; var notes: String
+        var priority: Int? = nil; var currency: String? = nil; var variantKey: String? = nil; var target: ListEntry.SyncTarget? = nil
+    }
+    struct BinderDTO: Codable {
+        var uid: UUID; var name, source, scope: String; var columns, rows: Int; var slots: String
+        var pages: String? = nil; var mode: String? = nil; var unplaced: String? = nil
+        var representative: String? = nil; var options: String? = nil; var rule: String? = nil
+    }
 }
 
 @MainActor
@@ -66,8 +73,10 @@ enum Backup {
             holdings: h.map { .init(uid: $0.uid, cardKey: $0.cardKey, variant: $0.variantRaw, condition: $0.conditionRaw, quantity: $0.quantity, graded: $0.graded, company: $0.gradingCompany, grade: $0.grade, cert: $0.certNumber, purchaseCents: $0.purchaseCents, currency: $0.purchaseCurrency, acquiredAt: $0.acquiredAt, seller: $0.seller, location: $0.location, notes: $0.notes, disposed: $0.disposed, createdAt: $0.createdAt) },
             snapshots: s.map { .init(cardKey: $0.cardKey, name: $0.name, localId: $0.localId, setId: $0.setId, setName: $0.setName, image: $0.image, dexIds: $0.dexIdsCSV) },
             lists: l.map { .init(uid: $0.uid, name: $0.name, kind: $0.kindRaw, favorite: $0.favorite, notes: $0.notes, ruleDexId: $0.ruleDexId, ruleLangs: $0.ruleLangsCSV, excluded: $0.excludedKeysCSV, cover: $0.coverImage, createdAt: $0.createdAt) },
-            entries: e.map { .init(listId: $0.listId, cardKey: $0.cardKey, ref: $0.refJSON, desired: $0.desiredQuantity, targetCents: $0.targetCents, notes: $0.notes) },
-            binders: b.map { .init(uid: $0.uid, name: $0.name, source: $0.source, scope: $0.langScopeRaw, columns: $0.columns, rows: $0.rows, slots: $0.slotsJSON) })
+            entries: e.map { .init(listId: $0.listId, cardKey: $0.cardKey, ref: $0.refJSON, desired: $0.desiredQuantity, targetCents: $0.targetCents, notes: $0.notes, priority: $0.priority, currency: $0.targetCurrency, variantKey: $0.variantKey, target: $0.syncTarget) },
+            binders: b.map { .init(uid: $0.uid, name: $0.name, source: $0.source, scope: $0.langScopeRaw, columns: $0.columns, rows: $0.rows, slots: $0.slotsJSON,
+                                       pages: $0.pagesJSON, mode: $0.modeRaw, unplaced: $0.unplacedJSON,
+                                       representative: $0.representativeRaw, options: $0.optionsJSON, rule: $0.ruleJSON) })
         let enc = JSONEncoder()
         enc.outputFormatting = [.prettyPrinted, .sortedKeys]
         enc.dateEncodingStrategy = .iso8601
@@ -172,11 +181,16 @@ enum Backup {
             guard let ref = try? JSONDecoder().decode(CardRef.self, from: Data(d.ref.utf8)) else { continue }
             let e = ListEntry(listId: d.listId, ref: ref)
             e.desiredQuantity = d.desired; e.targetCents = d.targetCents; e.notes = d.notes
+            if let p = d.priority { e.priority = p }
+            if let c = d.currency { e.targetCurrency = c }
+            e.variantKey = d.variantKey ?? ""; e.apply(d.target)
             ctx.insert(e)
         }
         for d in file.binders where !existingB.contains(d.uid) {
             let b = Binder(name: d.name, source: d.source, scope: LangScope(rawValue: d.scope) ?? .both, columns: d.columns, rows: d.rows, refs: [])
             b.uid = d.uid; b.slotsJSON = d.slots
+            b.pagesJSON = d.pages ?? ""; b.modeRaw = d.mode ?? "custom"; b.unplacedJSON = d.unplaced ?? "[]"
+            b.representativeRaw = d.representative ?? "owned"; b.optionsJSON = d.options ?? ""; b.ruleJSON = d.rule ?? ""
             ctx.insert(b)
         }
         try ctx.save()

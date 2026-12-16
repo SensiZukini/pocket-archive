@@ -415,10 +415,17 @@ enum SyncService {
     struct EntryRow: Codable {
         var id: UUID; var userId: String; var listId: UUID; var cardId: String; var desiredQuantity: Int; var targetMinor: Int?
         var targetCurrency: String?; var priority: Int; var notes: String?; var cardRef: CardRef?
+        // Wishlist targets (optional so older rows and servers without the column still work).
+        var variantKey: String? = nil; var target: ListEntry.SyncTarget? = nil
     }
     struct BinderRow: Codable {
         var id: UUID; var userId: String; var name: String; var layout: Layout; var createdAt: Date; var updatedAt: Date; var deletedAt: Date?
-        struct Layout: Codable { var columns: Int; var rows: Int; var slots: String; var source: String; var scope: String }
+        struct Layout: Codable {
+            var columns: Int; var rows: Int; var slots: String; var source: String; var scope: String
+            // Binder Studio (optional so older rows and clients still decode).
+            var pages: String? = nil; var mode: String? = nil; var unplaced: String? = nil
+            var representative: String? = nil; var options: String? = nil; var rule: String? = nil
+        }
     }
     struct ProfileRow: Codable {
         var userId: String; var displayName: String; var bio: String?; var preferredLanguage: String; var avatarPath: String?; var settings: SettingsData?
@@ -486,6 +493,8 @@ enum SyncService {
             let e = ListEntry(listId: r.listId, ref: ref)
             e.uid = r.id; e.desiredQuantity = r.desiredQuantity; e.targetCents = r.targetMinor
             e.targetCurrency = r.targetCurrency ?? "USD"; e.priority = r.priority; e.notes = r.notes ?? ""
+            e.variantKey = r.variantKey ?? ""
+            e.apply(r.target)
             ctx.insert(e)
         }
         let remoteB = try dec.decode([BinderRow].self, from: try await client.rest(s, "GET", "binders", query: [URLQueryItem(name: "select", value: "*")]))
@@ -496,9 +505,11 @@ enum SyncService {
                 if r.deletedAt != nil { ctx.delete(b); binderById[r.id] = nil; continue }
                 guard r.updatedAt > b.updatedAt.addingTimeInterval(0.5) else { continue }
                 b.name = r.name; b.columns = r.layout.columns; b.rows = r.layout.rows; b.slotsJSON = r.layout.slots; b.updatedAt = r.updatedAt
+                r.layout.applyStudio(to: b)
             } else if r.deletedAt == nil {
                 let b = Binder(name: r.name, source: r.layout.source, scope: LangScope(rawValue: r.layout.scope) ?? .both, columns: r.layout.columns, rows: r.layout.rows, refs: [])
                 b.uid = r.id; b.slotsJSON = r.layout.slots; b.createdAt = r.createdAt; b.updatedAt = r.updatedAt
+                r.layout.applyStudio(to: b)
                 ctx.insert(b)
                 binderById[r.id] = b
             }
@@ -528,13 +539,23 @@ enum SyncService {
         let listIds = Set(lists.map(\.uid))
         let eRows = try ctx.fetch(FetchDescriptor<ListEntry>()).filter { listIds.contains($0.listId) }.map { e in
             EntryRow(id: e.uid, userId: uid, listId: e.listId, cardId: e.cardKey, desiredQuantity: e.desiredQuantity, targetMinor: e.targetCents,
-                     targetCurrency: e.targetCurrency, priority: e.priority, notes: e.notes, cardRef: e.ref)
+                     targetCurrency: e.targetCurrency, priority: e.priority, notes: e.notes, cardRef: e.ref,
+                     variantKey: e.variantKey.isEmpty ? nil : e.variantKey, target: e.syncTarget)
         }
         for chunk in stride(from: 0, to: eRows.count, by: 200).map({ Array(eRows[$0..<min($0 + 200, eRows.count)]) }) {
-            _ = try await client.rest(s, "POST", "list_entries", query: [URLQueryItem(name: "on_conflict", value: "id")], body: try enc.encode(chunk), prefer: upsert)
+            do {
+                _ = try await client.rest(s, "POST", "list_entries", query: [URLQueryItem(name: "on_conflict", value: "id")], body: try enc.encode(chunk), prefer: upsert)
+            } catch {
+                // A server without the `target` column (migration 20261216000002 not applied yet): push the
+                // basic fields so nothing is lost; wishlist target details stay on this device until then.
+                let basic = chunk.map { r -> EntryRow in var r = r; r.target = nil; return r }
+                _ = try await client.rest(s, "POST", "list_entries", query: [URLQueryItem(name: "on_conflict", value: "id")], body: try enc.encode(basic), prefer: upsert)
+            }
         }
         let bRows = try ctx.fetch(FetchDescriptor<Binder>()).map { b in
-            BinderRow(id: b.uid, userId: uid, name: b.name, layout: .init(columns: b.columns, rows: b.rows, slots: b.slotsJSON, source: b.source, scope: b.langScopeRaw),
+            BinderRow(id: b.uid, userId: uid, name: b.name, layout: .init(columns: b.columns, rows: b.rows, slots: b.slotsJSON, source: b.source, scope: b.langScopeRaw,
+                                                                       pages: b.pagesJSON, mode: b.modeRaw, unplaced: b.unplacedJSON,
+                                                                       representative: b.representativeRaw, options: b.optionsJSON, rule: b.ruleJSON),
                       createdAt: b.createdAt, updatedAt: b.updatedAt, deletedAt: nil)
         }
         if !bRows.isEmpty {
@@ -632,11 +653,14 @@ enum GuestImport {
             let e = ListEntry(listId: g.listId, ref: ref)
             e.uid = g.uid; e.desiredQuantity = g.desiredQuantity; e.targetCents = g.targetCents; e.targetCurrency = g.targetCurrency
             e.priority = g.priority; e.notes = g.notes; e.addedAt = g.addedAt
+            e.variantKey = g.variantKey; e.apply(g.syncTarget)
             target.insert(e)
         }
         for g in try guest.fetch(FetchDescriptor<Binder>()) where !haveB.contains(g.uid) {
             let b = Binder(name: g.name, source: g.source, scope: g.scope, columns: g.columns, rows: g.rows, refs: [])
             b.uid = g.uid; b.slotsJSON = g.slotsJSON; b.createdAt = g.createdAt; b.updatedAt = Date()
+            b.pagesJSON = g.pagesJSON; b.modeRaw = g.modeRaw; b.unplacedJSON = g.unplacedJSON
+            b.representativeRaw = g.representativeRaw; b.optionsJSON = g.optionsJSON; b.ruleJSON = g.ruleJSON
             target.insert(b); n.b += 1
         }
         for g in try guest.fetch(FetchDescriptor<CardNote>()) where !haveN.contains(g.uid) {
@@ -645,5 +669,16 @@ enum GuestImport {
         }
         try target.save()
         return "Imported \(n.h) copies, \(n.l) lists and \(n.b) binders from this device's guest collection."
+    }
+}
+
+extension SyncService.BinderRow.Layout {
+    func applyStudio(to b: Binder) {
+        if let pages { b.pagesJSON = pages }
+        if let mode { b.modeRaw = mode }
+        if let unplaced { b.unplacedJSON = unplaced }
+        if let representative { b.representativeRaw = representative }
+        if let options { b.optionsJSON = options }
+        if let rule { b.ruleJSON = rule }
     }
 }

@@ -17,7 +17,7 @@ concurrency:
 jobs:
   screenshots:
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode

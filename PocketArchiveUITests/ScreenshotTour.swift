@@ -131,4 +131,82 @@ final class ScreenshotTour: XCTestCase {
         relaunch(["-openRoute", "imageReview"])
         shot("57-image-review-awaiting", wait: 9)
     }
+
+    /// Combined update: shell scroll reachability, Binder Studio, print options, curated content,
+    /// wishlist, compare, scanner and About. Simulator only: no camera, no printer.
+    func testCombinedUpdate() {
+        // Scroll reachability: last grid row must sit above the bottom bar.
+        relaunch(["-openSet", "en/base1"])
+        Thread.sleep(forTimeInterval: 8)
+        for _ in 0..<12 { app.swipeUp() }
+        shot("60-scroll-bottom-set-grid", wait: 3)
+        _ = tapFirst(["tab-profile"])
+        for _ in 0..<6 { app.swipeUp() }
+        shot("61-scroll-bottom-profile", wait: 2)
+
+        // Binder from a Pokémon (Unique Artwork), then the studio and print options.
+        relaunch(["-openRoute", "species:6"])
+        shot("62-species-charizard", wait: 6)
+        if tapContaining("Create binder") {
+            Thread.sleep(forTimeInterval: 1)
+            if tapContaining("Unique Artwork binder") {
+                shot("63-binder-start-sheet", wait: 6)
+                if tapFirst(["create-binder"]) {
+                    shot("64-binder-studio", wait: 8)
+                    app.swipeUp()
+                    shot("65-binder-studio-tray-legend", wait: 3)
+                    app.swipeDown()
+                    if tapFirst(["Page settings: layout, name, insert, duplicate, move, delete"]) {
+                        shot("66-page-settings-16-layouts", wait: 2)
+                        _ = tapFirst(["Done", "Cancel"])
+                    }
+                    if tapFirst(["Print"]) {
+                        shot("67-print-options", wait: 6)
+                        app.swipeUp()
+                        shot("68-print-options-scrolled", wait: 2)
+                    }
+                }
+            }
+        }
+        relaunch(["-openRoute", "binders"])
+        shot("69-binders-list", wait: 4)
+
+        relaunch(["-openRoute", "connectingArt"])
+        shot("70-connecting-art", wait: 6)
+        relaunch(["-openRoute", "connecting:pieces-en-hgss1-111"])
+        shot("71-connecting-group-legend", wait: 9)
+        app.swipeUp()
+        shot("72-connecting-group-details", wait: 3)
+
+        relaunch(["-openRoute", "species:133"])
+        app.swipeUp()
+        shot("73-species-eevee-cameo-button", wait: 6)
+        relaunch(["-openRoute", "cameos:133"])
+        shot("74-cameo-cards", wait: 9)
+
+        relaunch(["-openRoute", "wishlist"])
+        shot("75-wishlist", wait: 4)
+
+        relaunch(["-openCard", "ja/ADV1-001"])
+        shot("76-ja-card-english-first", wait: 8)
+        relaunch(["-openCard", "en/base1-4"])
+        Thread.sleep(forTimeInterval: 6)
+        app.swipeUp()
+        if tapFirst(["compare-printings"]) || tapContaining("Compare printings") { shot("77-compare-printings", wait: 8) }
+
+        relaunch(["-openRoute", "artist:Mitsuhiro Arita"])
+        shot("78-artist-thumbnail-binder", wait: 7)
+
+        relaunch(["-openRoute", "about"])
+        shot("79-about-sources", wait: 3)
+
+        relaunch([])
+        _ = tapFirst(["tab-scan"])
+        shot("80-scan-home", wait: 2)
+        if tapFirst(["scan-start", "scan-resume"]) {
+            shot("81-scanner-manual-no-camera", wait: 3)
+            _ = tapFirst(["scan-back"])
+            shot("82-after-back", wait: 2)
+        }
+    }
 }
