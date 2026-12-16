@@ -148,7 +148,7 @@ struct ScanSignals: Equatable {
 }
 
 /// Catalog facts for one candidate printing.
-struct CardFacts {
+struct ScanFacts {
     var key: String
     var lang: CardLang
     var name: String
@@ -188,7 +188,7 @@ enum ScanScorer {
     }
 
     /// Weighs agreement and conflict between what was read and one candidate's catalog record.
-    static func score(_ f: CardFacts, _ s: ScanSignals) -> ScanScore {
+    static func score(_ f: ScanFacts, _ s: ScanSignals) -> ScanScore {
         var score = 0
         var agree: [String] = []
         var conflict: [String] = []

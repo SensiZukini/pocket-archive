@@ -28,6 +28,9 @@ The backend is Supabase plus scheduled GitHub Actions jobs (`sync/`). There is n
   then `python -m pa_sync edition-stamp --state ../.cache/image_state.sqlite` and `python -m pa_sync ja-refs --ptcgdb <PTCG-database>`.
   Before/after report: `python -m pa_sync image-recovery --before <git ref>`. Source register: `docs/SOURCES.md`.
   A candidate image is shown only after identity checks (`sync/pa_sync/cardcorpus.py`); never relax them to raise coverage.
+- Curated app data (artwork groups, printings, connecting art, cameos, logos, artist thumbnails, English names
+  for Japanese cards): `cd sync && python -m pa_sync curated --cardcorpus <cardcorpus-dataset>/v1`. Cameo and
+  correction records are hand-reviewed in `data/curation/`; only `status: verified` ships. See `docs/CURATED.md`.
 - Context pack for review: `npx repomix@1.19.0` (config in `repomix.config.json`; excludes secrets and images).
 
 ## Working method (adapted from obra/superpowers and multica-ai/andrej-karpathy-skills; see docs/TOOLING.md)

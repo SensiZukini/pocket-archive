@@ -1,6 +1,6 @@
 # Pocket Archive
 
-A native SwiftUI iPhone app for collectors of **physical** English and Japanese Pokémon cards. It has six tabs: Explore (catalogs, Pokédex, printing explorer, finish guide, card-show mode), Collection (value chart, quality center, upgrades, missing-card planner, binders), Scan (continuous scanner with review and receipts), Artists, Lists and Profile (accounts, settings, data status, image health).
+A native SwiftUI iPhone app for collectors of **physical** English and Japanese Pokémon cards. It has six tabs: Explore (catalogs, Pokédex, printing explorer, finish guide, card-show mode), Collection (value chart, quality center, upgrades, missing-card planner, Binder Studio), Scan (manual-capture scanner that analyses only the card inside the outline, with review and receipts), Artists, Lists and Profile (accounts, settings, data status, image health).
 
 Editions, finishes and stamps are separate variants, taken from the catalog's own variant list. TCG Pocket (digital) cards are excluded. Missing images, prices and history are shown as missing, never invented. Japanese cards get links to Japanese marketplaces.
 
@@ -18,4 +18,4 @@ Every push to `main` runs `.github/workflows/build-ipa.yml` on a macOS runner (X
 
 Requires iOS 17+. Accounts and shared price history need a free Supabase project (optional; see docs/SETUP.md). Without one, the app runs in guest mode on the device.
 
-Card images: see `docs/IMAGES.md` and the measured coverage in `docs/reports/image_coverage.md` (English 21,433 of 21,439 and Japanese 13,208 of 13,361 physical cards have a validated, identity-checked image of the exact printing; 157 candidates await review and 2 cards have no source, each listed with its cause and next action).
+Card images: see `docs/IMAGES.md` and the measured coverage in `docs/reports/image_coverage.md` (English 21,437 of 21,439 and Japanese 13,215 of 13,361 physical cards have a validated, identity-checked image of the exact printing; 146 candidates await review and 2 cards have no source, each listed with its cause and next action). Curated content (connecting art, cameos, logos, English names for Japanese cards): `docs/CURATED.md`.

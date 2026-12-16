@@ -159,8 +159,8 @@ final class StudioTests: XCTestCase {
     func testScorerKeepsSuffixAndPenalisesConflicts() {
         let sig = ScanSignals.parse(["Charizard ex", "HP 330", "006/165"])
         XCTAssertEqual(sig.suffix, "ex"); XCTAssertEqual(sig.number, "006"); XCTAssertEqual(sig.hp, 330)
-        let right = CardFacts(key: "en/sv03.5-006", lang: .en, name: "Charizard ex", localId: "006", setId: "sv03.5", official: 165, hp: 330)
-        let oldEX = CardFacts(key: "en/xy12-11", lang: .en, name: "Charizard EX", localId: "11", setId: "xy12", official: 108, hp: 180)
+        let right = ScanFacts(key: "en/sv03.5-006", lang: .en, name: "Charizard ex", localId: "006", setId: "sv03.5", official: 165, hp: 330)
+        let oldEX = ScanFacts(key: "en/xy12-11", lang: .en, name: "Charizard EX", localId: "11", setId: "xy12", official: 108, hp: 180)
         let a = ScanScorer.score(right, sig), b = ScanScorer.score(oldEX, sig)
         XCTAssertTrue(a.conflicts.isEmpty)
         XCTAssertTrue(b.conflicts.contains { $0.contains("Suffix") }, "ex and EX are different cards")

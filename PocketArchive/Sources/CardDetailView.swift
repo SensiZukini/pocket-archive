@@ -52,114 +52,10 @@ struct CardDetailContent: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Button { zoom = true } label: {
-                    CardImage(ref: ref, quality: .high)
-                        .frame(maxWidth: 360)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("\(ref.name) card image. Double tap to zoom.")
-                HStack(spacing: 6) {
-                    Text(ImageResolver.provenance(key: ref.key, base: ref.image))
-                        .font(.pa(11)).foregroundStyle(Theme.secondary)
-                    if ImageResolver.url(key: ref.key, base: ref.image, quality: .high) != nil {
-                        Menu {
-                            Button { reportImage = true } label: { Label("Report wrong image", systemImage: "flag") }
-                        } label: {
-                            Image(systemName: "ellipsis.circle").font(.pa(13)).foregroundStyle(Theme.secondary)
-                        }
-                        .accessibilityLabel("Image options")
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .sheet(isPresented: $reportImage) {
-                    ReportWrongImageSheet(key: ref.key, imageURL: ImageResolver.url(key: ref.key, base: ref.image, quality: .high))
-                }
-                if let official = OfficialCardPage.url(for: ref.key) {
-                    Link(destination: official) {
-                        Label("Official card page (pokemon-card.com)", systemImage: "arrow.up.right.square")
-                            .font(.pa(12, .semibold))
-                    }
-                    .frame(maxWidth: .infinity)
-                    .accessibilityHint("Opens the official Japanese card database. Its images are not reproduced in the app.")
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    let dn = CardNames.display(ref)
-                    Text(dn.primary).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
-                        .accessibilityIdentifier("card-title")
-                    if let jp = dn.secondary {
-                        Text(jp).font(.pa(18, .semibold)).foregroundStyle(Theme.secondary)
-                            .accessibilityLabel("Japanese name \(jp)")
-                    }
-                    if dn.basis != .catalog {
-                        Text(dn.basis.note).font(.pa(11)).foregroundStyle(Theme.secondary)
-                    }
-                    if let fix = CatalogCorrections.entry(ref.key), !fix.fields.isEmpty {
-                        DisclosureGroup("Verified catalog correction") {
-                            VStack(alignment: .leading, spacing: 4) {
-                                ForEach(fix.fields) { f in Text("\(f.name): \(f.original) → \(f.corrected)").font(.pa(12)) }
-                                Text(fix.evidence).font(.pa(11)).foregroundStyle(Theme.secondary)
-                                Text("Status: \(fix.status) · reviewed \(fix.reviewed)").font(.pa(11)).foregroundStyle(Theme.secondary)
-                            }
-                        }
-                        .font(.pa(13, .semibold)).foregroundStyle(Theme.text)
-                    }
-                    if let printed = ImageResolver.printedName(key: ref.key), printed != ref.name {
-                        Text("Printed name: \(printed)")
-                            .font(.pa(13, .semibold)).foregroundStyle(Theme.secondary)
-                            .accessibilityIdentifier("printed-name")
-                    }
-                    breadcrumb
-                }
-
-                addToListMenu
-                HStack(spacing: 8) {
-                    Button { showCompare = true } label: { Label("Compare printings", systemImage: "rectangle.split.2x1") }
-                        .buttonStyle(SecondaryButtonStyle())
-                        .accessibilityIdentifier("compare-printings")
-                    if !ConnectingArt.groups(containing: ref.key).isEmpty {
-                        NavigationLink(value: Route.connectingGroup(ConnectingArt.groups(containing: ref.key)[0].id)) {
-                            Label("Connecting art", systemImage: "square.grid.2x2")
-                        }
-                        .buttonStyle(SecondaryButtonStyle())
-                    }
-                }
-                if !Cameos.forCard(ref.key).isEmpty {
-                    ForEach(Cameos.forCard(ref.key)) { c in
-                        NavigationLink(value: Route.cameos(c.dex)) {
-                            Label("Cameo: \(c.species) appears in this artwork", systemImage: "eye")
-                                .font(.pa(13, .semibold))
-                        }
-                    }
-                }
-
-                switch state {
-                case .loading:
-                    marketRow(detail: nil)
-                    if ref.lang == .ja { JapanShoppingBlock(ref: ref, detail: nil) }
-                    ProgressView().frame(maxWidth: .infinity).padding(30)
-                case .failed(let m):
-                    marketRow(detail: nil)
-                    if ref.lang == .ja { JapanShoppingBlock(ref: ref, detail: nil) }
-                    ErrorBanner(message: m) { Task { await load() } }
-                    ownershipSection(detail: nil)
-                case .loaded(let d):
-                    marketRow(detail: d)
-                    if ref.lang == .ja { JapanShoppingBlock(ref: ref, detail: d) }
-                    Segmented(items: [(DetailTab.card, "Card"), (DetailTab.price, "Price"), (DetailTab.collection, "Collection")], selection: $tab)
-                    switch tab {
-                    case .card:
-                        ownershipSection(detail: d)
-                        familyLink(d)
-                        CardFacts(detail: d, lang: ref.lang)
-                    case .price:
-                        PricePanel(ref: ref, detail: d)
-                    case .collection:
-                        HoldingsPanel(ref: ref, detail: d, holdings: myHoldings)
-                        notesPanel
-                    }
-                }
+                imageSection
+                titleSection
+                actionSection
+                stateSection
             }
             .padding(16)
             .padding(.bottom, 40)
@@ -180,6 +76,125 @@ struct CardDetailContent: View {
                     .background(Theme.accent, in: Capsule())
                     .padding(.bottom, 20)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+    }
+
+    @ViewBuilder private var imageSection: some View {
+        Button { zoom = true } label: {
+            CardImage(ref: ref, quality: .high)
+                .frame(maxWidth: 360)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(ref.name) card image. Double tap to zoom.")
+        HStack(spacing: 6) {
+            Text(ImageResolver.provenance(key: ref.key, base: ref.image))
+                .font(.pa(11)).foregroundStyle(Theme.secondary)
+            if ImageResolver.url(key: ref.key, base: ref.image, quality: .high) != nil {
+                Menu {
+                    Button { reportImage = true } label: { Label("Report wrong image", systemImage: "flag") }
+                } label: {
+                    Image(systemName: "ellipsis.circle").font(.pa(13)).foregroundStyle(Theme.secondary)
+                }
+                .accessibilityLabel("Image options")
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .sheet(isPresented: $reportImage) {
+            ReportWrongImageSheet(key: ref.key, imageURL: ImageResolver.url(key: ref.key, base: ref.image, quality: .high))
+        }
+        if let official = OfficialCardPage.url(for: ref.key) {
+            Link(destination: official) {
+                Label("Official card page (pokemon-card.com)", systemImage: "arrow.up.right.square")
+                    .font(.pa(12, .semibold))
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityHint("Opens the official Japanese card database. Its images are not reproduced in the app.")
+        }
+
+    }
+
+    private var titleSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            let dn = CardNames.display(ref)
+            Text(dn.primary).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
+                .accessibilityIdentifier("card-title")
+            if let jp = dn.secondary {
+                Text(jp).font(.pa(18, .semibold)).foregroundStyle(Theme.secondary)
+                    .accessibilityLabel("Japanese name \(jp)")
+            }
+            if dn.basis != .catalog {
+                Text(dn.basis.note).font(.pa(11)).foregroundStyle(Theme.secondary)
+            }
+            if let fix = CatalogCorrections.entry(ref.key), !fix.fields.isEmpty {
+                DisclosureGroup("Verified catalog correction") {
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(fix.fields) { f in Text("\(f.name): \(f.original) → \(f.corrected)").font(.pa(12)) }
+                        Text(fix.evidence).font(.pa(11)).foregroundStyle(Theme.secondary)
+                        Text("Status: \(fix.status) · reviewed \(fix.reviewed)").font(.pa(11)).foregroundStyle(Theme.secondary)
+                    }
+                }
+                .font(.pa(13, .semibold)).foregroundStyle(Theme.text)
+            }
+            if let printed = ImageResolver.printedName(key: ref.key), printed != ref.name {
+                Text("Printed name: \(printed)")
+                    .font(.pa(13, .semibold)).foregroundStyle(Theme.secondary)
+                    .accessibilityIdentifier("printed-name")
+            }
+            breadcrumb
+        }
+    }
+
+    @ViewBuilder private var actionSection: some View {
+        addToListMenu
+        HStack(spacing: 8) {
+            Button { showCompare = true } label: { Label("Compare printings", systemImage: "rectangle.split.2x1") }
+                .buttonStyle(SecondaryButtonStyle())
+                .accessibilityIdentifier("compare-printings")
+            if !ConnectingArt.groups(containing: ref.key).isEmpty {
+                NavigationLink(value: Route.connectingGroup(ConnectingArt.groups(containing: ref.key)[0].id)) {
+                    Label("Connecting art", systemImage: "square.grid.2x2")
+                }
+                .buttonStyle(SecondaryButtonStyle())
+            }
+        }
+        if !Cameos.forCard(ref.key).isEmpty {
+            ForEach(Cameos.forCard(ref.key)) { c in
+                NavigationLink(value: Route.cameos(c.dex)) {
+                    Label("Cameo: \(c.species) appears in this artwork", systemImage: "eye")
+                        .font(.pa(13, .semibold))
+                }
+            }
+        }
+
+    }
+
+    @ViewBuilder private var stateSection: some View {
+        switch state {
+        case .loading:
+            marketRow(detail: nil)
+            if ref.lang == .ja { JapanShoppingBlock(ref: ref, detail: nil) }
+            ProgressView().frame(maxWidth: .infinity).padding(30)
+        case .failed(let m):
+            marketRow(detail: nil)
+            if ref.lang == .ja { JapanShoppingBlock(ref: ref, detail: nil) }
+            ErrorBanner(message: m) { Task { await load() } }
+            ownershipSection(detail: nil)
+        case .loaded(let d):
+            marketRow(detail: d)
+            if ref.lang == .ja { JapanShoppingBlock(ref: ref, detail: d) }
+            Segmented(items: [(DetailTab.card, "Card"), (DetailTab.price, "Price"), (DetailTab.collection, "Collection")], selection: $tab)
+            switch tab {
+            case .card:
+                ownershipSection(detail: d)
+                familyLink(d)
+                CardFacts(detail: d, lang: ref.lang)
+            case .price:
+                PricePanel(ref: ref, detail: d)
+            case .collection:
+                HoldingsPanel(ref: ref, detail: d, holdings: myHoldings)
+                notesPanel
             }
         }
     }

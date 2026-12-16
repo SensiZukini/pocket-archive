@@ -607,14 +607,14 @@ enum ScanMatcher {
 
         // Quick pass on catalog briefs (name, number, language), then full facts for the best ten.
         let quick = pool.values.map { ref -> (CardRef, Int) in
-            let f = CardFacts(key: ref.key, lang: ref.lang, name: ref.name, localId: ref.localId, setId: ref.setId)
+            let f = ScanFacts(key: ref.key, lang: ref.lang, name: ref.name, localId: ref.localId, setId: ref.setId)
             return (ref, ScanScorer.score(f, sig).score)
         }.sorted { $0.1 > $1.1 }
         var cands: [Candidate] = []
         var details: [String: CardDetail] = [:]
         for (ref, _) in quick.prefix(10) {
             var ref = ref
-            var facts = CardFacts(key: ref.key, lang: ref.lang, name: ref.name, localId: ref.localId, setId: ref.setId)
+            var facts = ScanFacts(key: ref.key, lang: ref.lang, name: ref.name, localId: ref.localId, setId: ref.setId)
             if let d = try? await CatalogAPI.shared.card(ref.lang, ref.cardId) {
                 details[ref.key] = d
                 facts.official = d.set?.cardCount?.official
