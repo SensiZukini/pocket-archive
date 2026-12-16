@@ -35,6 +35,7 @@ struct CardDetailContent: View {
     @State private var tab: DetailTab = .card
     @State private var graded = false
     @State private var zoom = false
+    @State private var reportImage = false
     @State private var addForm: String?
     @State private var toast: String?
     @State private var noteText = ""
@@ -52,8 +53,22 @@ struct CardDetailContent: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("\(ref.name) card image. Double tap to zoom.")
-                Text(ImageResolver.provenance(key: ref.key, base: ref.image))
-                    .font(.pa(11)).foregroundStyle(Theme.secondary).frame(maxWidth: .infinity)
+                HStack(spacing: 6) {
+                    Text(ImageResolver.provenance(key: ref.key, base: ref.image))
+                        .font(.pa(11)).foregroundStyle(Theme.secondary)
+                    if ImageResolver.url(key: ref.key, base: ref.image, quality: .high) != nil {
+                        Menu {
+                            Button { reportImage = true } label: { Label("Report wrong image", systemImage: "flag") }
+                        } label: {
+                            Image(systemName: "ellipsis.circle").font(.pa(13)).foregroundStyle(Theme.secondary)
+                        }
+                        .accessibilityLabel("Image options")
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .sheet(isPresented: $reportImage) {
+                    ReportWrongImageSheet(key: ref.key, imageURL: ImageResolver.url(key: ref.key, base: ref.image, quality: .high))
+                }
                 if let official = OfficialCardPage.url(for: ref.key) {
                     Link(destination: official) {
                         Label("Official card page (pokemon-card.com)", systemImage: "arrow.up.right.square")
@@ -65,6 +80,11 @@ struct CardDetailContent: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text(ref.name).font(.pa(28, .heavy)).foregroundStyle(Theme.text)
+                    if let printed = ImageResolver.printedName(key: ref.key), printed != ref.name {
+                        Text("Printed name: \(printed)")
+                            .font(.pa(13, .semibold)).foregroundStyle(Theme.secondary)
+                            .accessibilityIdentifier("printed-name")
+                    }
                     breadcrumb
                 }
 

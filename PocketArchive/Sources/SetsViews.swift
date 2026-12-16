@@ -24,6 +24,7 @@ enum Route: Hashable {
     case account
     case dataStatus
     case imageHealth
+    case imageReview
     case family(name: String, dexIds: [Int])
     case artist(String, [String])
 }
@@ -53,6 +54,7 @@ extension View {
             case .planner: MissingCardPlannerView()
             case .account: AccountView()
             case .dataStatus: DataStatusView()
+            case .imageReview: ImageReviewView()
             case .family(let n, let d): CardFamilyView(name: n, dexIds: d)
             case .artist(let n, let c): ArtistDetailView(name: n, credits: c)
             }

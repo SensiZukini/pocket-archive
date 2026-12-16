@@ -56,7 +56,7 @@ def main(argv=None):
     for c, t in (("depicts", "text"), ("stamp_score", "real")):
         if c not in cols: db.execute(f"alter table manifest add column {c} {t}")
     rows = db.execute("""select m.key, m.url, m.ext, m.source, c.set_id, c.variants from manifest m join cards c using(key)
-                         where m.state='ok' and c.lang='en'""" + ("" if a.all else " and m.depicts is null")).fetchall()
+                         where m.state='ok' and c.lang='en' and m.source <> 'cardcorpus'""" + ("" if a.all else " and m.depicts is null")).fetchall()
     only = set(s for s in a.sets.split(",") if s)
     todo = []
     for key, url, ext, src, sid, variants in rows:

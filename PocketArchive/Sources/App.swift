@@ -117,6 +117,10 @@ final class AppState {
             explorePath.append(Route.set(lang, id))
         }
         if let c = value("-openCard") { open(key: c) }
+        if value("-openRoute") == "imageReview" {
+            tab = .explore
+            explorePath.append(Route.imageReview)
+        }
     }
 }
 

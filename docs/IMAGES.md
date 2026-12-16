@@ -27,8 +27,48 @@ App: CardImage / scanner / binder PDF ──► ImageResolver (Policy.swift) ─
   source grants mirroring rights.
 - **Resolution order:** manual correction (`data/curation/image_corrections.json`) → TCGdex image listed by
   the API → TCGdex file at the CDN path for the same language, set and number when the API omits it →
-  (English only) the pokemon-tcg-data record with the same set, number and name → unresolved with a reason.
-  Never another card, language, edition, a reprint, or a digital TCG Pocket card.
+  (English only) the pokemon-tcg-data record with the same set, number and name → **CardCorpus**, only when
+  its record passes the identity rules below → otherwise `review` (candidate held for a person) or
+  `unresolved` with a reason. Never another card, language, edition, stamp, a reprint, a generated image, or
+  a digital TCG Pocket card. A validated image is never replaced by a candidate.
+
+## Identity rules for candidate sources (`sync/pa_sync/cardcorpus.py`)
+
+CardCorpus publishes a TCGdex id crosswalk. A crosswalk entry is a lead; it becomes an image only if:
+
+- the record's language is the card's language, and the picture is of this card (not another card standing
+  in) and of its standard or print-run variant (not a stamp, prerelease, jumbo or other separate printing);
+- nothing contradicts TCGdex's own details (card type, National Pokédex number); a contradiction sends the
+  card to review because either side can be wrong;
+- and one of these corroborates the identity:
+  - **N+M** printed number = catalog number, and the name matches (printed or English name);
+  - **N+D** printed number matches, the name differs, and card type plus Pokédex number agree (TCGdex
+    machine-translated many old Japanese names, e.g. E1-005 "奇妙な" is printed ナゾノクサ, Oddish);
+  - **U+M** the set prints no collector numbers (PMCG, neo) and the name is unique in the set;
+  - **U+D** no collector numbers, the name differs, and the Pokédex number is unique in the set and agrees;
+  - **S+M** the catalog numbers a whole set differently from what is printed (30th Classic Collection
+    prints each card's original number) and the name is unique in the set.
+
+Unnumbered vintage cards are never matched by the catalog's synthetic ordinal alone. When the name differs,
+the original catalog name is kept and the printed name is recorded with its evidence (`names` in the app
+manifest; shown as "Printed name" on the card page). Which variant the picture shows is recorded: a 1st
+Edition photo is labelled, and an Unlimited photo on a card with a 1st Edition run says so.
+
+## Review and reports
+
+Candidates that are not corroborated (`state: review`) are never displayed. They are listed with the
+evidence and any conflict in **Settings › Image review (internal)**, filtered by language, era, set and
+status, where a person can accept or reject with a reason. Decisions are kept on the device with their
+history and export as `image_corrections.json` entries, which the job applies and never overwrites. Card
+pages have a small "Report wrong image" item; reports appear in the same screen and export the same way.
+
+## Coverage dashboard
+
+Reports keep these states separate and never add them into one "complete" figure: exact verified image,
+awaiting identity review, official reference page only, source found but permission unresolved, deferred
+(rate-limited), broken URL, rejected candidate, no source located. Per-era and per-set tables are in
+`docs/reports/image_coverage.md`; before/after per source in `docs/reports/image_recovery.md`; every card
+without an image, with its next action, in `docs/reports/image_unresolved_{lang}.csv`.
 - **Every screen uses it:** card grids (sets, Pokémon, artists, search, lists, collection), card detail,
   binders, the scanner's candidates and tray, and the binder PDF export (this last one previously built its
   own URL; fixed).
@@ -51,11 +91,15 @@ instead of showing a broken image.
 
 ## Keeping it healthy (`.github/workflows/image-repair.yml`)
 
+- Reads the CardCorpus dataset with a sparse git checkout (metadata only, pin a dated tag with the
+  `cardcorpus_ref` input). Pictures are fetched one per candidate from `img.cardcorpus.com`.
 - Runs daily and after every catalog sync. New cards are checked first, then a rolling recheck (validated
   images every 30 days, unresolved ones every 7), so the catalog is never re-downloaded in one day.
 - Resumable: state is an SQLite checkpoint in the Actions cache; if the cache is lost the job reseeds from
   the committed manifest. Rate-limited (10 requests/s), bounded concurrency, retries with backoff,
-  idempotent writes.
+  idempotent writes. Pacing is per host (TCGdex 10/s, pokemontcg.io 6/s, CardCorpus 4/s); `Retry-After`
+  is honoured with exponential backoff and jitter; after 5 consecutive 429/503 answers a host's circuit
+  opens for 2 minutes (doubling each time) and its checks are recorded as **deferred**, never as missing.
 - Outages: a timeout, 429 or 5xx never demotes a validated image. A definitive failure demotes it only on
   the second consecutive run. A run where most checks fail transiently stops without writing changes.
 - New cards without a validated image raise a workflow warning and stay visible in the app with their issue.
@@ -63,27 +107,8 @@ instead of showing a broken image.
   separate job (the only one with write access, running no network code) pushes the refreshed manifest to a
   new `bot/image-manifest-<run>` branch for review.
 
-## Sources reviewed (December 2026)
+## Sources
 
-| Source | What it has | Access / reuse terms | Used for |
-|---|---|---|---|
-| TCGdex API + assets (`assets.tcgdex.net`) | Catalog and images, EN and JA | Open API intended for apps; images hotlinked from its CDN | **Primary image source** (API-listed and CDN-path files) |
-| TCGdex cards-database / faq / assets docs | Data model, asset URL format | Open source | URL format and asset rules |
-| pokemon-tcg-data / pokemontcg.io | English catalog with image URLs | Developer API and open data | **English fallback**, only on same set + number + name |
-| PTCG-database (type-null) | 24,039 JP and 21,277 EN records with official ids; scraper code (MIT) | Code is MIT; card images are linked to pokemon-card.com / pkmncards.com, not licensed | **Identity mapping only:** official card ids for JA reference links |
-| pokemon-card.com (official JP database) | Official JP card pages and images from roughly 2007 onward | Site notice: reproduction of images and content without permission is refused | **Reference links only** ("Official card page"), never embedded |
-| PkmnCards | EN/JP scans | Terms: "You may not scrape PkmnCards" | Not used |
-| Limitless TCG | JP card images | About page: JP images come from pokemon-card.com, newer images from malie.io; no reuse license | Not used |
-| Pokumon (and status tracker) | Scans from official sites, eBay and collectors | No reuse license; `robots.txt` disallows `/api/` and `/bulk/` | Not used |
-| malie.io | Card data and images | `robots.txt` reserves text-and-data-mining rights | Not used |
-
-A repository's software license does not license the card images it links to, so no image was taken from
-a source without clear permission. No access restriction was bypassed and no site was bulk-downloaded.
-
-### What this means for Japanese coverage
-
-TCGdex has no image for a large part of the Japanese catalog. Older sets (PMCG, neo, VS, web, e-series,
-PCG, ADV) are missing from the official database too, and the only other sources are collector scans without
-a reuse grant. Closing that gap needs an owner decision: a licence or written permission from a source, or
-collector scans contributed under a licence you hold. The pipeline already supports such a source as a
-manual correction (`data/curation/image_corrections.json`) or a new resolver step; nothing else changes.
+The full source register (34 sources: access, tested coverage, overlap, resolution, terms, cost) is in
+`docs/SOURCES.md`. Images are shown only from TCGdex, the Pokémon TCG API image host and CardCorpus, each of
+which invites applications to use its image URLs. Official pages are links only.

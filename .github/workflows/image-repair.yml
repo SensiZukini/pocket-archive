@@ -20,6 +20,9 @@ on:
       recheck_days:
         description: Recheck validated images older than this many days
         default: '30'
+      cardcorpus_ref:
+        description: CardCorpus dataset tag or branch to read (pin a dated snapshot, e.g. 2026-11-12)
+        default: 'main'
       publish_branch:
         description: Push the refreshed manifest and reports to a new bot/image-manifest-<run> branch for review
         type: boolean
@@ -43,6 +46,13 @@ jobs:
       - run: pip install -r sync/requirements.txt
       - name: pokemon-tcg-data (English identity-matched fallbacks; metadata only)
         run: git clone --depth 1 https://github.com/PokemonTCG/pokemon-tcg-data.git "$RUNNER_TEMP/ptcg"
+      - name: CardCorpus dataset (TCGdex crosswalk and English/Japanese set files; metadata only, no images)
+        env:
+          CC_REF: ${{ inputs.cardcorpus_ref || 'main' }}
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch "$CC_REF" https://github.com/cardcorpus/pokemon-card-dataset.git "$RUNNER_TEMP/cardcorpus"
+          git -C "$RUNNER_TEMP/cardcorpus" sparse-checkout set v1/ids v1/sets/english v1/sets/japanese
+          echo "CardCorpus snapshot $(git -C "$RUNNER_TEMP/cardcorpus" rev-parse --short HEAD)"
       - name: Restore state
         uses: actions/cache/restore@v4
         with:
@@ -56,7 +66,7 @@ jobs:
           KEYS: ${{ inputs.keys }}
           RECHECK: ${{ inputs.recheck_days || '30' }}
         run: |
-          python -m pa_sync image-repair --details --ptcg "$RUNNER_TEMP/ptcg" \
+          python -m pa_sync image-repair --details --ptcg "$RUNNER_TEMP/ptcg" --cardcorpus "$RUNNER_TEMP/cardcorpus/v1" \
             --sets "$SETS" --keys "$KEYS" --recheck-days "$RECHECK" --retry-days 7 --rps 10 --workers 8 --max-minutes 55
           # New or changed English images on cards with a 1st Edition variant: which edition is pictured?
           python -m pa_sync edition-stamp --state ../.cache/image_state.sqlite
@@ -79,6 +89,7 @@ jobs:
             data/images/manifest_*.jsonl
             PocketArchive/Resources/image_manifest.json
             PocketArchive/Resources/image_health.json
+            PocketArchive/Resources/image_review.json
           if-no-files-found: warn
       - name: Changed outputs
         id: diff
@@ -95,6 +106,7 @@ jobs:
             docs/reports
             PocketArchive/Resources/image_manifest.json
             PocketArchive/Resources/image_health.json
+            PocketArchive/Resources/image_review.json
   publish:
     # Separate job: the only one with write access, and it runs no catalog or network code.
     needs: repair
@@ -111,7 +123,7 @@ jobs:
         continue-on-error: true
       - name: Push to a new review branch (merge by hand)
         run: |
-          git add data/images docs/reports PocketArchive/Resources/image_manifest.json PocketArchive/Resources/image_health.json || true
+          git add data/images docs/reports PocketArchive/Resources/image_manifest.json PocketArchive/Resources/image_health.json PocketArchive/Resources/image_review.json || true
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git -c user.name="pocket-archive-bot" -c user.email="actions@users.noreply.github.com" commit -m "Refresh image manifest and coverage reports"
           git push origin HEAD:refs/heads/bot/image-manifest-${{ github.run_id }}

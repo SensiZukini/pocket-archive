@@ -1,0 +1,992 @@
+{
+ "before_ref": "HEAD",
+ "langs": {
+  "en": {
+   "cards": 21439,
+   "before_ok": 20680,
+   "after_ok": 21433,
+   "recovered": 753,
+   "lost": [],
+   "recovered_by_source": {
+    "cardcorpus": 753
+   },
+   "recovered_by_rule": {
+    "N+M": 692,
+    "S+M": 27,
+    "U+M": 34
+   },
+   "after_states": {
+    "ok": 21433,
+    "unresolved": 1,
+    "review": 5
+   },
+   "name_corrections": 0,
+   "by_era": {
+    "base": {
+     "cards": 494,
+     "before": 494,
+     "after": 494,
+     "review": 0
+    },
+    "bw": {
+     "cards": 1437,
+     "before": 1437,
+     "after": 1437,
+     "review": 0
+    },
+    "col": {
+     "cards": 106,
+     "before": 106,
+     "after": 106,
+     "review": 0
+    },
+    "dp": {
+     "cards": 900,
+     "before": 900,
+     "after": 900,
+     "review": 0
+    },
+    "ecard": {
+     "cards": 542,
+     "before": 534,
+     "after": 542,
+     "review": 0
+    },
+    "ex": {
+     "cards": 1727,
+     "before": 1699,
+     "after": 1727,
+     "review": 0
+    },
+    "gym": {
+     "cards": 264,
+     "before": 264,
+     "after": 264,
+     "review": 0
+    },
+    "hgss": {
+     "cards": 439,
+     "before": 438,
+     "after": 439,
+     "review": 0
+    },
+    "lc": {
+     "cards": 110,
+     "before": 110,
+     "after": 110,
+     "review": 0
+    },
+    "mc": {
+     "cards": 166,
+     "before": 88,
+     "after": 166,
+     "review": 0
+    },
+    "me": {
+     "cards": 1446,
+     "before": 1318,
+     "after": 1442,
+     "review": 3
+    },
+    "misc": {
+     "cards": 1,
+     "before": 0,
+     "after": 1,
+     "review": 0
+    },
+    "neo": {
+     "cards": 383,
+     "before": 383,
+     "after": 383,
+     "review": 0
+    },
+    "pl": {
+     "cards": 533,
+     "before": 533,
+     "after": 533,
+     "review": 0
+    },
+    "pop": {
+     "cards": 193,
+     "before": 193,
+     "after": 193,
+     "review": 0
+    },
+    "sm": {
+     "cards": 2918,
+     "before": 2918,
+     "after": 2918,
+     "review": 0
+    },
+    "sv": {
+     "cards": 3698,
+     "before": 3626,
+     "after": 3696,
+     "review": 2
+    },
+    "swsh": {
+     "cards": 3675,
+     "before": 3672,
+     "after": 3675,
+     "review": 0
+    },
+    "tk": {
+     "cards": 475,
+     "before": 44,
+     "after": 475,
+     "review": 0
+    },
+    "xy": {
+     "cards": 1932,
+     "before": 1923,
+     "after": 1932,
+     "review": 0
+    }
+   },
+   "by_set": {
+    "2014xy": {
+     "cards": 12,
+     "before": 0,
+     "after": 12,
+     "review": 0
+    },
+    "2015xy": {
+     "cards": 12,
+     "before": 0,
+     "after": 12,
+     "review": 0
+    },
+    "2017sm": {
+     "cards": 12,
+     "before": 0,
+     "after": 12,
+     "review": 0
+    },
+    "2018sm": {
+     "cards": 12,
+     "before": 0,
+     "after": 12,
+     "review": 0
+    },
+    "2023sv": {
+     "cards": 15,
+     "before": 0,
+     "after": 15,
+     "review": 0
+    },
+    "2024sv": {
+     "cards": 15,
+     "before": 0,
+     "after": 15,
+     "review": 0
+    },
+    "30th": {
+     "cards": 161,
+     "before": 158,
+     "after": 161,
+     "review": 0
+    },
+    "30th-c": {
+     "cards": 30,
+     "before": 0,
+     "after": 27,
+     "review": 3
+    },
+    "ecard2": {
+     "cards": 186,
+     "before": 178,
+     "after": 186,
+     "review": 0
+    },
+    "exu": {
+     "cards": 28,
+     "before": 0,
+     "after": 28,
+     "review": 0
+    },
+    "hgssp": {
+     "cards": 25,
+     "before": 24,
+     "after": 25,
+     "review": 0
+    },
+    "mee": {
+     "cards": 16,
+     "before": 0,
+     "after": 16,
+     "review": 0
+    },
+    "mep": {
+     "cards": 119,
+     "before": 40,
+     "after": 118,
+     "review": 0
+    },
+    "mfb": {
+     "cards": 34,
+     "before": 0,
+     "after": 32,
+     "review": 2
+    },
+    "miscp": {
+     "cards": 1,
+     "before": 0,
+     "after": 1,
+     "review": 0
+    },
+    "sve": {
+     "cards": 24,
+     "before": 0,
+     "after": 24,
+     "review": 0
+    },
+    "svp": {
+     "cards": 226,
+     "before": 212,
+     "after": 226,
+     "review": 0
+    },
+    "swshp": {
+     "cards": 307,
+     "before": 304,
+     "after": 307,
+     "review": 0
+    },
+    "tk-bw-e": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-bw-z": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-dp-l": {
+     "cards": 11,
+     "before": 0,
+     "after": 11,
+     "review": 0
+    },
+    "tk-dp-m": {
+     "cards": 12,
+     "before": 0,
+     "after": 12,
+     "review": 0
+    },
+    "tk-hs-g": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-hs-r": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-sm-l": {
+     "cards": 18,
+     "before": 0,
+     "after": 18,
+     "review": 0
+    },
+    "tk-sm-r": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-xy-b": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-xy-latia": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-xy-latio": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-xy-n": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-xy-p": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-xy-su": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-xy-sy": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "tk-xy-w": {
+     "cards": 30,
+     "before": 0,
+     "after": 30,
+     "review": 0
+    },
+    "xya": {
+     "cards": 6,
+     "before": 0,
+     "after": 6,
+     "review": 0
+    },
+    "xyp": {
+     "cards": 216,
+     "before": 213,
+     "after": 216,
+     "review": 0
+    }
+   }
+  },
+  "ja": {
+   "cards": 13361,
+   "before_ok": 7583,
+   "after_ok": 13208,
+   "recovered": 5625,
+   "lost": [],
+   "recovered_by_source": {
+    "cardcorpus": 5625
+   },
+   "recovered_by_rule": {
+    "N+D": 958,
+    "N+M": 4003,
+    "U+M": 489,
+    "U+D": 175
+   },
+   "after_states": {
+    "ok": 13208,
+    "review": 152,
+    "unresolved": 1
+   },
+   "name_corrections": 1133,
+   "by_era": {
+    "ADV": {
+     "cards": 55,
+     "before": 0,
+     "after": 55,
+     "review": 0
+    },
+    "BW": {
+     "cards": 58,
+     "before": 0,
+     "after": 58,
+     "review": 0
+    },
+    "M": {
+     "cards": 2171,
+     "before": 212,
+     "after": 2171,
+     "review": 0
+    },
+    "PCG": {
+     "cards": 722,
+     "before": 0,
+     "after": 704,
+     "review": 18
+    },
+    "PMCG": {
+     "cards": 457,
+     "before": 0,
+     "after": 410,
+     "review": 47
+    },
+    "S": {
+     "cards": 1975,
+     "before": 1889,
+     "after": 1971,
+     "review": 4
+    },
+    "SM": {
+     "cards": 3139,
+     "before": 2400,
+     "after": 3138,
+     "review": 1
+    },
+    "SV": {
+     "cards": 3718,
+     "before": 3082,
+     "after": 3717,
+     "review": 1
+    },
+    "VS": {
+     "cards": 143,
+     "before": 0,
+     "after": 141,
+     "review": 2
+    },
+    "XY": {
+     "cards": 61,
+     "before": 0,
+     "after": 61,
+     "review": 0
+    },
+    "e": {
+     "cards": 492,
+     "before": 0,
+     "after": 482,
+     "review": 10
+    },
+    "neo": {
+     "cards": 323,
+     "before": 0,
+     "after": 253,
+     "review": 69
+    },
+    "web": {
+     "cards": 47,
+     "before": 0,
+     "after": 47,
+     "review": 0
+    }
+   },
+   "by_set": {
+    "ADV1": {
+     "cards": 55,
+     "before": 0,
+     "after": 55,
+     "review": 0
+    },
+    "BW8a": {
+     "cards": 58,
+     "before": 0,
+     "after": 58,
+     "review": 0
+    },
+    "CP1": {
+     "cards": 34,
+     "before": 0,
+     "after": 34,
+     "review": 0
+    },
+    "CP2": {
+     "cards": 27,
+     "before": 0,
+     "after": 27,
+     "review": 0
+    },
+    "E1": {
+     "cards": 128,
+     "before": 0,
+     "after": 128,
+     "review": 0
+    },
+    "E2": {
+     "cards": 92,
+     "before": 0,
+     "after": 89,
+     "review": 3
+    },
+    "E3": {
+     "cards": 90,
+     "before": 0,
+     "after": 87,
+     "review": 3
+    },
+    "E4": {
+     "cards": 91,
+     "before": 0,
+     "after": 90,
+     "review": 1
+    },
+    "E5": {
+     "cards": 91,
+     "before": 0,
+     "after": 88,
+     "review": 3
+    },
+    "M-P": {
+     "cards": 132,
+     "before": 0,
+     "after": 132,
+     "review": 0
+    },
+    "M1L": {
+     "cards": 92,
+     "before": 0,
+     "after": 92,
+     "review": 0
+    },
+    "M2": {
+     "cards": 116,
+     "before": 0,
+     "after": 116,
+     "review": 0
+    },
+    "M2a": {
+     "cards": 250,
+     "before": 0,
+     "after": 250,
+     "review": 0
+    },
+    "M3": {
+     "cards": 117,
+     "before": 0,
+     "after": 117,
+     "review": 0
+    },
+    "M5": {
+     "cards": 118,
+     "before": 0,
+     "after": 118,
+     "review": 0
+    },
+    "M6": {
+     "cards": 113,
+     "before": 0,
+     "after": 113,
+     "review": 0
+    },
+    "M6a": {
+     "cards": 176,
+     "before": 0,
+     "after": 176,
+     "review": 0
+    },
+    "MBG": {
+     "cards": 22,
+     "before": 0,
+     "after": 22,
+     "review": 0
+    },
+    "MC": {
+     "cards": 774,
+     "before": 0,
+     "after": 774,
+     "review": 0
+    },
+    "MF": {
+     "cards": 49,
+     "before": 0,
+     "after": 49,
+     "review": 0
+    },
+    "PCG1": {
+     "cards": 82,
+     "before": 0,
+     "after": 82,
+     "review": 0
+    },
+    "PCG2": {
+     "cards": 82,
+     "before": 0,
+     "after": 78,
+     "review": 4
+    },
+    "PCG3": {
+     "cards": 85,
+     "before": 0,
+     "after": 83,
+     "review": 2
+    },
+    "PCG4": {
+     "cards": 106,
+     "before": 0,
+     "after": 104,
+     "review": 2
+    },
+    "PCG5": {
+     "cards": 86,
+     "before": 0,
+     "after": 85,
+     "review": 1
+    },
+    "PCG6": {
+     "cards": 86,
+     "before": 0,
+     "after": 82,
+     "review": 4
+    },
+    "PCG7": {
+     "cards": 52,
+     "before": 0,
+     "after": 50,
+     "review": 2
+    },
+    "PCG8": {
+     "cards": 75,
+     "before": 0,
+     "after": 74,
+     "review": 1
+    },
+    "PCG9": {
+     "cards": 68,
+     "before": 0,
+     "after": 66,
+     "review": 2
+    },
+    "PMCG1": {
+     "cards": 102,
+     "before": 0,
+     "after": 86,
+     "review": 16
+    },
+    "PMCG2": {
+     "cards": 48,
+     "before": 0,
+     "after": 48,
+     "review": 0
+    },
+    "PMCG3": {
+     "cards": 48,
+     "before": 0,
+     "after": 47,
+     "review": 1
+    },
+    "PMCG4": {
+     "cards": 65,
+     "before": 0,
+     "after": 65,
+     "review": 0
+    },
+    "PMCG5": {
+     "cards": 96,
+     "before": 0,
+     "after": 78,
+     "review": 18
+    },
+    "PMCG6": {
+     "cards": 98,
+     "before": 0,
+     "after": 86,
+     "review": 12
+    },
+    "S12a": {
+     "cards": 258,
+     "before": 255,
+     "after": 258,
+     "review": 0
+    },
+    "S5I": {
+     "cards": 91,
+     "before": 81,
+     "after": 91,
+     "review": 0
+    },
+    "S5R": {
+     "cards": 91,
+     "before": 81,
+     "after": 91,
+     "review": 0
+    },
+    "S6H": {
+     "cards": 95,
+     "before": 83,
+     "after": 95,
+     "review": 0
+    },
+    "S6K": {
+     "cards": 95,
+     "before": 83,
+     "after": 95,
+     "review": 0
+    },
+    "S7D": {
+     "cards": 90,
+     "before": 79,
+     "after": 90,
+     "review": 0
+    },
+    "S8": {
+     "cards": 129,
+     "before": 115,
+     "after": 125,
+     "review": 4
+    },
+    "S8b": {
+     "cards": 285,
+     "before": 271,
+     "after": 285,
+     "review": 0
+    },
+    "SM10": {
+     "cards": 116,
+     "before": 107,
+     "after": 116,
+     "review": 0
+    },
+    "SM10a": {
+     "cards": 69,
+     "before": 0,
+     "after": 69,
+     "review": 0
+    },
+    "SM10b": {
+     "cards": 69,
+     "before": 62,
+     "after": 69,
+     "review": 0
+    },
+    "SM11a": {
+     "cards": 80,
+     "before": 73,
+     "after": 80,
+     "review": 0
+    },
+    "SM11b": {
+     "cards": 75,
+     "before": 68,
+     "after": 75,
+     "review": 0
+    },
+    "SM12": {
+     "cards": 117,
+     "before": 108,
+     "after": 117,
+     "review": 0
+    },
+    "SM12a": {
+     "cards": 226,
+     "before": 210,
+     "after": 225,
+     "review": 1
+    },
+    "SM1M": {
+     "cards": 73,
+     "before": 66,
+     "after": 73,
+     "review": 0
+    },
+    "SM1S": {
+     "cards": 73,
+     "before": 66,
+     "after": 73,
+     "review": 0
+    },
+    "SM1p": {
+     "cards": 68,
+     "before": 0,
+     "after": 68,
+     "review": 0
+    },
+    "SM2K": {
+     "cards": 61,
+     "before": 0,
+     "after": 61,
+     "review": 0
+    },
+    "SM2L": {
+     "cards": 62,
+     "before": 55,
+     "after": 62,
+     "review": 0
+    },
+    "SM2p": {
+     "cards": 65,
+     "before": 0,
+     "after": 65,
+     "review": 0
+    },
+    "SM3H": {
+     "cards": 64,
+     "before": 57,
+     "after": 64,
+     "review": 0
+    },
+    "SM3N": {
+     "cards": 64,
+     "before": 57,
+     "after": 64,
+     "review": 0
+    },
+    "SM3p": {
+     "cards": 82,
+     "before": 0,
+     "after": 82,
+     "review": 0
+    },
+    "SM4A": {
+     "cards": 61,
+     "before": 55,
+     "after": 61,
+     "review": 0
+    },
+    "SM4S": {
+     "cards": 62,
+     "before": 55,
+     "after": 62,
+     "review": 0
+    },
+    "SM4p": {
+     "cards": 125,
+     "before": 0,
+     "after": 125,
+     "review": 0
+    },
+    "SM5M": {
+     "cards": 78,
+     "before": 72,
+     "after": 78,
+     "review": 0
+    },
+    "SM5S": {
+     "cards": 78,
+     "before": 72,
+     "after": 78,
+     "review": 0
+    },
+    "SM5p": {
+     "cards": 63,
+     "before": 0,
+     "after": 63,
+     "review": 0
+    },
+    "SM6": {
+     "cards": 110,
+     "before": 102,
+     "after": 110,
+     "review": 0
+    },
+    "SM6a": {
+     "cards": 66,
+     "before": 59,
+     "after": 66,
+     "review": 0
+    },
+    "SM6b": {
+     "cards": 86,
+     "before": 77,
+     "after": 86,
+     "review": 0
+    },
+    "SM7": {
+     "cards": 112,
+     "before": 104,
+     "after": 112,
+     "review": 0
+    },
+    "SM7a": {
+     "cards": 73,
+     "before": 66,
+     "after": 73,
+     "review": 0
+    },
+    "SM7b": {
+     "cards": 63,
+     "before": 56,
+     "after": 63,
+     "review": 0
+    },
+    "SM8": {
+     "cards": 111,
+     "before": 103,
+     "after": 111,
+     "review": 0
+    },
+    "SM8a": {
+     "cards": 65,
+     "before": 58,
+     "after": 65,
+     "review": 0
+    },
+    "SM8b": {
+     "cards": 250,
+     "before": 243,
+     "after": 250,
+     "review": 0
+    },
+    "SM9": {
+     "cards": 118,
+     "before": 109,
+     "after": 118,
+     "review": 0
+    },
+    "SM9a": {
+     "cards": 70,
+     "before": 63,
+     "after": 70,
+     "review": 0
+    },
+    "SM9b": {
+     "cards": 69,
+     "before": 62,
+     "after": 69,
+     "review": 0
+    },
+    "SV-P": {
+     "cards": 288,
+     "before": 0,
+     "after": 287,
+     "review": 1
+    },
+    "SV11B": {
+     "cards": 174,
+     "before": 1,
+     "after": 174,
+     "review": 0
+    },
+    "SV11W": {
+     "cards": 174,
+     "before": 0,
+     "after": 174,
+     "review": 0
+    },
+    "VS1": {
+     "cards": 143,
+     "before": 0,
+     "after": 141,
+     "review": 2
+    },
+    "WCS23": {
+     "cards": 1,
+     "before": 0,
+     "after": 1,
+     "review": 0
+    },
+    "neo1": {
+     "cards": 96,
+     "before": 0,
+     "after": 75,
+     "review": 21
+    },
+    "neo2": {
+     "cards": 57,
+     "before": 0,
+     "after": 46,
+     "review": 10
+    },
+    "neo3": {
+     "cards": 57,
+     "before": 0,
+     "after": 49,
+     "review": 8
+    },
+    "neo4": {
+     "cards": 113,
+     "before": 0,
+     "after": 83,
+     "review": 30
+    },
+    "web1": {
+     "cards": 47,
+     "before": 0,
+     "after": 47,
+     "review": 0
+    }
+   }
+  }
+ }
+}

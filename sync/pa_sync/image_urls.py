@@ -13,7 +13,7 @@ import re
 QUALITIES = ("low", "high")
 EXTS = ("png", "webp", "jpg")
 _COMPLETE = re.compile(r"/(low|high)\.(png|webp|jpg)$", re.I)
-_HAS_EXT = re.compile(r"\.(png|webp|jpe?g|gif)$", re.I)
+_HAS_EXT = re.compile(r"\.(png|webp|jpe?g|gif|avif)$", re.I)
 
 def is_complete(url: str) -> bool:
     """True when the URL already names a file (quality+ext, or any image extension)."""

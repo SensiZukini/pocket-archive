@@ -1,29 +1,31 @@
 {
- "generated": "2026-12-15T22:32:39Z",
+ "generated": "2026-12-16T02:41:27Z",
  "langs": {
   "en": {
    "eligible_cards": 21439,
-   "validated": 20680,
-   "unresolved": 759,
+   "validated": 21433,
+   "unresolved": 1,
    "suspect": 0,
-   "coverage_pct": 96.46,
+   "awaiting_review": 5,
+   "coverage_pct": 99.97,
    "by_source": {
     "pokemontcg": 808,
+    "cardcorpus": 753,
     "tcgdex": 19806,
     "tcgdex-cdn": 66
    },
    "repairs_by_category": {
+    "C": 753,
     "A": 68
    },
    "unresolved_by_issue": {
-    "no_source": 729,
-    "listed_missing": 3,
-    "fallback_host_not_permitted": 27
+    "identity_review": 5,
+    "no_source": 1
    },
    "variants": {
-    "total": 34888,
-    "exact_image": 9185,
-    "base_reference": 25703
+    "total": 35803,
+    "exact_image": 9851,
+    "base_reference": 25952
    },
    "edition_stamp": {
     "images": {
@@ -33,6 +35,907 @@
     "non_first_edition_variants_on_first_edition_images": 1239
    },
    "excluded_non_physical_cards": 2480,
+   "dashboard": {
+    "exact_verified": 21433,
+    "awaiting_identity_review": 5,
+    "reference_page_only": 0,
+    "permission_unresolved": 0,
+    "deferred_rate_limited": 0,
+    "broken_url": 0,
+    "rejected_candidate": 0,
+    "no_source": 1
+   },
+   "set_names": {
+    "2011bw": [
+     "McDonald's Collection 2011",
+     "mc"
+    ],
+    "2012bw": [
+     "McDonald's Collection 2012",
+     "mc"
+    ],
+    "2014xy": [
+     "McDonald's Collection 2014",
+     "mc"
+    ],
+    "2015xy": [
+     "McDonald's Collection 2015",
+     "mc"
+    ],
+    "2016xy": [
+     "McDonald's Collection 2016",
+     "mc"
+    ],
+    "2017sm": [
+     "McDonald's Collection 2017",
+     "mc"
+    ],
+    "2018sm": [
+     "McDonald's Collection 2018",
+     "mc"
+    ],
+    "2019sm": [
+     "McDonald's Collection 2019",
+     "mc"
+    ],
+    "2021swsh": [
+     "McDonald's Collection 2021",
+     "mc"
+    ],
+    "2022swsh": [
+     "McDonald's Collection 2022",
+     "mc"
+    ],
+    "2023sv": [
+     "McDonald's Collection 2023",
+     "mc"
+    ],
+    "2024sv": [
+     "McDonald's Collection 2024",
+     "mc"
+    ],
+    "30th": [
+     "30th Celebration",
+     "me"
+    ],
+    "30th-c": [
+     "30th Classic Collection",
+     "me"
+    ],
+    "base1": [
+     "Base Set",
+     "base"
+    ],
+    "base2": [
+     "Jungle",
+     "base"
+    ],
+    "base3": [
+     "Fossil",
+     "base"
+    ],
+    "base4": [
+     "Base Set 2",
+     "base"
+    ],
+    "base5": [
+     "Team Rocket",
+     "base"
+    ],
+    "basep": [
+     "Wizards Black Star Promos",
+     "base"
+    ],
+    "bog": [
+     "Best of game",
+     "ecard"
+    ],
+    "bw1": [
+     "Black & White",
+     "bw"
+    ],
+    "bw10": [
+     "Plasma Blast",
+     "bw"
+    ],
+    "bw11": [
+     "Legendary Treasures",
+     "bw"
+    ],
+    "bw2": [
+     "Emerging Powers",
+     "bw"
+    ],
+    "bw3": [
+     "Noble Victories",
+     "bw"
+    ],
+    "bw4": [
+     "Next Destinies",
+     "bw"
+    ],
+    "bw5": [
+     "Dark Explorers",
+     "bw"
+    ],
+    "bw6": [
+     "Dragons Exalted",
+     "bw"
+    ],
+    "bw7": [
+     "Boundaries Crossed",
+     "bw"
+    ],
+    "bw8": [
+     "Plasma Storm",
+     "bw"
+    ],
+    "bw9": [
+     "Plasma Freeze",
+     "bw"
+    ],
+    "bwp": [
+     "BW Black Star Promos",
+     "bw"
+    ],
+    "cel25": [
+     "Celebrations",
+     "swsh"
+    ],
+    "cel25cc": [
+     "Celebrations Classic Collection",
+     "swsh"
+    ],
+    "col1": [
+     "Call of Legends",
+     "col"
+    ],
+    "dc1": [
+     "Double Crisis",
+     "xy"
+    ],
+    "det1": [
+     "Detective Pikachu",
+     "sm"
+    ],
+    "dp1": [
+     "Diamond & Pearl",
+     "dp"
+    ],
+    "dp2": [
+     "Mysterious Treasures",
+     "dp"
+    ],
+    "dp3": [
+     "Secret Wonders",
+     "dp"
+    ],
+    "dp4": [
+     "Great Encounters",
+     "dp"
+    ],
+    "dp5": [
+     "Majestic Dawn",
+     "dp"
+    ],
+    "dp6": [
+     "Legends Awakened",
+     "dp"
+    ],
+    "dp7": [
+     "Stormfront",
+     "dp"
+    ],
+    "dpp": [
+     "DP Black Star Promos",
+     "dp"
+    ],
+    "dv1": [
+     "Dragon Vault",
+     "bw"
+    ],
+    "ecard1": [
+     "Expedition Base Set",
+     "ecard"
+    ],
+    "ecard2": [
+     "Aquapolis",
+     "ecard"
+    ],
+    "ecard3": [
+     "Skyridge",
+     "ecard"
+    ],
+    "ex1": [
+     "Ruby & Sapphire",
+     "ex"
+    ],
+    "ex10": [
+     "Unseen Forces",
+     "ex"
+    ],
+    "ex11": [
+     "Delta Species",
+     "ex"
+    ],
+    "ex12": [
+     "Legend Maker",
+     "ex"
+    ],
+    "ex13": [
+     "Holon Phantoms",
+     "ex"
+    ],
+    "ex14": [
+     "Crystal Guardians",
+     "ex"
+    ],
+    "ex15": [
+     "Dragon Frontiers",
+     "ex"
+    ],
+    "ex16": [
+     "Power Keepers",
+     "ex"
+    ],
+    "ex2": [
+     "Sandstorm",
+     "ex"
+    ],
+    "ex3": [
+     "Dragon",
+     "ex"
+    ],
+    "ex4": [
+     "Team Magma vs Team Aqua",
+     "ex"
+    ],
+    "ex5": [
+     "Hidden Legends",
+     "ex"
+    ],
+    "ex5.5": [
+     "Poké Card Creator Pack",
+     "ex"
+    ],
+    "ex6": [
+     "FireRed & LeafGreen",
+     "ex"
+    ],
+    "ex7": [
+     "Team Rocket Returns",
+     "ex"
+    ],
+    "ex8": [
+     "Deoxys",
+     "ex"
+    ],
+    "ex9": [
+     "Emerald",
+     "ex"
+    ],
+    "exu": [
+     "Unseen Forces Unown Collection",
+     "ex"
+    ],
+    "fut2020": [
+     "Pokémon Futsal 2020",
+     "swsh"
+    ],
+    "g1": [
+     "Generations",
+     "xy"
+    ],
+    "gym1": [
+     "Gym Heroes",
+     "gym"
+    ],
+    "gym2": [
+     "Gym Challenge",
+     "gym"
+    ],
+    "hgss1": [
+     "HeartGold SoulSilver",
+     "hgss"
+    ],
+    "hgss2": [
+     "Unleashed",
+     "hgss"
+    ],
+    "hgss3": [
+     "Undaunted",
+     "hgss"
+    ],
+    "hgss4": [
+     "Triumphant",
+     "hgss"
+    ],
+    "hgssp": [
+     "HGSS Black Star Promos",
+     "hgss"
+    ],
+    "jumbo": [
+     "Jumbo cards",
+     "misc"
+    ],
+    "lc": [
+     "Legendary Collection",
+     "lc"
+    ],
+    "me01": [
+     "Mega Evolution",
+     "me"
+    ],
+    "me02": [
+     "Phantasmal Flames",
+     "me"
+    ],
+    "me02.5": [
+     "Ascended Heroes",
+     "me"
+    ],
+    "me03": [
+     "Perfect Order",
+     "me"
+    ],
+    "me04": [
+     "Chaos Rising",
+     "me"
+    ],
+    "me05": [
+     "Pitch Black",
+     "me"
+    ],
+    "me06": [
+     "Delta Reign",
+     "me"
+    ],
+    "mee": [
+     "Mega Evolution Energy",
+     "me"
+    ],
+    "mep": [
+     "MEP Black Star Promos",
+     "me"
+    ],
+    "mfb": [
+     "My First Battle",
+     "sv"
+    ],
+    "miscp": [
+     "Miscellaneous Promos",
+     "misc"
+    ],
+    "neo1": [
+     "Neo Genesis",
+     "neo"
+    ],
+    "neo2": [
+     "Neo Discovery",
+     "neo"
+    ],
+    "neo3": [
+     "Neo Revelation",
+     "neo"
+    ],
+    "neo4": [
+     "Neo Destiny",
+     "neo"
+    ],
+    "np": [
+     "Nintendo Black Star Promos",
+     "pop"
+    ],
+    "pl1": [
+     "Platinum",
+     "pl"
+    ],
+    "pl2": [
+     "Rising Rivals",
+     "pl"
+    ],
+    "pl3": [
+     "Supreme Victors",
+     "pl"
+    ],
+    "pl4": [
+     "Arceus",
+     "pl"
+    ],
+    "pop1": [
+     "POP Series 1",
+     "pop"
+    ],
+    "pop2": [
+     "POP Series 2",
+     "pop"
+    ],
+    "pop3": [
+     "POP Series 3",
+     "pop"
+    ],
+    "pop4": [
+     "POP Series 4",
+     "pop"
+    ],
+    "pop5": [
+     "POP Series 5",
+     "pop"
+    ],
+    "pop6": [
+     "POP Series 6",
+     "pop"
+    ],
+    "pop7": [
+     "POP Series 7",
+     "pop"
+    ],
+    "pop8": [
+     "POP Series 8",
+     "pop"
+    ],
+    "pop9": [
+     "POP Series 9",
+     "pop"
+    ],
+    "rc": [
+     "Radiant Collection",
+     "bw"
+    ],
+    "ru1": [
+     "Pokémon Rumble",
+     "pl"
+    ],
+    "si1": [
+     "Southern Islands",
+     "neo"
+    ],
+    "sm1": [
+     "Sun & Moon",
+     "sm"
+    ],
+    "sm10": [
+     "Unbroken Bonds",
+     "sm"
+    ],
+    "sm11": [
+     "Unified Minds",
+     "sm"
+    ],
+    "sm115": [
+     "Hidden Fates",
+     "sm"
+    ],
+    "sm12": [
+     "Cosmic Eclipse",
+     "sm"
+    ],
+    "sm2": [
+     "Guardians Rising",
+     "sm"
+    ],
+    "sm3": [
+     "Burning Shadows",
+     "sm"
+    ],
+    "sm3.5": [
+     "Shining Legends",
+     "sm"
+    ],
+    "sm4": [
+     "Crimson Invasion",
+     "sm"
+    ],
+    "sm5": [
+     "Ultra Prism",
+     "sm"
+    ],
+    "sm6": [
+     "Forbidden Light",
+     "sm"
+    ],
+    "sm7": [
+     "Celestial Storm",
+     "sm"
+    ],
+    "sm7.5": [
+     "Dragon Majesty",
+     "sm"
+    ],
+    "sm8": [
+     "Lost Thunder",
+     "sm"
+    ],
+    "sm9": [
+     "Team Up",
+     "sm"
+    ],
+    "sma": [
+     "Hidden Fates Shiny Vault",
+     "sm"
+    ],
+    "smp": [
+     "SM Black Star Promos",
+     "sm"
+    ],
+    "sp": [
+     "Sample",
+     "ecard"
+    ],
+    "sv01": [
+     "Scarlet & Violet",
+     "sv"
+    ],
+    "sv02": [
+     "Paldea Evolved",
+     "sv"
+    ],
+    "sv03": [
+     "Obsidian Flames",
+     "sv"
+    ],
+    "sv03.5": [
+     "151",
+     "sv"
+    ],
+    "sv04": [
+     "Paradox Rift",
+     "sv"
+    ],
+    "sv04.5": [
+     "Paldean Fates",
+     "sv"
+    ],
+    "sv05": [
+     "Temporal Forces",
+     "sv"
+    ],
+    "sv06": [
+     "Twilight Masquerade",
+     "sv"
+    ],
+    "sv06.5": [
+     "Shrouded Fable",
+     "sv"
+    ],
+    "sv07": [
+     "Stellar Crown",
+     "sv"
+    ],
+    "sv08": [
+     "Surging Sparks",
+     "sv"
+    ],
+    "sv08.5": [
+     "Prismatic Evolutions",
+     "sv"
+    ],
+    "sv09": [
+     "Journey Together",
+     "sv"
+    ],
+    "sv10": [
+     "Destined Rivals",
+     "sv"
+    ],
+    "sv10.5b": [
+     "Black Bolt",
+     "sv"
+    ],
+    "sv10.5w": [
+     "White Flare",
+     "sv"
+    ],
+    "sve": [
+     "Scarlet & Violet Energy",
+     "sv"
+    ],
+    "svp": [
+     "SVP Black Star Promos",
+     "sv"
+    ],
+    "swsh1": [
+     "Sword & Shield",
+     "swsh"
+    ],
+    "swsh10": [
+     "Astral Radiance",
+     "swsh"
+    ],
+    "swsh10.5": [
+     "Pokémon GO",
+     "swsh"
+    ],
+    "swsh10tg": [
+     "Astral Radiance Trainer Gallery",
+     "swsh"
+    ],
+    "swsh11": [
+     "Lost Origin",
+     "swsh"
+    ],
+    "swsh11tg": [
+     "Lost Origin Trainer Gallery",
+     "swsh"
+    ],
+    "swsh12": [
+     "Silver Tempest",
+     "swsh"
+    ],
+    "swsh12.5": [
+     "Crown Zenith",
+     "swsh"
+    ],
+    "swsh12.5gg": [
+     "Crown Zenith Galarian Gallery",
+     "swsh"
+    ],
+    "swsh12tg": [
+     "Silver Tempest Trainer Gallery",
+     "swsh"
+    ],
+    "swsh2": [
+     "Rebel Clash",
+     "swsh"
+    ],
+    "swsh3": [
+     "Darkness Ablaze",
+     "swsh"
+    ],
+    "swsh3.5": [
+     "Champion's Path",
+     "swsh"
+    ],
+    "swsh4": [
+     "Vivid Voltage",
+     "swsh"
+    ],
+    "swsh4.5": [
+     "Shining Fates",
+     "swsh"
+    ],
+    "swsh4.5sv": [
+     "Shining Fates Shiny Vault",
+     "swsh"
+    ],
+    "swsh5": [
+     "Battle Styles",
+     "swsh"
+    ],
+    "swsh6": [
+     "Chilling Reign",
+     "swsh"
+    ],
+    "swsh7": [
+     "Evolving Skies",
+     "swsh"
+    ],
+    "swsh8": [
+     "Fusion Strike",
+     "swsh"
+    ],
+    "swsh9": [
+     "Brilliant Stars",
+     "swsh"
+    ],
+    "swsh9tg": [
+     "Brilliant Stars Trainer Gallery",
+     "swsh"
+    ],
+    "swshp": [
+     "SWSH Black Star Promos",
+     "swsh"
+    ],
+    "tk-bw-e": [
+     "BW trainer Kit (Excadrill)",
+     "tk"
+    ],
+    "tk-bw-z": [
+     "BW trainer Kit (Zoroark)",
+     "tk"
+    ],
+    "tk-dp-l": [
+     "DP trainer Kit (Lucario)",
+     "tk"
+    ],
+    "tk-dp-m": [
+     "DP trainer Kit (Manaphy)",
+     "tk"
+    ],
+    "tk-ex-latia": [
+     "EX trainer Kit (Latias)",
+     "tk"
+    ],
+    "tk-ex-latio": [
+     "EX trainer Kit (Latios)",
+     "tk"
+    ],
+    "tk-ex-m": [
+     "EX trainer Kit 2 (Minun)",
+     "tk"
+    ],
+    "tk-ex-p": [
+     "EX trainer Kit 2 (Plusle)",
+     "tk"
+    ],
+    "tk-hs-g": [
+     "HS trainer Kit (Gyarados)",
+     "tk"
+    ],
+    "tk-hs-r": [
+     "HS trainer Kit (Raichu)",
+     "tk"
+    ],
+    "tk-sm-l": [
+     "SM trainer Kit (Lycanroc)",
+     "tk"
+    ],
+    "tk-sm-r": [
+     "SM trainer Kit (Alolan Raichu)",
+     "tk"
+    ],
+    "tk-xy-b": [
+     "XY trainer Kit (Bisharp)",
+     "tk"
+    ],
+    "tk-xy-latia": [
+     "XY trainer Kit (Latias)",
+     "tk"
+    ],
+    "tk-xy-latio": [
+     "XY trainer Kit (Latios)",
+     "tk"
+    ],
+    "tk-xy-n": [
+     "XY trainer Kit (Noivern)",
+     "tk"
+    ],
+    "tk-xy-p": [
+     "XY trainer Kit (Pikachu Libre)",
+     "tk"
+    ],
+    "tk-xy-su": [
+     "XY trainer Kit (Suicune)",
+     "tk"
+    ],
+    "tk-xy-sy": [
+     "XY trainer Kit (Sylveon)",
+     "tk"
+    ],
+    "tk-xy-w": [
+     "XY trainer Kit (Wigglytuff)",
+     "tk"
+    ],
+    "wp": [
+     "W Promotional",
+     "base"
+    ],
+    "xy0": [
+     "Kalos Starter Set",
+     "xy"
+    ],
+    "xy1": [
+     "XY",
+     "xy"
+    ],
+    "xy10": [
+     "Fates Collide",
+     "xy"
+    ],
+    "xy11": [
+     "Steam Siege",
+     "xy"
+    ],
+    "xy12": [
+     "Evolutions",
+     "xy"
+    ],
+    "xy2": [
+     "Flashfire",
+     "xy"
+    ],
+    "xy3": [
+     "Furious Fists",
+     "xy"
+    ],
+    "xy4": [
+     "Phantom Forces",
+     "xy"
+    ],
+    "xy5": [
+     "Primal Clash",
+     "xy"
+    ],
+    "xy6": [
+     "Roaring Skies",
+     "xy"
+    ],
+    "xy7": [
+     "Ancient Origins",
+     "xy"
+    ],
+    "xy8": [
+     "BREAKthrough",
+     "xy"
+    ],
+    "xy9": [
+     "BREAKpoint",
+     "xy"
+    ],
+    "xya": [
+     "Yellow A Alternate",
+     "xy"
+    ],
+    "xyp": [
+     "XY Black Star Promos",
+     "xy"
+    ]
+   },
+   "dashboard_by_era": {
+    "base": {
+     "exact_verified": 494
+    },
+    "bw": {
+     "exact_verified": 1437
+    },
+    "col": {
+     "exact_verified": 106
+    },
+    "dp": {
+     "exact_verified": 900
+    },
+    "ecard": {
+     "exact_verified": 542
+    },
+    "ex": {
+     "exact_verified": 1727
+    },
+    "gym": {
+     "exact_verified": 264
+    },
+    "hgss": {
+     "exact_verified": 439
+    },
+    "lc": {
+     "exact_verified": 110
+    },
+    "mc": {
+     "exact_verified": 166
+    },
+    "me": {
+     "exact_verified": 1442,
+     "awaiting_identity_review": 3,
+     "no_source": 1
+    },
+    "misc": {
+     "exact_verified": 1
+    },
+    "neo": {
+     "exact_verified": 383
+    },
+    "pl": {
+     "exact_verified": 533
+    },
+    "pop": {
+     "exact_verified": 193
+    },
+    "sm": {
+     "exact_verified": 2918
+    },
+    "sv": {
+     "exact_verified": 3696,
+     "awaiting_identity_review": 2
+    },
+    "swsh": {
+     "exact_verified": 3675
+    },
+    "tk": {
+     "exact_verified": 475
+    },
+    "xy": {
+     "exact_verified": 1932
+    }
+   },
    "before": {
     "images_claimed": 20619,
     "of": 21439,
@@ -43,14 +946,14 @@
    },
    "sets_with_gaps": [
     {
-     "id": "mep",
-     "name": "MEP Black Star Promos",
+     "id": "30th-c",
+     "name": "30th Classic Collection",
      "serie": "me",
-     "cards": 119,
+     "cards": 30,
      "tcgdex": 0,
-     "repaired": 40,
-     "fallback": 0,
-     "unresolved": 79
+     "repaired": 0,
+     "fallback": 27,
+     "unresolved": 3
     },
     {
      "id": "mfb",
@@ -59,347 +962,17 @@
      "cards": 34,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 34
-    },
-    {
-     "id": "30th-c",
-     "name": "30th Classic Collection",
-     "serie": "me",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-bw-e",
-     "name": "BW trainer Kit (Excadrill)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-bw-z",
-     "name": "BW trainer Kit (Zoroark)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-hs-g",
-     "name": "HS trainer Kit (Gyarados)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-hs-r",
-     "name": "HS trainer Kit (Raichu)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-sm-r",
-     "name": "SM trainer Kit (Alolan Raichu)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-xy-b",
-     "name": "XY trainer Kit (Bisharp)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-xy-latia",
-     "name": "XY trainer Kit (Latias)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-xy-latio",
-     "name": "XY trainer Kit (Latios)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-xy-n",
-     "name": "XY trainer Kit (Noivern)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-xy-p",
-     "name": "XY trainer Kit (Pikachu Libre)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-xy-su",
-     "name": "XY trainer Kit (Suicune)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-xy-sy",
-     "name": "XY trainer Kit (Sylveon)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "tk-xy-w",
-     "name": "XY trainer Kit (Wigglytuff)",
-     "serie": "tk",
-     "cards": 30,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 30
-    },
-    {
-     "id": "exu",
-     "name": "Unseen Forces Unown Collection",
-     "serie": "ex",
-     "cards": 28,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 28
-    },
-    {
-     "id": "sve",
-     "name": "Scarlet & Violet Energy",
-     "serie": "sv",
-     "cards": 24,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 24
-    },
-    {
-     "id": "tk-sm-l",
-     "name": "SM trainer Kit (Lycanroc)",
-     "serie": "tk",
-     "cards": 18,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 18
-    },
-    {
-     "id": "mee",
-     "name": "Mega Evolution Energy",
-     "serie": "me",
-     "cards": 16,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 16
-    },
-    {
-     "id": "2023sv",
-     "name": "McDonald's Collection 2023",
-     "serie": "mc",
-     "cards": 15,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 15
-    },
-    {
-     "id": "2024sv",
-     "name": "McDonald's Collection 2024",
-     "serie": "mc",
-     "cards": 15,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 15
-    },
-    {
-     "id": "svp",
-     "name": "SVP Black Star Promos",
-     "serie": "sv",
-     "cards": 226,
-     "tcgdex": 192,
-     "repaired": 19,
-     "fallback": 1,
-     "unresolved": 14
-    },
-    {
-     "id": "2014xy",
-     "name": "McDonald's Collection 2014",
-     "serie": "mc",
-     "cards": 12,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 12
-    },
-    {
-     "id": "2015xy",
-     "name": "McDonald's Collection 2015",
-     "serie": "mc",
-     "cards": 12,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 12
-    },
-    {
-     "id": "2017sm",
-     "name": "McDonald's Collection 2017",
-     "serie": "mc",
-     "cards": 12,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 12
-    },
-    {
-     "id": "2018sm",
-     "name": "McDonald's Collection 2018",
-     "serie": "mc",
-     "cards": 12,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 12
-    },
-    {
-     "id": "tk-dp-m",
-     "name": "DP trainer Kit (Manaphy)",
-     "serie": "tk",
-     "cards": 12,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 12
-    },
-    {
-     "id": "tk-dp-l",
-     "name": "DP trainer Kit (Lucario)",
-     "serie": "tk",
-     "cards": 11,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 11
-    },
-    {
-     "id": "ecard2",
-     "name": "Aquapolis",
-     "serie": "ecard",
-     "cards": 186,
-     "tcgdex": 146,
-     "repaired": 0,
      "fallback": 32,
-     "unresolved": 8
+     "unresolved": 2
     },
     {
-     "id": "xya",
-     "name": "Yellow A Alternate",
-     "serie": "xy",
-     "cards": 6,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 6
-    },
-    {
-     "id": "30th",
-     "name": "30th Celebration",
+     "id": "mep",
+     "name": "MEP Black Star Promos",
      "serie": "me",
-     "cards": 161,
-     "tcgdex": 158,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 3
-    },
-    {
-     "id": "swshp",
-     "name": "SWSH Black Star Promos",
-     "serie": "swsh",
-     "cards": 307,
-     "tcgdex": 285,
-     "repaired": 0,
-     "fallback": 19,
-     "unresolved": 3
-    },
-    {
-     "id": "xyp",
-     "name": "XY Black Star Promos",
-     "serie": "xy",
-     "cards": 216,
-     "tcgdex": 213,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 3
-    },
-    {
-     "id": "hgssp",
-     "name": "HGSS Black Star Promos",
-     "serie": "hgss",
-     "cards": 25,
-     "tcgdex": 16,
-     "repaired": 0,
-     "fallback": 8,
-     "unresolved": 1
-    },
-    {
-     "id": "miscp",
-     "name": "Miscellaneous Promos",
-     "serie": "misc",
-     "cards": 1,
+     "cards": 119,
      "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
+     "repaired": 40,
+     "fallback": 78,
      "unresolved": 1
     },
     {
@@ -423,8 +996,48 @@
      "unresolved": 0
     },
     {
+     "id": "2014xy",
+     "name": "McDonald's Collection 2014",
+     "serie": "mc",
+     "cards": 12,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 12,
+     "unresolved": 0
+    },
+    {
+     "id": "2015xy",
+     "name": "McDonald's Collection 2015",
+     "serie": "mc",
+     "cards": 12,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 12,
+     "unresolved": 0
+    },
+    {
      "id": "2016xy",
      "name": "McDonald's Collection 2016",
+     "serie": "mc",
+     "cards": 12,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 12,
+     "unresolved": 0
+    },
+    {
+     "id": "2017sm",
+     "name": "McDonald's Collection 2017",
+     "serie": "mc",
+     "cards": 12,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 12,
+     "unresolved": 0
+    },
+    {
+     "id": "2018sm",
+     "name": "McDonald's Collection 2018",
      "serie": "mc",
      "cards": 12,
      "tcgdex": 0,
@@ -460,6 +1073,36 @@
      "tcgdex": 0,
      "repaired": 0,
      "fallback": 15,
+     "unresolved": 0
+    },
+    {
+     "id": "2023sv",
+     "name": "McDonald's Collection 2023",
+     "serie": "mc",
+     "cards": 15,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 15,
+     "unresolved": 0
+    },
+    {
+     "id": "2024sv",
+     "name": "McDonald's Collection 2024",
+     "serie": "mc",
+     "cards": 15,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 15,
+     "unresolved": 0
+    },
+    {
+     "id": "30th",
+     "name": "30th Celebration",
+     "serie": "me",
+     "cards": 161,
+     "tcgdex": 158,
+     "repaired": 0,
+     "fallback": 3,
      "unresolved": 0
     },
     {
@@ -513,6 +1156,16 @@
      "unresolved": 0
     },
     {
+     "id": "ecard2",
+     "name": "Aquapolis",
+     "serie": "ecard",
+     "cards": 186,
+     "tcgdex": 146,
+     "repaired": 0,
+     "fallback": 40,
+     "unresolved": 0
+    },
+    {
      "id": "ecard3",
      "name": "Skyridge",
      "serie": "ecard",
@@ -530,6 +1183,46 @@
      "tcgdex": 0,
      "repaired": 5,
      "fallback": 0,
+     "unresolved": 0
+    },
+    {
+     "id": "exu",
+     "name": "Unseen Forces Unown Collection",
+     "serie": "ex",
+     "cards": 28,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 28,
+     "unresolved": 0
+    },
+    {
+     "id": "hgssp",
+     "name": "HGSS Black Star Promos",
+     "serie": "hgss",
+     "cards": 25,
+     "tcgdex": 16,
+     "repaired": 0,
+     "fallback": 9,
+     "unresolved": 0
+    },
+    {
+     "id": "mee",
+     "name": "Mega Evolution Energy",
+     "serie": "me",
+     "cards": 16,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 16,
+     "unresolved": 0
+    },
+    {
+     "id": "miscp",
+     "name": "Miscellaneous Promos",
+     "serie": "misc",
+     "cards": 1,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 1,
      "unresolved": 0
     },
     {
@@ -613,6 +1306,26 @@
      "unresolved": 0
     },
     {
+     "id": "sve",
+     "name": "Scarlet & Violet Energy",
+     "serie": "sv",
+     "cards": 24,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 24,
+     "unresolved": 0
+    },
+    {
+     "id": "svp",
+     "name": "SVP Black Star Promos",
+     "serie": "sv",
+     "cards": 226,
+     "tcgdex": 192,
+     "repaired": 19,
+     "fallback": 15,
+     "unresolved": 0
+    },
+    {
      "id": "swsh10tg",
      "name": "Astral Radiance Trainer Gallery",
      "serie": "swsh",
@@ -673,6 +1386,56 @@
      "unresolved": 0
     },
     {
+     "id": "swshp",
+     "name": "SWSH Black Star Promos",
+     "serie": "swsh",
+     "cards": 307,
+     "tcgdex": 285,
+     "repaired": 0,
+     "fallback": 22,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-bw-e",
+     "name": "BW trainer Kit (Excadrill)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-bw-z",
+     "name": "BW trainer Kit (Zoroark)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-dp-l",
+     "name": "DP trainer Kit (Lucario)",
+     "serie": "tk",
+     "cards": 11,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 11,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-dp-m",
+     "name": "DP trainer Kit (Manaphy)",
+     "serie": "tk",
+     "cards": 12,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 12,
+     "unresolved": 0
+    },
+    {
      "id": "tk-ex-latia",
      "name": "EX trainer Kit (Latias)",
      "serie": "tk",
@@ -713,6 +1476,126 @@
      "unresolved": 0
     },
     {
+     "id": "tk-hs-g",
+     "name": "HS trainer Kit (Gyarados)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-hs-r",
+     "name": "HS trainer Kit (Raichu)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-sm-l",
+     "name": "SM trainer Kit (Lycanroc)",
+     "serie": "tk",
+     "cards": 18,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 18,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-sm-r",
+     "name": "SM trainer Kit (Alolan Raichu)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-xy-b",
+     "name": "XY trainer Kit (Bisharp)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-xy-latia",
+     "name": "XY trainer Kit (Latias)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-xy-latio",
+     "name": "XY trainer Kit (Latios)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-xy-n",
+     "name": "XY trainer Kit (Noivern)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-xy-p",
+     "name": "XY trainer Kit (Pikachu Libre)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-xy-su",
+     "name": "XY trainer Kit (Suicune)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-xy-sy",
+     "name": "XY trainer Kit (Sylveon)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
+     "id": "tk-xy-w",
+     "name": "XY trainer Kit (Wigglytuff)",
+     "serie": "tk",
+     "cards": 30,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 30,
+     "unresolved": 0
+    },
+    {
      "id": "xy8",
      "name": "BREAKthrough",
      "serie": "xy",
@@ -721,35 +1604,940 @@
      "repaired": 0,
      "fallback": 1,
      "unresolved": 0
+    },
+    {
+     "id": "xya",
+     "name": "Yellow A Alternate",
+     "serie": "xy",
+     "cards": 6,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 6,
+     "unresolved": 0
+    },
+    {
+     "id": "xyp",
+     "name": "XY Black Star Promos",
+     "serie": "xy",
+     "cards": 216,
+     "tcgdex": 213,
+     "repaired": 0,
+     "fallback": 3,
+     "unresolved": 0
     }
    ]
   },
   "ja": {
    "eligible_cards": 13361,
-   "validated": 7583,
-   "unresolved": 5778,
+   "validated": 13208,
+   "unresolved": 1,
    "suspect": 0,
-   "coverage_pct": 56.75,
+   "awaiting_review": 152,
+   "coverage_pct": 98.85,
    "by_source": {
+    "cardcorpus": 5625,
     "tcgdex-cdn": 3573,
     "tcgdex": 4010
    },
    "repairs_by_category": {
+    "C": 5625,
     "A": 3577
    },
    "unresolved_by_issue": {
-    "ja_no_license": 5778
+    "identity_review": 152,
+    "ja_no_license": 1
    },
    "variants": {
-    "total": 8601,
-    "exact_image": 6821,
-    "base_reference": 1780
+    "total": 16252,
+    "exact_image": 10682,
+    "base_reference": 5570
    },
    "edition_stamp": {
-    "images": {},
-    "non_first_edition_variants_on_first_edition_images": 0
+    "images": {
+     "1st-edition": 1502,
+     "no-1st-edition-stamp": 46
+    },
+    "non_first_edition_variants_on_first_edition_images": 2602
    },
    "excluded_non_physical_cards": 0,
+   "dashboard": {
+    "exact_verified": 13208,
+    "awaiting_identity_review": 152,
+    "reference_page_only": 0,
+    "permission_unresolved": 0,
+    "deferred_rate_limited": 0,
+    "broken_url": 0,
+    "rejected_candidate": 0,
+    "no_source": 1
+   },
+   "set_names": {
+    "ADV1": [
+     "拡張パック",
+     "ADV"
+    ],
+    "ADV2": [
+     "砂漠のきせき",
+     "ADV"
+    ],
+    "ADV3": [
+     "天空の覇者",
+     "ADV"
+    ],
+    "ADV4": [
+     "強化拡張パックex1マグマVSアクア ふたつの野望",
+     "ADV"
+    ],
+    "ADV5": [
+     "とかれた封印",
+     "ADV"
+    ],
+    "BW1a": [
+     "ブラックコレクション",
+     "BW"
+    ],
+    "BW1b": [
+     "ホワイトコレクション",
+     "BW"
+    ],
+    "BW2": [
+     "レッドコレクション",
+     "BW"
+    ],
+    "BW3a": [
+     "サイコドライブ",
+     "BW"
+    ],
+    "BW3b": [
+     "ヘイルブリザード",
+     "BW"
+    ],
+    "BW4": [
+     "ダークラッシュ",
+     "BW"
+    ],
+    "BW5a": [
+     "リューズブラスト",
+     "BW"
+    ],
+    "BW5b": [
+     "リューノブレード",
+     "BW"
+    ],
+    "BW6a": [
+     "フリーズボルト",
+     "BW"
+    ],
+    "BW6b": [
+     "コールドフレア",
+     "BW"
+    ],
+    "BW7": [
+     "プラズマゲイル",
+     "BW"
+    ],
+    "BW8a": [
+     "ラセンフォース",
+     "BW"
+    ],
+    "BW8b": [
+     "ライデンナックル",
+     "BW"
+    ],
+    "BW9": [
+     "メガロキャノン",
+     "BW"
+    ],
+    "CP1": [
+     "マグマ団VSアクア団 ダブルクライシス",
+     "XY"
+    ],
+    "CP2": [
+     "伝説キラコレクション",
+     "XY"
+    ],
+    "CP3": [
+     "ポケキュンコレクション",
+     "XYb"
+    ],
+    "CP4": [
+     "プレミアムチャンピオンパック EX×M×BREAK",
+     "XYb"
+    ],
+    "CP5": [
+     "冷酷の反逆者",
+     "XYb"
+    ],
+    "CP6": [
+     "ポケットモンスターカードゲーム 拡張パック 20th Anniversary",
+     "XYb"
+    ],
+    "CS1.5": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS1a": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS1b": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS2.5": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS2a": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS2b": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS3.5": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS3D": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS3a": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS3b": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS4": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS4Da": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS4a": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CS4b": [
+     "トリプレットビート",
+     "S"
+    ],
+    "CSA": [
+     "トリプレットビート",
+     "S"
+    ],
+    "DS": [
+     "ドラゴンセレクション",
+     "BW"
+    ],
+    "E1": [
+     "基本拡張パック",
+     "e"
+    ],
+    "E2": [
+     "地図にない町",
+     "e"
+    ],
+    "E3": [
+     "海からの風",
+     "e"
+    ],
+    "E4": [
+     "裂けた大地",
+     "e"
+    ],
+    "E5": [
+     "神秘なる山",
+     "e"
+    ],
+    "EBB": [
+     "EXバトルブースト",
+     "BW"
+    ],
+    "L1a": [
+     "ハートゴールドコレクション",
+     "L"
+    ],
+    "L1b": [
+     "ソウルシルバーコレクション",
+     "L"
+    ],
+    "L2": [
+     "よみがえる伝説",
+     "L"
+    ],
+    "L3": [
+     "頂上大激突",
+     "L"
+    ],
+    "LL": [
+     "強化パック ロストリンク",
+     "L"
+    ],
+    "M-P": [
+     "メガ プロモカード",
+     "M"
+    ],
+    "M1L": [
+     "メガブレイブ",
+     "M"
+    ],
+    "M1S": [
+     "メガシンフォニア",
+     "M"
+    ],
+    "M2": [
+     "インフェルノX",
+     "M"
+    ],
+    "M2a": [
+     "MEGAドリームex",
+     "M"
+    ],
+    "M3": [
+     "ムニキスゼロ",
+     "M"
+    ],
+    "M4": [
+     "ニンジャスピナー",
+     "M"
+    ],
+    "M5": [
+     "アビスアイ",
+     "M"
+    ],
+    "M6": [
+     "ストームエメラルダ",
+     "M"
+    ],
+    "M6a": [
+     "30th CELEBRATION",
+     "M"
+    ],
+    "MBG": [
+     "スターターセットMEGA メガゲンガーex",
+     "M"
+    ],
+    "MC": [
+     "スタートデッキ100 バトルコレクション",
+     "M"
+    ],
+    "MF": [
+     "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
+     "M"
+    ],
+    "PCG1": [
+     "伝説の飛翔",
+     "PCG"
+    ],
+    "PCG10": [
+     "ワールドチャンピオンズパック",
+     "PCG"
+    ],
+    "PCG2": [
+     "蒼空の激突",
+     "PCG"
+    ],
+    "PCG3": [
+     "ロケット団の逆襲",
+     "PCG"
+    ],
+    "PCG4": [
+     "金の空、銀の海",
+     "PCG"
+    ],
+    "PCG5": [
+     "まぼろしの森",
+     "PCG"
+    ],
+    "PCG6": [
+     "ホロンの研究塔",
+     "PCG"
+    ],
+    "PCG7": [
+     "ホロンの幻影",
+     "PCG"
+    ],
+    "PCG8": [
+     "きせきの結晶",
+     "PCG"
+    ],
+    "PCG9": [
+     "さいはての攻防",
+     "PCG"
+    ],
+    "PMCG1": [
+     "拡張パック",
+     "PMCG"
+    ],
+    "PMCG2": [
+     "ポケモンジャングル",
+     "PMCG"
+    ],
+    "PMCG3": [
+     "化石の秘密",
+     "PMCG"
+    ],
+    "PMCG4": [
+     "ロケット団",
+     "PMCG"
+    ],
+    "PMCG5": [
+     "リーダーズスタジアム",
+     "PMCG"
+    ],
+    "PMCG6": [
+     "闇からの挑戦",
+     "PMCG"
+    ],
+    "S10D": [
+     "タイムゲイザー",
+     "S"
+    ],
+    "S10P": [
+     "スペースジャグラー",
+     "S"
+    ],
+    "S10a": [
+     "ダークファンタズマ",
+     "S"
+    ],
+    "S10b": [
+     "Pokémon GO",
+     "S"
+    ],
+    "S11": [
+     "ロストアビス",
+     "S"
+    ],
+    "S11a": [
+     "白熱のアルカナ",
+     "S"
+    ],
+    "S12": [
+     "パラダイムトリガー",
+     "S"
+    ],
+    "S12a": [
+     "VSTARユニバース",
+     "S"
+    ],
+    "S1H": [
+     "シールド",
+     "S"
+    ],
+    "S1W": [
+     "ソード",
+     "S"
+    ],
+    "S1a": [
+     "VMAXライジング",
+     "S"
+    ],
+    "S2": [
+     "反逆クラッシュ",
+     "S"
+    ],
+    "S2a": [
+     "爆炎ウォーカー",
+     "S"
+    ],
+    "S3": [
+     "ムゲンゾーン",
+     "S"
+    ],
+    "S3a": [
+     "伝説の鼓動",
+     "S"
+    ],
+    "S4": [
+     "仰天のボルテッカー",
+     "S"
+    ],
+    "S4a": [
+     "シャイニースターV",
+     "S"
+    ],
+    "S5I": [
+     "一撃マスター",
+     "S"
+    ],
+    "S5R": [
+     "連撃マスター",
+     "S"
+    ],
+    "S5a": [
+     "双璧のファイター",
+     "S"
+    ],
+    "S6H": [
+     "白銀のランス",
+     "S"
+    ],
+    "S6K": [
+     "漆黒のガイスト",
+     "S"
+    ],
+    "S6a": [
+     "イーブイヒーローズ",
+     "S"
+    ],
+    "S7D": [
+     "摩天パーフェクト",
+     "S"
+    ],
+    "S7R": [
+     "蒼空ストリーム",
+     "S"
+    ],
+    "S8": [
+     "フュージョンアーツ",
+     "S"
+    ],
+    "S8a": [
+     "25th アニバーサリーコレクション",
+     "S"
+    ],
+    "S8b": [
+     "VMAXクライマックス",
+     "S"
+    ],
+    "S9": [
+     "スターバース",
+     "S"
+    ],
+    "S9a": [
+     "バトルリージョン",
+     "S"
+    ],
+    "SC": [
+     "シャイニーコレクション",
+     "BW"
+    ],
+    "SM0": [
+     "ピカチュウと新しい仲間たち",
+     "SM"
+    ],
+    "SM1+": [
+     "サン＆ムーン",
+     "SM"
+    ],
+    "SM10": [
+     "ダブルブレイズ",
+     "SM"
+    ],
+    "SM10a": [
+     "ジージーエンド",
+     "SM"
+    ],
+    "SM10b": [
+     "スカイレジェンド",
+     "SM"
+    ],
+    "SM11": [
+     "ミラクルツイン",
+     "SM"
+    ],
+    "SM11a": [
+     "リミックスバウト",
+     "SM"
+    ],
+    "SM11b": [
+     "ドリームリーグ",
+     "SM"
+    ],
+    "SM12": [
+     "オルタージェネシス",
+     "SM"
+    ],
+    "SM12a": [
+     "TAG TEAM GX タッグオールスターズ",
+     "SM"
+    ],
+    "SM1M": [
+     "コレクションムーン",
+     "SM"
+    ],
+    "SM1S": [
+     "コレクションサン",
+     "SM"
+    ],
+    "SM1p": [
+     "サン＆ムーン",
+     "SM"
+    ],
+    "SM2K": [
+     "キミを待つ島々",
+     "SM"
+    ],
+    "SM2L": [
+     "アローラの月光",
+     "SM"
+    ],
+    "SM2p": [
+     "新たなる試練の向こう",
+     "SM"
+    ],
+    "SM3H": [
+     "闘う虹を見たか",
+     "SM"
+    ],
+    "SM3N": [
+     "光を喰らう闇",
+     "SM"
+    ],
+    "SM3p": [
+     "ひかる伝説",
+     "SM"
+    ],
+    "SM4+": [
+     "GXバトルブースト",
+     "SM"
+    ],
+    "SM4A": [
+     "超次元の暴獣",
+     "SM"
+    ],
+    "SM4S": [
+     "覚醒の勇者",
+     "SM"
+    ],
+    "SM4p": [
+     "GXバトルブースト",
+     "SM"
+    ],
+    "SM5+": [
+     "ウルトラフォース",
+     "SM"
+    ],
+    "SM5M": [
+     "ウルトラムーン",
+     "SM"
+    ],
+    "SM5S": [
+     "ウルトラサン",
+     "SM"
+    ],
+    "SM5p": [
+     "ウルトラフォース",
+     "SM"
+    ],
+    "SM6": [
+     "禁断の光",
+     "SM"
+    ],
+    "SM6a": [
+     "ドラゴンストーム",
+     "SM"
+    ],
+    "SM6b": [
+     "チャンピオンロード",
+     "SM"
+    ],
+    "SM7": [
+     "裂空のカリスマ",
+     "SM"
+    ],
+    "SM7a": [
+     "迅雷スパーク",
+     "SM"
+    ],
+    "SM7b": [
+     "フェアリーライズ",
+     "SM"
+    ],
+    "SM8": [
+     "超爆インパクト",
+     "SM"
+    ],
+    "SM8a": [
+     "ダークオーダー",
+     "SM"
+    ],
+    "SM8b": [
+     "GXウルトラシャイニー",
+     "SM"
+    ],
+    "SM9": [
+     "タッグボルト",
+     "SM"
+    ],
+    "SM9a": [
+     "ナイトユニゾン",
+     "SM"
+    ],
+    "SM9b": [
+     "フルメタルウォール",
+     "SM"
+    ],
+    "SMP2": [
+     "名探偵ピカチュウ",
+     "SM"
+    ],
+    "SV-P": [
+     "スカーレット&バイオレット プロモカード",
+     "SV"
+    ],
+    "SV10": [
+     "ロケット団の栄光",
+     "SV"
+    ],
+    "SV11B": [
+     "ブラックボルト",
+     "SV"
+    ],
+    "SV11W": [
+     "ホワイトフレア",
+     "SV"
+    ],
+    "SV1S": [
+     "スカーレットex",
+     "SV"
+    ],
+    "SV1V": [
+     "バイオレットex",
+     "SV"
+    ],
+    "SV1a": [
+     "トリプレットビート",
+     "SV"
+    ],
+    "SV2D": [
+     "クレイバースト",
+     "SV"
+    ],
+    "SV2P": [
+     "スノーハザード",
+     "SV"
+    ],
+    "SV2a": [
+     "ポケモンカード151",
+     "SV"
+    ],
+    "SV3": [
+     "黒炎の支配者",
+     "SV"
+    ],
+    "SV3a": [
+     "レイジングサーフ",
+     "SV"
+    ],
+    "SV4K": [
+     "古代の咆哮",
+     "SV"
+    ],
+    "SV4M": [
+     "未来の一閃",
+     "SV"
+    ],
+    "SV4a": [
+     "シャイニートレジャーex",
+     "SV"
+    ],
+    "SV5K": [
+     "ワイルドフォース",
+     "SV"
+    ],
+    "SV5M": [
+     "サイバージャッジ",
+     "SV"
+    ],
+    "SV5a": [
+     "クリムゾンヘイズ",
+     "SV"
+    ],
+    "SV6": [
+     "変幻の仮面",
+     "SV"
+    ],
+    "SV6a": [
+     "ナイトワンダラー",
+     "SV"
+    ],
+    "SV7": [
+     "ステラミラクル",
+     "SV"
+    ],
+    "SV7a": [
+     "楽園ドラゴーナ",
+     "SV"
+    ],
+    "SV8": [
+     "超電ブレイカー",
+     "SV"
+    ],
+    "SV8a": [
+     "テラスタルフェスex",
+     "SV"
+    ],
+    "SV9": [
+     "バトルパートナーズ",
+     "SV"
+    ],
+    "SV9a": [
+     "熱風のアリーナ",
+     "SV"
+    ],
+    "SVK": [
+     "デッキビルドBOX ステラミラクル",
+     "SV"
+    ],
+    "SVLN": [
+     "スターターセット テラスタイプ：ステラ ニンフィアex",
+     "SV"
+    ],
+    "SVLS": [
+     "スターターセット テラスタイプ：ステラ ソウブレイズex",
+     "SV"
+    ],
+    "VS1": [
+     "ポケモンカード★VS",
+     "VS"
+    ],
+    "WCS23": [
+     "ポケモンワールドチャンピオンシップス2023横浜 記念デッキ「ピカチュウ」",
+     "SV"
+    ],
+    "XY10": [
+     "めざめる超王",
+     "XYb"
+    ],
+    "XY11a": [
+     "爆熱の闘士",
+     "XYb"
+    ],
+    "XY11b": [
+     "冷酷の反逆者",
+     "XYb"
+    ],
+    "XY1a": [
+     "コレクションX",
+     "XY"
+    ],
+    "XY1b": [
+     "コレクションY",
+     "XY"
+    ],
+    "XY2": [
+     "ワイルドブレイズ",
+     "XY"
+    ],
+    "XY3": [
+     "ライジングフィスト",
+     "XY"
+    ],
+    "XY4": [
+     "ファントムゲート",
+     "XY"
+    ],
+    "XY5a": [
+     "ガイアボルケーノ",
+     "XY"
+    ],
+    "XY5b": [
+     "タイダルストーム",
+     "XY"
+    ],
+    "XY6": [
+     "エメラルドブレイク",
+     "XY"
+    ],
+    "XY7": [
+     "バンデットリング",
+     "XY"
+    ],
+    "XY8a": [
+     "青い衝撃",
+     "XYb"
+    ],
+    "XY8b": [
+     "赤い閃光",
+     "XYb"
+    ],
+    "XY9": [
+     "破天の怒り",
+     "XYb"
+    ],
+    "neo1": [
+     "金、銀、新世界へ...",
+     "neo"
+    ],
+    "neo2": [
+     "遺跡をこえて...",
+     "neo"
+    ],
+    "neo3": [
+     "めざめる伝説",
+     "neo"
+    ],
+    "neo4": [
+     "闇、そして光へ...",
+     "neo"
+    ],
+    "sm2+": [
+     "新たなる試練の向こう",
+     "SM"
+    ],
+    "web1": [
+     "ポケモンカード★web",
+     "web"
+    ]
+   },
+   "dashboard_by_era": {
+    "ADV": {
+     "exact_verified": 55
+    },
+    "BW": {
+     "exact_verified": 58
+    },
+    "M": {
+     "exact_verified": 2171
+    },
+    "PCG": {
+     "exact_verified": 704,
+     "awaiting_identity_review": 18
+    },
+    "PMCG": {
+     "exact_verified": 410,
+     "awaiting_identity_review": 47
+    },
+    "S": {
+     "exact_verified": 1971,
+     "awaiting_identity_review": 4
+    },
+    "SM": {
+     "exact_verified": 3138,
+     "awaiting_identity_review": 1
+    },
+    "SV": {
+     "exact_verified": 3717,
+     "awaiting_identity_review": 1
+    },
+    "VS": {
+     "exact_verified": 141,
+     "awaiting_identity_review": 2
+    },
+    "XY": {
+     "exact_verified": 61
+    },
+    "e": {
+     "exact_verified": 482,
+     "awaiting_identity_review": 10
+    },
+    "neo": {
+     "exact_verified": 253,
+     "awaiting_identity_review": 69,
+     "no_source": 1
+    },
+    "web": {
+     "exact_verified": 47
+    }
+   },
    "before": {
     "images_claimed": 4010,
     "of": 13361,
@@ -759,194 +2547,14 @@
    },
    "sets_with_gaps": [
     {
-     "id": "MC",
-     "name": "スタートデッキ100 バトルコレクション",
-     "serie": "M",
-     "cards": 774,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 774
-    },
-    {
-     "id": "SV-P",
-     "name": "スカーレット&バイオレット プロモカード",
-     "serie": "SV",
-     "cards": 288,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 288
-    },
-    {
-     "id": "M2a",
-     "name": "MEGAドリームex",
-     "serie": "M",
-     "cards": 250,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 250
-    },
-    {
-     "id": "M6a",
-     "name": "30th CELEBRATION",
-     "serie": "M",
-     "cards": 176,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 176
-    },
-    {
-     "id": "SV11W",
-     "name": "ホワイトフレア",
-     "serie": "SV",
-     "cards": 174,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 174
-    },
-    {
-     "id": "SV11B",
-     "name": "ブラックボルト",
-     "serie": "SV",
-     "cards": 174,
-     "tcgdex": 0,
-     "repaired": 1,
-     "fallback": 0,
-     "unresolved": 173
-    },
-    {
-     "id": "VS1",
-     "name": "ポケモンカード★VS",
-     "serie": "VS",
-     "cards": 143,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 143
-    },
-    {
-     "id": "M-P",
-     "name": "メガ プロモカード",
-     "serie": "M",
-     "cards": 132,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 132
-    },
-    {
-     "id": "E1",
-     "name": "基本拡張パック",
-     "serie": "e",
-     "cards": 128,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 128
-    },
-    {
-     "id": "SM4p",
-     "name": "GXバトルブースト",
-     "serie": "SM",
-     "cards": 125,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 125
-    },
-    {
-     "id": "M5",
-     "name": "アビスアイ",
-     "serie": "M",
-     "cards": 118,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 118
-    },
-    {
-     "id": "M3",
-     "name": "ムニキスゼロ",
-     "serie": "M",
-     "cards": 117,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 117
-    },
-    {
-     "id": "M2",
-     "name": "インフェルノX",
-     "serie": "M",
-     "cards": 116,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 116
-    },
-    {
-     "id": "M6",
-     "name": "ストームエメラルダ",
-     "serie": "M",
-     "cards": 113,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 113
-    },
-    {
      "id": "neo4",
      "name": "闇、そして光へ...",
      "serie": "neo",
      "cards": 113,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 113
-    },
-    {
-     "id": "PCG4",
-     "name": "金の空、銀の海",
-     "serie": "PCG",
-     "cards": 106,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 106
-    },
-    {
-     "id": "PMCG1",
-     "name": "拡張パック",
-     "serie": "PMCG",
-     "cards": 102,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 102
-    },
-    {
-     "id": "PMCG6",
-     "name": "闇からの挑戦",
-     "serie": "PMCG",
-     "cards": 98,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 98
-    },
-    {
-     "id": "PMCG5",
-     "name": "リーダーズスタジアム",
-     "serie": "PMCG",
-     "cards": 96,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 96
+     "fallback": 83,
+     "unresolved": 30
     },
     {
      "id": "neo1",
@@ -955,208 +2563,38 @@
      "cards": 96,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 96
+     "fallback": 75,
+     "unresolved": 21
     },
     {
-     "id": "E2",
-     "name": "地図にない町",
-     "serie": "e",
-     "cards": 92,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 92
-    },
-    {
-     "id": "M1L",
-     "name": "メガブレイブ",
-     "serie": "M",
-     "cards": 92,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 92
-    },
-    {
-     "id": "E4",
-     "name": "裂けた大地",
-     "serie": "e",
-     "cards": 91,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 91
-    },
-    {
-     "id": "E5",
-     "name": "神秘なる山",
-     "serie": "e",
-     "cards": 91,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 91
-    },
-    {
-     "id": "E3",
-     "name": "海からの風",
-     "serie": "e",
-     "cards": 90,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 90
-    },
-    {
-     "id": "PCG5",
-     "name": "まぼろしの森",
-     "serie": "PCG",
-     "cards": 86,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 86
-    },
-    {
-     "id": "PCG6",
-     "name": "ホロンの研究塔",
-     "serie": "PCG",
-     "cards": 86,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 86
-    },
-    {
-     "id": "PCG3",
-     "name": "ロケット団の逆襲",
-     "serie": "PCG",
-     "cards": 85,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 85
-    },
-    {
-     "id": "PCG1",
-     "name": "伝説の飛翔",
-     "serie": "PCG",
-     "cards": 82,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 82
-    },
-    {
-     "id": "PCG2",
-     "name": "蒼空の激突",
-     "serie": "PCG",
-     "cards": 82,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 82
-    },
-    {
-     "id": "SM3p",
-     "name": "ひかる伝説",
-     "serie": "SM",
-     "cards": 82,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 82
-    },
-    {
-     "id": "PCG8",
-     "name": "きせきの結晶",
-     "serie": "PCG",
-     "cards": 75,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 75
-    },
-    {
-     "id": "SM10a",
-     "name": "ジージーエンド",
-     "serie": "SM",
-     "cards": 69,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 69
-    },
-    {
-     "id": "PCG9",
-     "name": "さいはての攻防",
-     "serie": "PCG",
-     "cards": 68,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 68
-    },
-    {
-     "id": "SM1p",
-     "name": "サン＆ムーン",
-     "serie": "SM",
-     "cards": 68,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 68
-    },
-    {
-     "id": "PMCG4",
-     "name": "ロケット団",
+     "id": "PMCG5",
+     "name": "リーダーズスタジアム",
      "serie": "PMCG",
-     "cards": 65,
+     "cards": 96,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 65
+     "fallback": 78,
+     "unresolved": 18
     },
     {
-     "id": "SM2p",
-     "name": "新たなる試練の向こう",
-     "serie": "SM",
-     "cards": 65,
+     "id": "PMCG1",
+     "name": "拡張パック",
+     "serie": "PMCG",
+     "cards": 102,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 65
+     "fallback": 86,
+     "unresolved": 16
     },
     {
-     "id": "SM5p",
-     "name": "ウルトラフォース",
-     "serie": "SM",
-     "cards": 63,
+     "id": "PMCG6",
+     "name": "闇からの挑戦",
+     "serie": "PMCG",
+     "cards": 98,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 63
-    },
-    {
-     "id": "SM2K",
-     "name": "キミを待つ島々",
-     "serie": "SM",
-     "cards": 61,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 61
-    },
-    {
-     "id": "BW8a",
-     "name": "ラセンフォース",
-     "serie": "BW",
-     "cards": 58,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 58
+     "fallback": 86,
+     "unresolved": 12
     },
     {
      "id": "neo2",
@@ -1165,8 +2603,8 @@
      "cards": 57,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 57
+     "fallback": 46,
+     "unresolved": 11
     },
     {
      "id": "neo3",
@@ -1175,108 +2613,28 @@
      "cards": 57,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 57
+     "fallback": 49,
+     "unresolved": 8
     },
     {
-     "id": "ADV1",
-     "name": "拡張パック",
-     "serie": "ADV",
-     "cards": 55,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 55
-    },
-    {
-     "id": "PCG7",
-     "name": "ホロンの幻影",
+     "id": "PCG2",
+     "name": "蒼空の激突",
      "serie": "PCG",
-     "cards": 52,
+     "cards": 82,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 52
+     "fallback": 78,
+     "unresolved": 4
     },
     {
-     "id": "MF",
-     "name": "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
-     "serie": "M",
-     "cards": 49,
+     "id": "PCG6",
+     "name": "ホロンの研究塔",
+     "serie": "PCG",
+     "cards": 86,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
-     "unresolved": 49
-    },
-    {
-     "id": "PMCG2",
-     "name": "ポケモンジャングル",
-     "serie": "PMCG",
-     "cards": 48,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 48
-    },
-    {
-     "id": "PMCG3",
-     "name": "化石の秘密",
-     "serie": "PMCG",
-     "cards": 48,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 48
-    },
-    {
-     "id": "web1",
-     "name": "ポケモンカード★web",
-     "serie": "web",
-     "cards": 47,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 47
-    },
-    {
-     "id": "CP1",
-     "name": "マグマ団VSアクア団 ダブルクライシス",
-     "serie": "XY",
-     "cards": 34,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 34
-    },
-    {
-     "id": "CP2",
-     "name": "伝説キラコレクション",
-     "serie": "XY",
-     "cards": 27,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 27
-    },
-    {
-     "id": "MBG",
-     "name": "スターターセットMEGA メガゲンガーex",
-     "serie": "M",
-     "cards": 22,
-     "tcgdex": 0,
-     "repaired": 0,
-     "fallback": 0,
-     "unresolved": 22
-    },
-    {
-     "id": "SM12a",
-     "name": "TAG TEAM GX タッグオールスターズ",
-     "serie": "SM",
-     "cards": 226,
-     "tcgdex": 0,
-     "repaired": 210,
-     "fallback": 0,
-     "unresolved": 16
+     "fallback": 82,
+     "unresolved": 4
     },
     {
      "id": "S8",
@@ -1285,348 +2643,218 @@
      "cards": 129,
      "tcgdex": 0,
      "repaired": 115,
-     "fallback": 0,
-     "unresolved": 14
+     "fallback": 10,
+     "unresolved": 4
     },
     {
-     "id": "S8b",
-     "name": "VMAXクライマックス",
-     "serie": "S",
-     "cards": 285,
+     "id": "E2",
+     "name": "地図にない町",
+     "serie": "e",
+     "cards": 92,
      "tcgdex": 0,
-     "repaired": 271,
-     "fallback": 0,
-     "unresolved": 14
-    },
-    {
-     "id": "S6H",
-     "name": "白銀のランス",
-     "serie": "S",
-     "cards": 95,
-     "tcgdex": 0,
-     "repaired": 83,
-     "fallback": 0,
-     "unresolved": 12
-    },
-    {
-     "id": "S6K",
-     "name": "漆黒のガイスト",
-     "serie": "S",
-     "cards": 95,
-     "tcgdex": 0,
-     "repaired": 83,
-     "fallback": 0,
-     "unresolved": 12
-    },
-    {
-     "id": "S7D",
-     "name": "摩天パーフェクト",
-     "serie": "S",
-     "cards": 90,
-     "tcgdex": 0,
-     "repaired": 79,
-     "fallback": 0,
-     "unresolved": 11
-    },
-    {
-     "id": "S5I",
-     "name": "一撃マスター",
-     "serie": "S",
-     "cards": 91,
-     "tcgdex": 0,
-     "repaired": 81,
-     "fallback": 0,
-     "unresolved": 10
-    },
-    {
-     "id": "S5R",
-     "name": "連撃マスター",
-     "serie": "S",
-     "cards": 91,
-     "tcgdex": 0,
-     "repaired": 81,
-     "fallback": 0,
-     "unresolved": 10
-    },
-    {
-     "id": "SM10",
-     "name": "ダブルブレイズ",
-     "serie": "SM",
-     "cards": 116,
-     "tcgdex": 0,
-     "repaired": 107,
-     "fallback": 0,
-     "unresolved": 9
-    },
-    {
-     "id": "SM12",
-     "name": "オルタージェネシス",
-     "serie": "SM",
-     "cards": 117,
-     "tcgdex": 0,
-     "repaired": 108,
-     "fallback": 0,
-     "unresolved": 9
-    },
-    {
-     "id": "SM6b",
-     "name": "チャンピオンロード",
-     "serie": "SM",
-     "cards": 86,
-     "tcgdex": 0,
-     "repaired": 77,
-     "fallback": 0,
-     "unresolved": 9
-    },
-    {
-     "id": "SM9",
-     "name": "タッグボルト",
-     "serie": "SM",
-     "cards": 118,
-     "tcgdex": 0,
-     "repaired": 109,
-     "fallback": 0,
-     "unresolved": 9
-    },
-    {
-     "id": "SM6",
-     "name": "禁断の光",
-     "serie": "SM",
-     "cards": 110,
-     "tcgdex": 0,
-     "repaired": 102,
-     "fallback": 0,
-     "unresolved": 8
-    },
-    {
-     "id": "SM7",
-     "name": "裂空のカリスマ",
-     "serie": "SM",
-     "cards": 112,
-     "tcgdex": 0,
-     "repaired": 104,
-     "fallback": 0,
-     "unresolved": 8
-    },
-    {
-     "id": "SM8",
-     "name": "超爆インパクト",
-     "serie": "SM",
-     "cards": 111,
-     "tcgdex": 0,
-     "repaired": 103,
-     "fallback": 0,
-     "unresolved": 8
-    },
-    {
-     "id": "SM10b",
-     "name": "スカイレジェンド",
-     "serie": "SM",
-     "cards": 69,
-     "tcgdex": 0,
-     "repaired": 62,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM11a",
-     "name": "リミックスバウト",
-     "serie": "SM",
-     "cards": 80,
-     "tcgdex": 0,
-     "repaired": 73,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM11b",
-     "name": "ドリームリーグ",
-     "serie": "SM",
-     "cards": 75,
-     "tcgdex": 0,
-     "repaired": 68,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM1M",
-     "name": "コレクションムーン",
-     "serie": "SM",
-     "cards": 73,
-     "tcgdex": 0,
-     "repaired": 66,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM1S",
-     "name": "コレクションサン",
-     "serie": "SM",
-     "cards": 73,
-     "tcgdex": 0,
-     "repaired": 66,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM2L",
-     "name": "アローラの月光",
-     "serie": "SM",
-     "cards": 62,
-     "tcgdex": 0,
-     "repaired": 55,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM3H",
-     "name": "闘う虹を見たか",
-     "serie": "SM",
-     "cards": 64,
-     "tcgdex": 0,
-     "repaired": 57,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM3N",
-     "name": "光を喰らう闇",
-     "serie": "SM",
-     "cards": 64,
-     "tcgdex": 0,
-     "repaired": 57,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM4S",
-     "name": "覚醒の勇者",
-     "serie": "SM",
-     "cards": 62,
-     "tcgdex": 0,
-     "repaired": 55,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM6a",
-     "name": "ドラゴンストーム",
-     "serie": "SM",
-     "cards": 66,
-     "tcgdex": 0,
-     "repaired": 59,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM7a",
-     "name": "迅雷スパーク",
-     "serie": "SM",
-     "cards": 73,
-     "tcgdex": 0,
-     "repaired": 66,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM7b",
-     "name": "フェアリーライズ",
-     "serie": "SM",
-     "cards": 63,
-     "tcgdex": 0,
-     "repaired": 56,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM8a",
-     "name": "ダークオーダー",
-     "serie": "SM",
-     "cards": 65,
-     "tcgdex": 0,
-     "repaired": 58,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM8b",
-     "name": "GXウルトラシャイニー",
-     "serie": "SM",
-     "cards": 250,
-     "tcgdex": 0,
-     "repaired": 243,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM9a",
-     "name": "ナイトユニゾン",
-     "serie": "SM",
-     "cards": 70,
-     "tcgdex": 0,
-     "repaired": 63,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM9b",
-     "name": "フルメタルウォール",
-     "serie": "SM",
-     "cards": 69,
-     "tcgdex": 0,
-     "repaired": 62,
-     "fallback": 0,
-     "unresolved": 7
-    },
-    {
-     "id": "SM4A",
-     "name": "超次元の暴獣",
-     "serie": "SM",
-     "cards": 61,
-     "tcgdex": 0,
-     "repaired": 55,
-     "fallback": 0,
-     "unresolved": 6
-    },
-    {
-     "id": "SM5M",
-     "name": "ウルトラムーン",
-     "serie": "SM",
-     "cards": 78,
-     "tcgdex": 0,
-     "repaired": 72,
-     "fallback": 0,
-     "unresolved": 6
-    },
-    {
-     "id": "SM5S",
-     "name": "ウルトラサン",
-     "serie": "SM",
-     "cards": 78,
-     "tcgdex": 0,
-     "repaired": 72,
-     "fallback": 0,
-     "unresolved": 6
-    },
-    {
-     "id": "S12a",
-     "name": "VSTARユニバース",
-     "serie": "S",
-     "cards": 258,
-     "tcgdex": 254,
-     "repaired": 1,
-     "fallback": 0,
+     "repaired": 0,
+     "fallback": 89,
      "unresolved": 3
     },
     {
-     "id": "WCS23",
-     "name": "ポケモンワールドチャンピオンシップス2023横浜 記念デッキ「ピカチュウ」",
-     "serie": "SV",
-     "cards": 1,
+     "id": "E3",
+     "name": "海からの風",
+     "serie": "e",
+     "cards": 90,
      "tcgdex": 0,
      "repaired": 0,
-     "fallback": 0,
+     "fallback": 87,
+     "unresolved": 3
+    },
+    {
+     "id": "E5",
+     "name": "神秘なる山",
+     "serie": "e",
+     "cards": 91,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 88,
+     "unresolved": 3
+    },
+    {
+     "id": "PCG3",
+     "name": "ロケット団の逆襲",
+     "serie": "PCG",
+     "cards": 85,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 83,
+     "unresolved": 2
+    },
+    {
+     "id": "PCG4",
+     "name": "金の空、銀の海",
+     "serie": "PCG",
+     "cards": 106,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 104,
+     "unresolved": 2
+    },
+    {
+     "id": "PCG7",
+     "name": "ホロンの幻影",
+     "serie": "PCG",
+     "cards": 52,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 50,
+     "unresolved": 2
+    },
+    {
+     "id": "PCG9",
+     "name": "さいはての攻防",
+     "serie": "PCG",
+     "cards": 68,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 66,
+     "unresolved": 2
+    },
+    {
+     "id": "VS1",
+     "name": "ポケモンカード★VS",
+     "serie": "VS",
+     "cards": 143,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 141,
+     "unresolved": 2
+    },
+    {
+     "id": "E4",
+     "name": "裂けた大地",
+     "serie": "e",
+     "cards": 91,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 90,
      "unresolved": 1
+    },
+    {
+     "id": "PCG5",
+     "name": "まぼろしの森",
+     "serie": "PCG",
+     "cards": 86,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 85,
+     "unresolved": 1
+    },
+    {
+     "id": "PCG8",
+     "name": "きせきの結晶",
+     "serie": "PCG",
+     "cards": 75,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 74,
+     "unresolved": 1
+    },
+    {
+     "id": "PMCG3",
+     "name": "化石の秘密",
+     "serie": "PMCG",
+     "cards": 48,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 47,
+     "unresolved": 1
+    },
+    {
+     "id": "SM12a",
+     "name": "TAG TEAM GX タッグオールスターズ",
+     "serie": "SM",
+     "cards": 226,
+     "tcgdex": 0,
+     "repaired": 210,
+     "fallback": 15,
+     "unresolved": 1
+    },
+    {
+     "id": "SV-P",
+     "name": "スカーレット&バイオレット プロモカード",
+     "serie": "SV",
+     "cards": 288,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 287,
+     "unresolved": 1
+    },
+    {
+     "id": "ADV1",
+     "name": "拡張パック",
+     "serie": "ADV",
+     "cards": 55,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 55,
+     "unresolved": 0
+    },
+    {
+     "id": "BW8a",
+     "name": "ラセンフォース",
+     "serie": "BW",
+     "cards": 58,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 58,
+     "unresolved": 0
+    },
+    {
+     "id": "CP1",
+     "name": "マグマ団VSアクア団 ダブルクライシス",
+     "serie": "XY",
+     "cards": 34,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 34,
+     "unresolved": 0
+    },
+    {
+     "id": "CP2",
+     "name": "伝説キラコレクション",
+     "serie": "XY",
+     "cards": 27,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 27,
+     "unresolved": 0
+    },
+    {
+     "id": "E1",
+     "name": "基本拡張パック",
+     "serie": "e",
+     "cards": 128,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 128,
+     "unresolved": 0
+    },
+    {
+     "id": "M-P",
+     "name": "メガ プロモカード",
+     "serie": "M",
+     "cards": 132,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 132,
+     "unresolved": 0
+    },
+    {
+     "id": "M1L",
+     "name": "メガブレイブ",
+     "serie": "M",
+     "cards": 92,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 92,
+     "unresolved": 0
     },
     {
      "id": "M1S",
@@ -1636,6 +2864,36 @@
      "tcgdex": 0,
      "repaired": 92,
      "fallback": 0,
+     "unresolved": 0
+    },
+    {
+     "id": "M2",
+     "name": "インフェルノX",
+     "serie": "M",
+     "cards": 116,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 116,
+     "unresolved": 0
+    },
+    {
+     "id": "M2a",
+     "name": "MEGAドリームex",
+     "serie": "M",
+     "cards": 250,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 250,
+     "unresolved": 0
+    },
+    {
+     "id": "M3",
+     "name": "ムニキスゼロ",
+     "serie": "M",
+     "cards": 117,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 117,
      "unresolved": 0
     },
     {
@@ -1649,6 +2907,196 @@
      "unresolved": 0
     },
     {
+     "id": "M5",
+     "name": "アビスアイ",
+     "serie": "M",
+     "cards": 118,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 118,
+     "unresolved": 0
+    },
+    {
+     "id": "M6",
+     "name": "ストームエメラルダ",
+     "serie": "M",
+     "cards": 113,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 113,
+     "unresolved": 0
+    },
+    {
+     "id": "M6a",
+     "name": "30th CELEBRATION",
+     "serie": "M",
+     "cards": 176,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 176,
+     "unresolved": 0
+    },
+    {
+     "id": "MBG",
+     "name": "スターターセットMEGA メガゲンガーex",
+     "serie": "M",
+     "cards": 22,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 22,
+     "unresolved": 0
+    },
+    {
+     "id": "MC",
+     "name": "スタートデッキ100 バトルコレクション",
+     "serie": "M",
+     "cards": 774,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 774,
+     "unresolved": 0
+    },
+    {
+     "id": "MF",
+     "name": "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
+     "serie": "M",
+     "cards": 49,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 49,
+     "unresolved": 0
+    },
+    {
+     "id": "PCG1",
+     "name": "伝説の飛翔",
+     "serie": "PCG",
+     "cards": 82,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 82,
+     "unresolved": 0
+    },
+    {
+     "id": "PMCG2",
+     "name": "ポケモンジャングル",
+     "serie": "PMCG",
+     "cards": 48,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 48,
+     "unresolved": 0
+    },
+    {
+     "id": "PMCG4",
+     "name": "ロケット団",
+     "serie": "PMCG",
+     "cards": 65,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 65,
+     "unresolved": 0
+    },
+    {
+     "id": "S12a",
+     "name": "VSTARユニバース",
+     "serie": "S",
+     "cards": 258,
+     "tcgdex": 254,
+     "repaired": 1,
+     "fallback": 3,
+     "unresolved": 0
+    },
+    {
+     "id": "S5I",
+     "name": "一撃マスター",
+     "serie": "S",
+     "cards": 91,
+     "tcgdex": 0,
+     "repaired": 81,
+     "fallback": 10,
+     "unresolved": 0
+    },
+    {
+     "id": "S5R",
+     "name": "連撃マスター",
+     "serie": "S",
+     "cards": 91,
+     "tcgdex": 0,
+     "repaired": 81,
+     "fallback": 10,
+     "unresolved": 0
+    },
+    {
+     "id": "S6H",
+     "name": "白銀のランス",
+     "serie": "S",
+     "cards": 95,
+     "tcgdex": 0,
+     "repaired": 83,
+     "fallback": 12,
+     "unresolved": 0
+    },
+    {
+     "id": "S6K",
+     "name": "漆黒のガイスト",
+     "serie": "S",
+     "cards": 95,
+     "tcgdex": 0,
+     "repaired": 83,
+     "fallback": 12,
+     "unresolved": 0
+    },
+    {
+     "id": "S7D",
+     "name": "摩天パーフェクト",
+     "serie": "S",
+     "cards": 90,
+     "tcgdex": 0,
+     "repaired": 79,
+     "fallback": 11,
+     "unresolved": 0
+    },
+    {
+     "id": "S8b",
+     "name": "VMAXクライマックス",
+     "serie": "S",
+     "cards": 285,
+     "tcgdex": 0,
+     "repaired": 271,
+     "fallback": 14,
+     "unresolved": 0
+    },
+    {
+     "id": "SM10",
+     "name": "ダブルブレイズ",
+     "serie": "SM",
+     "cards": 116,
+     "tcgdex": 0,
+     "repaired": 107,
+     "fallback": 9,
+     "unresolved": 0
+    },
+    {
+     "id": "SM10a",
+     "name": "ジージーエンド",
+     "serie": "SM",
+     "cards": 69,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 69,
+     "unresolved": 0
+    },
+    {
+     "id": "SM10b",
+     "name": "スカイレジェンド",
+     "serie": "SM",
+     "cards": 69,
+     "tcgdex": 0,
+     "repaired": 62,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
      "id": "SM11",
      "name": "ミラクルツイン",
      "serie": "SM",
@@ -1659,6 +3107,306 @@
      "unresolved": 0
     },
     {
+     "id": "SM11a",
+     "name": "リミックスバウト",
+     "serie": "SM",
+     "cards": 80,
+     "tcgdex": 0,
+     "repaired": 73,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM11b",
+     "name": "ドリームリーグ",
+     "serie": "SM",
+     "cards": 75,
+     "tcgdex": 0,
+     "repaired": 68,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM12",
+     "name": "オルタージェネシス",
+     "serie": "SM",
+     "cards": 117,
+     "tcgdex": 0,
+     "repaired": 108,
+     "fallback": 9,
+     "unresolved": 0
+    },
+    {
+     "id": "SM1M",
+     "name": "コレクションムーン",
+     "serie": "SM",
+     "cards": 73,
+     "tcgdex": 0,
+     "repaired": 66,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM1S",
+     "name": "コレクションサン",
+     "serie": "SM",
+     "cards": 73,
+     "tcgdex": 0,
+     "repaired": 66,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM1p",
+     "name": "サン＆ムーン",
+     "serie": "SM",
+     "cards": 68,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 68,
+     "unresolved": 0
+    },
+    {
+     "id": "SM2K",
+     "name": "キミを待つ島々",
+     "serie": "SM",
+     "cards": 61,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 61,
+     "unresolved": 0
+    },
+    {
+     "id": "SM2L",
+     "name": "アローラの月光",
+     "serie": "SM",
+     "cards": 62,
+     "tcgdex": 0,
+     "repaired": 55,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM2p",
+     "name": "新たなる試練の向こう",
+     "serie": "SM",
+     "cards": 65,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 65,
+     "unresolved": 0
+    },
+    {
+     "id": "SM3H",
+     "name": "闘う虹を見たか",
+     "serie": "SM",
+     "cards": 64,
+     "tcgdex": 0,
+     "repaired": 57,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM3N",
+     "name": "光を喰らう闇",
+     "serie": "SM",
+     "cards": 64,
+     "tcgdex": 0,
+     "repaired": 57,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM3p",
+     "name": "ひかる伝説",
+     "serie": "SM",
+     "cards": 82,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 82,
+     "unresolved": 0
+    },
+    {
+     "id": "SM4A",
+     "name": "超次元の暴獣",
+     "serie": "SM",
+     "cards": 61,
+     "tcgdex": 0,
+     "repaired": 55,
+     "fallback": 6,
+     "unresolved": 0
+    },
+    {
+     "id": "SM4S",
+     "name": "覚醒の勇者",
+     "serie": "SM",
+     "cards": 62,
+     "tcgdex": 0,
+     "repaired": 55,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM4p",
+     "name": "GXバトルブースト",
+     "serie": "SM",
+     "cards": 125,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 125,
+     "unresolved": 0
+    },
+    {
+     "id": "SM5M",
+     "name": "ウルトラムーン",
+     "serie": "SM",
+     "cards": 78,
+     "tcgdex": 0,
+     "repaired": 72,
+     "fallback": 6,
+     "unresolved": 0
+    },
+    {
+     "id": "SM5S",
+     "name": "ウルトラサン",
+     "serie": "SM",
+     "cards": 78,
+     "tcgdex": 0,
+     "repaired": 72,
+     "fallback": 6,
+     "unresolved": 0
+    },
+    {
+     "id": "SM5p",
+     "name": "ウルトラフォース",
+     "serie": "SM",
+     "cards": 63,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 63,
+     "unresolved": 0
+    },
+    {
+     "id": "SM6",
+     "name": "禁断の光",
+     "serie": "SM",
+     "cards": 110,
+     "tcgdex": 0,
+     "repaired": 102,
+     "fallback": 8,
+     "unresolved": 0
+    },
+    {
+     "id": "SM6a",
+     "name": "ドラゴンストーム",
+     "serie": "SM",
+     "cards": 66,
+     "tcgdex": 0,
+     "repaired": 59,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM6b",
+     "name": "チャンピオンロード",
+     "serie": "SM",
+     "cards": 86,
+     "tcgdex": 0,
+     "repaired": 77,
+     "fallback": 9,
+     "unresolved": 0
+    },
+    {
+     "id": "SM7",
+     "name": "裂空のカリスマ",
+     "serie": "SM",
+     "cards": 112,
+     "tcgdex": 0,
+     "repaired": 104,
+     "fallback": 8,
+     "unresolved": 0
+    },
+    {
+     "id": "SM7a",
+     "name": "迅雷スパーク",
+     "serie": "SM",
+     "cards": 73,
+     "tcgdex": 0,
+     "repaired": 66,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM7b",
+     "name": "フェアリーライズ",
+     "serie": "SM",
+     "cards": 63,
+     "tcgdex": 0,
+     "repaired": 56,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM8",
+     "name": "超爆インパクト",
+     "serie": "SM",
+     "cards": 111,
+     "tcgdex": 0,
+     "repaired": 103,
+     "fallback": 8,
+     "unresolved": 0
+    },
+    {
+     "id": "SM8a",
+     "name": "ダークオーダー",
+     "serie": "SM",
+     "cards": 65,
+     "tcgdex": 0,
+     "repaired": 58,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM8b",
+     "name": "GXウルトラシャイニー",
+     "serie": "SM",
+     "cards": 250,
+     "tcgdex": 0,
+     "repaired": 243,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM9",
+     "name": "タッグボルト",
+     "serie": "SM",
+     "cards": 118,
+     "tcgdex": 0,
+     "repaired": 109,
+     "fallback": 9,
+     "unresolved": 0
+    },
+    {
+     "id": "SM9a",
+     "name": "ナイトユニゾン",
+     "serie": "SM",
+     "cards": 70,
+     "tcgdex": 0,
+     "repaired": 63,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
+     "id": "SM9b",
+     "name": "フルメタルウォール",
+     "serie": "SM",
+     "cards": 69,
+     "tcgdex": 0,
+     "repaired": 62,
+     "fallback": 7,
+     "unresolved": 0
+    },
+    {
      "id": "SV10",
      "name": "ロケット団の栄光",
      "serie": "SV",
@@ -1666,6 +3414,26 @@
      "tcgdex": 98,
      "repaired": 34,
      "fallback": 0,
+     "unresolved": 0
+    },
+    {
+     "id": "SV11B",
+     "name": "ブラックボルト",
+     "serie": "SV",
+     "cards": 174,
+     "tcgdex": 0,
+     "repaired": 1,
+     "fallback": 173,
+     "unresolved": 0
+    },
+    {
+     "id": "SV11W",
+     "name": "ホワイトフレア",
+     "serie": "SV",
+     "cards": 174,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 174,
      "unresolved": 0
     },
     {
@@ -1686,6 +3454,26 @@
      "tcgdex": 106,
      "repaired": 32,
      "fallback": 0,
+     "unresolved": 0
+    },
+    {
+     "id": "WCS23",
+     "name": "ポケモンワールドチャンピオンシップス2023横浜 記念デッキ「ピカチュウ」",
+     "serie": "SV",
+     "cards": 1,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 1,
+     "unresolved": 0
+    },
+    {
+     "id": "web1",
+     "name": "ポケモンカード★web",
+     "serie": "web",
+     "cards": 47,
+     "tcgdex": 0,
+     "repaired": 0,
+     "fallback": 47,
      "unresolved": 0
     }
    ]

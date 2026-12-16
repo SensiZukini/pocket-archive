@@ -72,6 +72,29 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(CardImageURL.asset("https://assets.tcgdex.net/en/base/base1/logo")?.absoluteString,
                        "https://assets.tcgdex.net/en/base/base1/logo.png")
         XCTAssertNil(CardImageURL.card(nil, .low)); XCTAssertNil(CardImageURL.card("", .low))
+        XCTAssertEqual(CardImageURL.cardcorpus("fe954845648ed459fd6d4a11311e6bc2", .low)?.absoluteString,
+                       "https://img.cardcorpus.com/s1/480/fe954845648ed459fd6d4a11311e6bc2.avif")
+        XCTAssertEqual(CardImageURL.cardcorpus("fe954845648ed459fd6d4a11311e6bc2", .high)?.absoluteString,
+                       "https://img.cardcorpus.com/s1/960/fe954845648ed459fd6d4a11311e6bc2.avif")
+        XCTAssertNil(CardImageURL.cardcorpus("../../etc", .low), "only a 32-hex picture id becomes a URL")
+    }
+
+    /// CardCorpus entries resolve to the identity-checked picture; review candidates are never shown;
+    /// iOS decodes the AVIF bytes (network: live image host).
+    func testCardCorpusImagesResolveAndDecode() async throws {
+        let m = ImageResolver.manifest
+        let (key, pid) = try XCTUnwrap(m.cc?.first, "the bundled manifest should carry CardCorpus pictures")
+        if case .cardcorpus(let id) = ImageResolver.source(key: key, base: nil) { XCTAssertEqual(id, pid) } else { XCTFail() }
+        let review = ImageReviewFile.bundled()
+        XCTAssertNotNil(review)
+        for it in (review?.items ?? []) where it.status != "accepted" {
+            XCTAssertNil(ImageResolver.url(key: it.key, base: nil, quality: .low), "\(it.key): a candidate under review must not be displayed")
+        }
+        let url = try XCTUnwrap(ImageResolver.url(key: key, base: nil, quality: .high))
+        let (data, resp) = try await URLSession.shared.data(from: url)
+        XCTAssertEqual((resp as? HTTPURLResponse)?.statusCode, 200)
+        let img = try XCTUnwrap(UIImage(data: data), "AVIF must decode on iOS")
+        XCTAssertGreaterThan(img.size.width, 400)
     }
 
     func testBundledManifestDrivesResolver() throws {

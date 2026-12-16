@@ -22,7 +22,7 @@ def main(argv=None):
         if run is None: return
         with conn.cursor() as cur:
             cur.execute("""select c.id, c.image_base, c.image_source from catalog_cards c
-                           left join image_audit ia on ia.card_id = c.id and ia.url = case when c.image_source in ('tcgdex','tcgdex-cdn') and c.image_base !~ '[.](png|webp|jpe?g)$' then c.image_base || '/high.png' else c.image_base end
+                           left join image_audit ia on ia.card_id = c.id and ia.url = case when c.image_source in ('tcgdex','tcgdex-cdn') and c.image_base !~ '[.](png|webp|jpe?g|avif)$' then c.image_base || '/high.png' else c.image_base end
                            where c.is_physical and c.archived_at is null and c.image_base is not null
                              and (ia.checked_at is null or ia.checked_at < now() - make_interval(days => %s) or c.image_status = 'unverified')
                            order by (c.image_status = 'unverified') desc, ia.checked_at nulls first limit %s""", (a.recheck_days, a.limit))

@@ -291,13 +291,18 @@ enum ImageQuality: String { case low, high }
 enum CardImageURL {
     static func isComplete(_ s: String) -> Bool {
         let path = s.split(separator: "?", maxSplits: 1).first.map(String.init)?.lowercased() ?? ""
-        return [".png", ".webp", ".jpg", ".jpeg", ".gif"].contains { path.hasSuffix($0) }
+        return [".png", ".webp", ".jpg", ".jpeg", ".gif", ".avif"].contains { path.hasSuffix($0) }
     }
     static func card(_ base: String?, _ q: ImageQuality, ext: String = "png") -> URL? {
         guard let raw = base?.trimmingCharacters(in: .whitespaces), !raw.isEmpty else { return nil }
         if isComplete(raw) { return URL(string: raw) }
         let b = raw.hasSuffix("/") ? String(raw.dropLast()) : raw
         return URL(string: "\(b)/\(q.rawValue).\(ext)")
+    }
+    /// CardCorpus serves one picture id at fixed widths (AVIF): 480 px for grids, 960 px for detail and print.
+    static func cardcorpus(_ id: String, _ q: ImageQuality) -> URL? {
+        guard id.count == 32, id.allSatisfy(\.isHexDigit) else { return nil }
+        return URL(string: "https://img.cardcorpus.com/s1/\(q == .high ? 960 : 480)/\(id).avif")
     }
     static func asset(_ base: String?) -> URL? {
         guard let raw = base?.trimmingCharacters(in: .whitespaces), !raw.isEmpty else { return nil }

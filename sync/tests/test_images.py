@@ -154,7 +154,7 @@ class CommittedManifestTests(unittest.TestCase):
             self.assertEqual(len({r["key"] for r in rows}), len(rows), "one record per printing")
             for r in rows:
                 self.assertTrue(r["key"].startswith(lang + "/"))
-                self.assertIn(r["state"], ("ok", "unresolved", "suspect"))
+                self.assertIn(r["state"], ("ok", "unresolved", "suspect", "review"))
                 self.assertTrue(r.get("checked"), r["key"])
                 if r["state"] == "ok":
                     for f in ("source", "url", "w", "h", "mime", "sha", "match"):
@@ -163,10 +163,17 @@ class CommittedManifestTests(unittest.TestCase):
                     if lang == "ja": self.assertNotEqual(r["source"], "pokemontcg", "no English image for a Japanese card")
                     if r["source"] == "tcgdex-cdn": self.assertEqual(app["repair"].get(r["key"]), r["url"])
                     if r["source"] == "pokemontcg": self.assertEqual(app["full"].get(r["key"]), r["url"])
+                    if r["source"] == "cardcorpus":
+                        ev = r.get("evidence") or {}
+                        self.assertEqual(ev.get("verdict"), "exact", f"{r['key']}: only identity-corroborated candidates are shown")
+                        self.assertTrue(ev.get("rule"), r["key"])
+                        self.assertEqual(app["cc"].get(r["key"]), ev.get("picture"))
+                        self.assertIn(ev["picture"], r["url"])
                 else:
                     self.assertTrue(r.get("issue"), r["key"])
                     self.assertIn(r["key"], app["unresolved"])
                     self.assertIn(app["unresolved"][r["key"]], app["reasons"])
+                    self.assertNotIn(r["key"], app.get("cc", {}), "a candidate that is not accepted is never shown")
 
 if __name__ == "__main__":
     unittest.main()

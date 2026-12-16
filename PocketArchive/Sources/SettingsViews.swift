@@ -108,10 +108,11 @@ struct SettingsView: View {
                 Button("Delete this account's collection on this device…", role: .destructive) { confirmClear = true }
             }
             Section("About") {
-                Text("Card data & prices: TCGdex (tcgdex.dev). Extra English images: Pokémon TCG API image host, matched by set, number and name. Pokédex data: PokéAPI. Pokémon and card images are © their owners; this is an unofficial fan app.")
+                Text("Card data & prices: TCGdex (tcgdex.dev). Extra English images: Pokémon TCG API image host, matched by set, number and name. Card data and pictures for cards TCGdex lacks: CardCorpus (cardcorpus.com, CC BY 4.0), each checked against the printed set, number and name. Pokédex data: PokéAPI. Pokémon and card images are © their owners; this is an unofficial fan app.")
                     .font(.footnote).foregroundStyle(.secondary)
                 NavigationLink("Data status", value: Route.dataStatus)
                 NavigationLink("Image health", value: Route.imageHealth)
+                NavigationLink("Image review (internal)", value: Route.imageReview)
             }
             if let message { Section { Text(message) } }
         }

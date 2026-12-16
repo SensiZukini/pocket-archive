@@ -110,17 +110,25 @@ final class ScreenshotTour: XCTestCase {
             ("43-img-ja-S6H-074-repaired", "ja/S6H-074"),
             ("44-img-ja-PMCG1-unresolved", "ja/PMCG1-001"),
             ("49-img-ja-SV11B-unresolved-official-link", "ja/SV11B-001"),
+            ("50-img-ja-ADV1-001-cardcorpus-1st-edition", "ja/ADV1-001"),
+            ("51-img-ja-E1-005-cardcorpus-printed-name", "ja/E1-005"),
+            ("52-img-ja-neo1-002-cardcorpus", "ja/neo1-002"),
+            ("53-img-en-2014xy-1-mcdonalds-cardcorpus", "en/2014xy-1"),
+            ("54-img-ja-M2a-cardcorpus-modern", "ja/M2a-200"),
         ]
         for (name, key) in cards {
             relaunch(["-openCard", key])
             shot(name, wait: 9)
         }
-        let sets = [("45-set-en-mep", "en/mep"), ("46-set-ja-SM9a", "ja/SM9a"), ("47-set-en-base1", "en/base1"), ("48-set-ja-PCG1", "ja/PCG1")]
+        let sets = [("45-set-en-mep", "en/mep"), ("46-set-ja-SM9a", "ja/SM9a"), ("47-set-en-base1", "en/base1"), ("48-set-ja-PCG1", "ja/PCG1"),
+                    ("55-set-ja-neo1", "ja/neo1"), ("56-set-en-tk-trainer-kit", "en/tk-hs-g")]
         for (name, key) in sets {
             relaunch(["-openSet", key])
             shot(name, wait: 10)
             app.swipeUp(); app.swipeUp()
             shot(name + "-scrolled", wait: 5)   // lazy grid: images below the fold load on scroll
         }
+        relaunch(["-openRoute", "imageReview"])
+        shot("57-image-review-awaiting", wait: 9)
     }
 }

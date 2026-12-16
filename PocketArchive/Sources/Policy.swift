@@ -59,6 +59,7 @@ enum ImageSource: Equatable {
     case tcgdex(String)          // TCGdex base URL listed by the API; quality and format added centrally
     case repaired(String)        // TCGdex file for this exact set + number that the API record omits
     case fallback(URL)           // full URL: pokemon-tcg-data record for the same set + number + name, or a manual correction
+    case cardcorpus(String)      // CardCorpus picture id, accepted only after identity checks (docs/IMAGES.md)
     case none(reason: String)
 }
 
@@ -74,8 +75,11 @@ struct ImageManifest: Decodable {
     var lowOnly: [String]             // keys whose high-quality file is missing
     var unresolved: [String: String]  // key -> issue code (shown even when the API lists a URL)
     var depicts: [String: String]?    // key -> "1st-edition" | "no-1st-edition-stamp" | "uncertain" (stamp detector)
+    var cc: [String: String]?         // key -> CardCorpus picture id (identity-checked, bytes validated)
+    var names: [String: String]?      // key -> printed name where the catalog's name is a verified mistranslation
 
-    static let empty = ImageManifest(v: 0, generated: "", reasons: [:], repair: [:], full: [:], ext: [:], lowOnly: [], unresolved: [:], depicts: nil)
+    static let empty = ImageManifest(v: 0, generated: "", reasons: [:], repair: [:], full: [:], ext: [:], lowOnly: [], unresolved: [:],
+                                     depicts: nil, cc: nil, names: nil)
 
     static func bundled() -> ImageManifest {
         guard let url = Bundle.main.url(forResource: "image_manifest", withExtension: "json"),
@@ -94,6 +98,7 @@ enum ImageResolver {
     static func source(key: String?, base: String?) -> ImageSource {
         if let key {
             if let s = manifest.full[key], let u = URL(string: s) { return .fallback(u) }
+            if let id = manifest.cc?[key] { return .cardcorpus(id) }
             if let b = manifest.repair[key] { return .repaired(b) }
             if let issue = manifest.unresolved[key] {
                 return .none(reason: manifest.reasons[issue] ?? "No validated image for this exact printing")
@@ -110,9 +115,13 @@ enum ImageResolver {
         switch source(key: key, base: base) {
         case .tcgdex(let b), .repaired(let b): return CardImageURL.card(b, q, ext: ext)
         case .fallback(let u): return u
+        case .cardcorpus(let id): return CardImageURL.cardcorpus(id, q)
         case .none: return nil
         }
     }
+
+    /// The name printed on the card, where the catalog's name was found to be a mistranslation (with evidence).
+    static func printedName(key: String) -> String? { manifest.names?[key] }
 
     /// Which edition the shared image shows, for cards that list a 1st Edition variant (never assumed).
     static func editionNote(key: String) -> String? {
@@ -131,6 +140,7 @@ enum ImageResolver {
         case .fallback(let u):
             return u.host?.contains("pokemontcg") == true
                 ? "Image: Pokémon TCG API (matched by set, number and name)" : "Image: manual correction (validated)"
+        case .cardcorpus: return "Image: CardCorpus (identity checked against set, number and name; validated)"
         case .none(let r): return r
         }
     }

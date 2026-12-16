@@ -24,8 +24,10 @@ The backend is Supabase plus scheduled GitHub Actions jobs (`sync/`). There is n
   `PocketArchiveUITests`).
 - Backend tests (local): `PGURL=... python -m unittest discover -s sync/tests -v` and
   `python supabase/tests/test_isolation.py`.
-- Image audit/repair (full catalog, resumable): `cd sync && python -m pa_sync image-repair --details --ptcg <pokemon-tcg-data> --write-outputs`;
+- Image audit/repair (full catalog, resumable): `cd sync && python -m pa_sync image-repair --details --ptcg <pokemon-tcg-data> --cardcorpus <cardcorpus-dataset>/v1 --write-outputs`;
   then `python -m pa_sync edition-stamp --state ../.cache/image_state.sqlite` and `python -m pa_sync ja-refs --ptcgdb <PTCG-database>`.
+  Before/after report: `python -m pa_sync image-recovery --before <git ref>`. Source register: `docs/SOURCES.md`.
+  A candidate image is shown only after identity checks (`sync/pa_sync/cardcorpus.py`); never relax them to raise coverage.
 - Context pack for review: `npx repomix@1.19.0` (config in `repomix.config.json`; excludes secrets and images).
 
 ## Working method (adapted from obra/superpowers and multica-ai/andrej-karpathy-skills; see docs/TOOLING.md)
