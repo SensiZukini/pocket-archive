@@ -264,6 +264,7 @@ struct ArtistDetailView: View {
     @State private var errors: [String] = []
     @State private var gallery = true
     @State private var showBinder = false
+    @State private var createdBinder: UUID?
 
     var body: some View {
         let own = Ownership(holdings)
@@ -314,8 +315,10 @@ struct ArtistDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showBinder) {
             BinderStartSheet(preset: BinderRule(kind: .artist, credits: credits, artistId: rep?.id),
-                             presetName: "\(name) binder", presetRefs: cards, presetMode: .artwork)
+                             presetName: "\(name) binder", presetRefs: cards, presetMode: .artwork,
+                             onCreate: { createdBinder = $0 })
         }
+        .navigationDestination(item: $createdBinder) { BinderDetailView(binderId: $0) }
         .task {
             guard cards.isEmpty else { return }
             var out: [CardRef] = []

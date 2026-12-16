@@ -289,6 +289,7 @@ struct BottomBar: View {
                 .padding(.top, 10)
                 .ignoresSafeArea(edges: .bottom)
         )
+        .accessibilityElement(children: .contain)   // keep each tab's own identifier and label
         .accessibilityIdentifier("bottom-bar")
     }
 

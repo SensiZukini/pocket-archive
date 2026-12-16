@@ -169,6 +169,7 @@ struct ConnectingGroupView: View {
     @State private var loader = RefLoader()
     @State private var assembled = false
     @State private var showBinder = false
+    @State private var createdBinder: UUID?
     @State private var message: String?
 
     var body: some View {
@@ -244,8 +245,9 @@ struct ConnectingGroupView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await loader.load(g.cards.map(\.key)) }
         .sheet(isPresented: $showBinder) {
-            BinderStartSheet(preset: BinderRule(kind: .connecting, groupId: g.id, langs: [g.lang]), presetName: g.title, presetMode: .custom)
+            BinderStartSheet(preset: BinderRule(kind: .connecting, groupId: g.id, langs: [g.lang]), presetName: g.title, presetMode: .custom, onCreate: { createdBinder = $0 })
         }
+        .navigationDestination(item: $createdBinder) { BinderDetailView(binderId: $0) }
     }
 
     private func previewHeight(_ g: ConnectingGroup) -> CGFloat {
@@ -268,6 +270,7 @@ struct CameoCardsView: View {
     @State private var loader = RefLoader()
     @State private var zoomed: Set<String> = []
     @State private var showBinder = false
+    @State private var createdBinder: UUID?
 
     var body: some View {
         let own = Ownership(holdings)
@@ -340,8 +343,9 @@ struct CameoCardsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: app.scope) { await loader.load(records.flatMap(\.prints)) }
         .sheet(isPresented: $showBinder) {
-            BinderStartSheet(preset: BinderRule(kind: .cameo, dexIds: [dexId]), presetName: "\(species?.en ?? "#\(dexId)") cameos", presetMode: .custom)
+            BinderStartSheet(preset: BinderRule(kind: .cameo, dexIds: [dexId]), presetName: "\(species?.en ?? "#\(dexId)") cameos", presetMode: .custom, onCreate: { createdBinder = $0 })
         }
+        .navigationDestination(item: $createdBinder) { BinderDetailView(binderId: $0) }
     }
 
     private func suggestURL(_ name: String) -> URL? {
@@ -499,8 +503,13 @@ struct CompareSheet: View {
             .task {
                 await loader.load(ArtworkIndex.prints(of: ref.key).filter { $0 != ref.key })
                 let o = options
-                if left == nil { left = o.first }
-                if right == nil { right = o.first { $0.ref.key != ref.key } ?? (o.count > 1 ? o[1] : o.first) }
+                // Left: the card that was opened. Right: a different printing, else another finish of it.
+                if left == nil { left = o.first { $0.ref.key == ref.key } ?? o.first }
+                if right == nil {
+                    right = o.first { $0.ref.key != left?.ref.key }
+                        ?? o.first { $0.variantKey != left?.variantKey }
+                        ?? left
+                }
             }
         }
     }

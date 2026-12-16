@@ -166,6 +166,7 @@ struct SpeciesDetailView: View {
     @State private var errors: [String] = []
     @State private var message: String?
     @State private var binderMode: BinderMode?
+    @State private var createdBinder: UUID?
 
     var body: some View {
         let s = SpeciesDB.shared.species(dexId)
@@ -251,9 +252,11 @@ struct SpeciesDetailView: View {
             if let s {
                 BinderStartSheet(preset: BinderRule(kind: .species, dexIds: [s.id]),
                                  presetName: "\(s.en) \(box.mode == .artwork ? "artwork" : "master set")",
-                                 presetRefs: cards.filter { PhysicalPolicy.isPhysical($0) }, presetMode: box.mode)
+                                 presetRefs: cards.filter { PhysicalPolicy.isPhysical($0) }, presetMode: box.mode,
+                                 onCreate: { createdBinder = $0 })
             }
         }
+        .navigationDestination(item: $createdBinder) { BinderDetailView(binderId: $0) }
     }
 
     private struct ModeBox: Identifiable { let mode: BinderMode; var id: String { mode.rawValue } }

@@ -201,6 +201,7 @@ struct WishlistView: View {
     @State private var query = ""
     @State private var editing: ListEntry?
     @State private var showBinder = false
+    @State private var createdBinder: UUID?
 
     var body: some View {
         let wl = Set(lists.filter { $0.kind == .wishlist }.map(\.uid))
@@ -259,8 +260,9 @@ struct WishlistView: View {
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $editing) { WishEditor(entry: $0) }
         .sheet(isPresented: $showBinder) {
-            BinderStartSheet(preset: BinderRule(kind: .wishlist), presetName: "Wishlist binder", presetMode: .custom)
+            BinderStartSheet(preset: BinderRule(kind: .wishlist), presetName: "Wishlist binder", presetMode: .custom, onCreate: { createdBinder = $0 })
         }
+        .navigationDestination(item: $createdBinder) { BinderDetailView(binderId: $0) }
     }
 
     private func sorter(_ a: ListEntry, _ b: ListEntry) -> Bool {
